@@ -178,10 +178,11 @@ The person sent the work back and said (their words): {feedback}
         // The role may be busy with a turn of its own, woken by a message: the step waits for it, as long as a step may take.
         let deadline = tokio::time::Instant::now() + std::time::Duration::from_secs(STEP_LIMIT);
         let handle = loop {
-            let request = (self.template)(text.clone())
-                .in_session(session.clone())
-                .with_role(self.team.clone(), role.to_owned());
             if self.host.running_turn(&session).is_none() {
+                // Made once the role is free: a template may count what it is asked.
+                let request = (self.template)(text.clone())
+                    .in_session(session.clone())
+                    .with_role(self.team.clone(), role.to_owned());
                 match self.host.start_turn(request).await {
                     Ok(handle) => break handle,
                     // Another turn began between the look and the start.

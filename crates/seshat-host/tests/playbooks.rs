@@ -10,6 +10,7 @@ use std::time::Duration;
 
 use seshat_agent_loop::session::SessionId;
 use seshat_agent_playbooks::{Journal, Playbook, Step, StepKind};
+use seshat_core_types::{Event, Message, StopReason, Usage};
 use seshat_host::{
     Host, MailKind, MailTo, NewSession, PlaybookAnswer, PlaybookRun, PlaybookRunState, Role, Team, TurnRequest,
     WakeTemplate,
@@ -274,7 +275,14 @@ async fn a_step_waits_for_its_role_to_end_a_turn_of_its_own() {
     let (host, origin) = setup(&dir.path().join("data"), &dir.path().join("app")).await;
     // The developer is busy: a turn woken by a message, still running when the run reaches its step.
     let session = host.role_session(&origin, "crew", "dev").await.unwrap();
-    let busy = Turn::text("Busy.").delay(Duration::from_millis(1_200));
+    // The wait comes first: what follows a finished message is never reached.
+    let busy = Turn::new()
+        .delay(Duration::from_millis(1_500))
+        .event(Event::MessageFinished {
+            message: Message::assistant("Busy."),
+            stop_reason: StopReason::EndTurn,
+            usage: Usage::default(),
+        });
     let handle = host
         .start_turn(
             TurnRequest::new("A message came.")
@@ -284,6 +292,7 @@ async fn a_step_waits_for_its_role_to_end_a_turn_of_its_own() {
         )
         .await
         .unwrap();
+    assert!(host.running_turn(&session).is_some(), "the developer is busy");
     let (template, told) = template();
     let run = Arc::clone(&host)
         .start_playbook(Arc::clone(&template), &origin, "crew", "ship", "Add a login page.")
@@ -291,6 +300,8 @@ async fn a_step_waits_for_its_role_to_end_a_turn_of_its_own() {
         .unwrap();
     let waiting = settle(&host, &run.id).await;
     assert_eq!(waiting.state, PlaybookRunState::Waiting, "{:?}", waiting.note);
+    assert!(host.running_turn(&session).is_none(), "the step came after that turn");
+    // Told once: nothing is made for the role while it is busy.
     assert_eq!(waiting.outputs[0].text, "Answer 1.");
     assert_eq!(told.lock().unwrap().len(), 1);
     drop(handle);
