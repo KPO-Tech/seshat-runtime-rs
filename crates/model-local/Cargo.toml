@@ -1,0 +1,51 @@
+[package]
+name = "seshat-model-local"
+description = "Local model engines (Ollama first): find them, list and describe their models, in one normalised shape."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[dependencies]
+seshat-core-types.workspace = true
+# 13.4: the `Model` trait the chat implements.
+seshat-model-api.workspace = true
+# 13.2: every request goes through the egress client (ADR 0006).
+seshat-core-egress.workspace = true
+# Header types only: requests are built by the egress client.
+reqwest.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+futures-core.workspace = true
+futures-util.workspace = true
+bytes.workspace = true
+tokio-util = { workspace = true, features = ["io"] }
+tokio = { workspace = true, features = ["macros", "fs"] }
+# 15.2: the downloads the Hugging Face source builds.
+seshat-model-download = { workspace = true, optional = true }
+# 15.5: unpacking the llama.cpp builds.
+zip = { workspace = true, optional = true }
+tar = { workspace = true, optional = true }
+flate2 = { workspace = true, optional = true }
+
+[features]
+# The Ollama engine (`/api/version`, `/api/tags`, `/api/ps`, `/api/show`).
+ollama = []
+# The llama.cpp engine (llama-server: health, props, models); its chat is the OpenAI client.
+llamacpp = ["seshat-model-api/openai"]
+# The vLLM engine (version, models); its chat is the OpenAI client.
+vllm = ["seshat-model-api/openai"]
+# Hugging Face as a source of models: search, GGUF files by quantisation, downloads.
+huggingface = ["dep:seshat-model-download"]
+# Installing llama.cpp from its GitHub releases: which build suits a machine, and unpacking it.
+install = ["llamacpp", "dep:zip", "dep:tar", "dep:flate2"]
+
+[dev-dependencies]
+tempfile.workspace = true
+futures-util = { workspace = true, features = ["std"] }
+tokio = { workspace = true, features = ["rt", "macros", "net", "io-util"] }
+
+[lints]
+workspace = true

@@ -1,0 +1,94 @@
+{
+  "fileTree": {
+    "loading": "Loading...",
+    "thisFolderCannotBeRead": "This folder cannot be read.",
+    "empty": "Empty",
+    "readTheFilesAgain": "Read the files again",
+    "refresh": "Refresh",
+    "searchFiles": "Search files...",
+    "searching": "Searching...",
+    "noFileOrFolderHas": "No file or folder has this name.",
+    "searchTheFiles": "Search the files"
+  },
+  "fileViewer": {
+    "thisFileIsEmpty": "This file is empty.",
+    "view": "View",
+    "source": "Source",
+    "preview": "Preview",
+    "copyThePath": "Copy the path",
+    "open": "Open",
+    "firstRows": "The first {{rows}} rows are shown.",
+    "loading": "Loading...",
+    "tooLarge": "This file is too large to show here (2 MB at most).",
+    "notText": "This file is not text, so it cannot be shown here.",
+    "pictureTooLarge": "This picture is too large to show here (10 MB at most).",
+    "couldNotRead": "This file could not be read.",
+    "notebookUnreadable": "This notebook could not be read.",
+    "notDrawnOpen": "The {{type}} files are not drawn in this view yet. Open it with the program of your system.",
+    "notDrawn": "The {{type}} files are not drawn in this view.",
+    "wrap": "Word wrap"
+  },
+  "notebookView": {
+    "outputOfTheCell": "Output of the cell",
+    "thisNotebookHasNoCells": "This notebook has no cells.",
+    "outputNotShown": "An output of type {{type}} is not shown here."
+  },
+  "panel": {
+    "title": "Files",
+    "showTree": "Show the file tree",
+    "hideTree": "Hide the file tree",
+    "resizeTree": "Resize the file tree",
+    "restore": "Restore",
+    "maximize": "Maximize",
+    "close": "Close",
+    "chooseFile": "Choose a file to read",
+    "noFolder": "This conversation has no folder yet."
+  },
+  "changes": {
+    "kind": {
+      "new": "New",
+      "modified": "Modified",
+      "removed": "Removed",
+      "renamed": "Renamed"
+    },
+    "holdsChanges": "Holds changes",
+    "renamedFrom": "Renamed from {{from}}",
+    "differences": "Differences",
+    "differencesHint": "Show the differences with the last commit",
+    "noLine": "No line differs from the last commit.",
+    "binary": "This file is not text, so its differences cannot be shown.",
+    "tooBig": "This file is too large (over 1 MB) to be compared line by line."
+  },
+  "marks": {
+    "added": "Added line",
+    "before": "Before",
+    "showReplaced": "Line {{line}} was replaced: show the former text",
+    "showRemoved_one": "{{count}} line removed here: show it",
+    "showRemoved_other": "{{count}} lines removed here: show them"
+  },
+  "git": {
+    "changed_one": "Compared with the last commit: {{count}} file changed.",
+    "changed_other": "Compared with the last commit: {{count}} files changed.",
+    "truncated": "Only the first 5,000 are marked.",
+    "noRepository": "No Git repository: changes are not followed.",
+    "noGit": "Git could not be run: changes are not followed.",
+    "unread": "The changes could not be read: {{reason}}"
+  },
+  "follow": {
+    "title": "Follow changes with Git",
+    "looking": "Looking at the folder…",
+    "empty": "A local repository, so that what changes shows. Nothing is sent anywhere.",
+    "button": "Follow changes",
+    "making": "Making the repository…",
+    "unfollowed": "This project has no Git repository. The agent can look at the folder and propose one: nothing is committed without your word.",
+    "ask": "Prepare with the agent",
+    "request": "This project has no Git repository. Prepare the following of its changes: look at the folder, then propose a .gitignore fit for it and the list of what a first commit would hold, with its size. Never put in it a secret (.env files, keys, passwords) nor a generated or fetched folder (node_modules, target, virtual environments…). Write nothing, and run neither git init nor a commit, before I agree. Everything stays on this computer.",
+    "refused": {
+      "no_git": "Git could not be run on this computer.",
+      "home": "Your own folder is not made a repository.",
+      "drive_root": "A whole drive is not made a repository.",
+      "system": "A folder of the system is not made a repository.",
+      "kept_out": "This folder is kept out of reach."
+    }
+  }
+}

@@ -1,0 +1,94 @@
+{
+  "fileTree": {
+    "loading": "Chargement...",
+    "thisFolderCannotBeRead": "Ce dossier ne peut pas être lu.",
+    "empty": "Vide",
+    "readTheFilesAgain": "Relire les fichiers",
+    "refresh": "Actualiser",
+    "searchFiles": "Chercher un fichier…",
+    "searching": "Recherche...",
+    "noFileOrFolderHas": "Aucun fichier ni dossier ne porte ce nom.",
+    "searchTheFiles": "Chercher dans les fichiers"
+  },
+  "fileViewer": {
+    "thisFileIsEmpty": "Ce fichier est vide.",
+    "view": "Affichage",
+    "source": "Source",
+    "preview": "Aperçu",
+    "copyThePath": "Copier le chemin",
+    "open": "Ouvrir",
+    "firstRows": "Les {{rows}} premières lignes.",
+    "loading": "Chargement...",
+    "tooLarge": "Fichier trop gros (2 Mo max).",
+    "notText": "Fichier non textuel, affichage impossible.",
+    "pictureTooLarge": "Image trop grande (10 Mo max).",
+    "couldNotRead": "Ce fichier n'a pas pu être lu.",
+    "notebookUnreadable": "Ce notebook n'a pas pu être lu.",
+    "notDrawnOpen": "Les fichiers {{type}} ne sont pas encore affichés dans cette vue. Ouvrez-le avec le programme de votre système.",
+    "notDrawn": "Les fichiers {{type}} ne sont pas affichés dans cette vue.",
+    "wrap": "Retour à la ligne"
+  },
+  "notebookView": {
+    "outputOfTheCell": "Sortie de la cellule",
+    "thisNotebookHasNoCells": "Ce notebook n'a aucune cellule.",
+    "outputNotShown": "Une sortie de type {{type}} n'est pas affichée ici."
+  },
+  "panel": {
+    "title": "Fichiers",
+    "showTree": "Afficher l’arborescence",
+    "hideTree": "Masquer l’arborescence",
+    "resizeTree": "Redimensionner l’arborescence",
+    "restore": "Restaurer",
+    "maximize": "Agrandir",
+    "close": "Fermer",
+    "chooseFile": "Choisissez un fichier à lire",
+    "noFolder": "Cette conversation n’a pas encore de dossier."
+  },
+  "changes": {
+    "kind": {
+      "new": "Nouveau",
+      "modified": "Modifié",
+      "removed": "Supprimé",
+      "renamed": "Renommé"
+    },
+    "holdsChanges": "Contient des changements",
+    "renamedFrom": "Renommé depuis {{from}}",
+    "differences": "Différences",
+    "differencesHint": "Afficher les différences avec le dernier commit",
+    "noLine": "Aucune ligne ne diffère du dernier commit.",
+    "binary": "Ce fichier n’est pas du texte : ses différences ne peuvent pas être affichées.",
+    "tooBig": "Ce fichier est trop grand (plus de 1 Mo) pour être comparé ligne à ligne."
+  },
+  "marks": {
+    "added": "Ligne ajoutée",
+    "before": "Avant",
+    "showReplaced": "La ligne {{line}} a été remplacée : afficher l’ancien texte",
+    "showRemoved_one": "{{count}} ligne supprimée ici : l’afficher",
+    "showRemoved_other": "{{count}} lignes supprimées ici : les afficher"
+  },
+  "git": {
+    "changed_one": "Comparé au dernier commit : {{count}} fichier modifié.",
+    "changed_other": "Comparé au dernier commit : {{count}} fichiers modifiés.",
+    "truncated": "Seuls les 5 000 premiers sont marqués.",
+    "noRepository": "Pas de dépôt Git : les changements ne sont pas suivis.",
+    "noGit": "Git n’a pas pu être lancé : les changements ne sont pas suivis.",
+    "unread": "Les changements n’ont pas pu être lus : {{reason}}"
+  },
+  "follow": {
+    "title": "Suivre les changements avec Git",
+    "looking": "Examen du dossier…",
+    "empty": "Un dépôt local, pour voir ce qui change. Rien n’est envoyé en ligne.",
+    "button": "Activer le suivi",
+    "making": "Création du dépôt…",
+    "unfollowed": "Ce projet n’a pas de dépôt Git. L’agent peut examiner le dossier et vous en proposer un : rien n’est commité sans votre accord.",
+    "ask": "Préparer avec l’agent",
+    "request": "Ce projet n’a pas de dépôt Git. Prépare le suivi de ses changements : examine le dossier, puis propose-moi un fichier .gitignore adapté et la liste de ce qui entrerait dans un premier commit, avec sa taille. N’y mets jamais de secret (fichiers .env, clés, mots de passe) ni de dossier généré ou téléchargé (node_modules, target, environnements virtuels…). N’écris rien et ne lance ni git init ni commit avant mon accord. Tout reste sur cet ordinateur.",
+    "refused": {
+      "no_git": "Git n’a pas pu être lancé sur cet ordinateur.",
+      "home": "Votre dossier personnel n’est pas transformé en dépôt.",
+      "drive_root": "Un disque entier n’est pas transformé en dépôt.",
+      "system": "Un dossier du système n’est pas transformé en dépôt.",
+      "kept_out": "Ce dossier est tenu hors de portée."
+    }
+  }
+}

@@ -1,0 +1,98 @@
+.conv-root {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--chat-bg);
+  min-height: 0;
+  overflow: hidden;
+}
+
+.conv-messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 22px 0 18px;
+  transition: filter 0.25s ease;
+}
+
+.conv-messages--blurred {
+  filter: blur(3px);
+  pointer-events: none;
+  user-select: none;
+}
+
+.conv-messages-inner {
+  /* sizing handled via inline style (virtualizer height) */
+}
+
+.conv-virtual-row {
+  max-width: var(--chat-max-width, 900px);
+  margin: 0 auto;
+  padding: 0 18px;
+  box-sizing: border-box;
+  /* Without this, MessageItem's own margin-top collapses straight through
+     this wrapper (no border/vertical padding blocks it) - since this row is
+     absolutely positioned by the virtualizer via a computed transform, that
+     collapsed margin has nowhere to go: it's invisible AND excluded from
+     this row's measured height, so the next row's offset doesn't account
+     for it either. flow-root establishes a block formatting context so the
+     margin renders (and gets measured) inside this box instead. */
+  display: flow-root;
+}
+
+.conv-input-area {
+  padding: 0 18px 14px;
+  background: linear-gradient(
+    to top,
+    color-mix(in srgb, var(--surface-root) 66%, var(--surface-panel)) 72%,
+    transparent
+  );
+  flex-shrink: 0;
+}
+
+.conv-input-inner {
+  /* The width of a message (the column minus its own 18px of padding on each side), so the composer lines up with the answers. */
+  max-width: calc(var(--chat-max-width, 900px) - 36px);
+  margin: 0 auto;
+  width: 100%;
+}
+
+.conv-empty {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-muted);
+}
+
+/* A zero-height strip just above the composer, so the button follows the composer's height. */
+.conv-jump-anchor {
+  position: relative;
+  height: 0;
+  flex-shrink: 0;
+  z-index: 5;
+}
+
+.conv-jump {
+  position: absolute;
+  left: 50%;
+  bottom: 12px;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface-panel);
+  color: var(--text-secondary);
+  box-shadow: var(--shadow-medium);
+  cursor: pointer;
+  transition: color 0.15s ease, background 0.15s ease;
+}
+
+.conv-jump:hover {
+  background: var(--surface-hover);
+  color: var(--text-primary);
+}

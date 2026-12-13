@@ -1,0 +1,157 @@
+{
+  "loading": "Loading…",
+  "retry": "Try again",
+  "refresh": "Refresh",
+  "maximize": "Full size",
+  "restore": "Restore",
+  "close": "Close",
+  "back": "Back",
+  "previous": "Previous",
+  "next": "Next",
+  "page": "Page {{page}}",
+  "private": "Private",
+  "openOnGitHub": "Open on GitHub",
+  "truncated": "There is more than is shown here: see it on GitHub.",
+  "someone": "Someone",
+  "noDescription": "No description.",
+  "noText": "No text.",
+  "connect": "Connect your GitHub account to follow the pull requests, issues and files of this project.",
+  "noProject": "This conversation is in no project. Start it from a project whose folder has a GitHub remote.",
+  "giveAccess": "Give access on GitHub",
+  "problem": {
+    "not_a_git_repository": "The project's folder is not a git repository.",
+    "no_remote": "The project has no git remote on github.com.",
+    "several_remotes": "The project has several GitHub remotes and none is named origin.",
+    "not_accessible": "GitHub shows no such repository to this account."
+  },
+  "tabs": {
+    "source": "Source",
+    "history": "History",
+    "pulls": "Pull requests",
+    "issues": "Issues",
+    "actions": "Actions",
+    "releases": "Releases"
+  },
+  "state": {
+    "open": "Open",
+    "draft": "Draft",
+    "closed": "Closed",
+    "merged": "Merged"
+  },
+  "filter": {
+    "open": "Open",
+    "closed": "Closed",
+    "merged": "Merged",
+    "all": "All"
+  },
+  "search": {
+    "label": "Search",
+    "placeholder": "Search: words, label:bug, author:name…"
+  },
+  "source": {
+    "branch": "Branch",
+    "binary": "This file is not text.",
+    "tooBig": "This file is too big to show here.",
+    "searchPartial": "The repository is too large for a whole search: some files are missing.",
+    "files": "Files",
+    "chooseFile": "Choose a file to read",
+    "showTree": "Show the file tree",
+    "hideTree": "Hide the file tree",
+    "resizeTree": "Drag to resize the file tree"
+  },
+  "pulls": {
+    "none": "No pull request here.",
+    "conversation": "Conversation",
+    "commits": "Commits ({{count}})",
+    "files": "Files ({{count}})",
+    "checks": "Checks",
+    "reviewers": "Review asked of {{names}}"
+  },
+  "issues": {
+    "none": "No issue here.",
+    "assignees": "Assigned to {{names}}"
+  },
+  "review": {
+    "APPROVED": "approved these changes",
+    "CHANGES_REQUESTED": "asked for changes",
+    "COMMENTED": "reviewed",
+    "DISMISSED": "review dismissed"
+  },
+  "mergeable": {
+    "clean": "Ready to merge",
+    "dirty": "Conflicts with its base branch",
+    "blocked": "Blocked: a review or a check is missing",
+    "behind": "Behind its base branch",
+    "unstable": "Some checks fail"
+  },
+  "files": {
+    "none": "No file changed.",
+    "noPatch": "GitHub gives no diff for this file (binary, too large, or only renamed).",
+    "unified": "Unified",
+    "split": "Side by side",
+    "summary_one": "{{count}} file, +{{added}} −{{removed}}",
+    "summary_other": "{{count}} files, +{{added}} −{{removed}}",
+    "status": {
+      "added": "added",
+      "removed": "removed",
+      "renamed": "renamed",
+      "copied": "copied"
+    }
+  },
+  "history": {
+    "none": "No commit here.",
+    "compareWith": "Compare with",
+    "noComparison": "No comparison",
+    "compared": "{{head}} is {{ahead}} commit(s) ahead of {{base}} and {{behind}} behind.",
+    "nothingNew": "Nothing new."
+  },
+  "checks": {
+    "state": {
+      "passing": "Passed",
+      "failing": "Failed",
+      "pending": "Running",
+      "neutral": "Skipped"
+    },
+    "summary": {
+      "passing": "All checks passed.",
+      "failing": "Some checks failed.",
+      "pending": "Checks are running.",
+      "none": "No check ran on the last commit.",
+      "unknown": "Some checks could not be read."
+    },
+    "otherAppsMissing": "This account's token cannot read check runs: those of other apps may be missing."
+  },
+  "actions": {
+    "none": "No workflow run.",
+    "showLog": "Log",
+    "hideLog": "Hide the log",
+    "errors_one": "{{count}} error",
+    "errors_other": "{{count}} errors",
+    "logEnd": "Only the end of the log is shown.",
+    "neverStarted": "This job did not start.",
+    "notesUnread": "GitHub's note about it could not be read."
+  },
+  "releases": {
+    "none": "No release.",
+    "draft": "Draft",
+    "prerelease": "Pre-release",
+    "downloads_one": "{{count}} download",
+    "downloads_other": "{{count}} downloads"
+  },
+  "pick": {
+    "search": "Search a branch…",
+    "none": "Nothing matches.",
+    "truncated": "Only the first {{count}} branches are listed.",
+    "default": "default",
+    "project": "project"
+  },
+  "lines": {
+    "counting": "Counting lines…",
+    "unread": "Lines: not counted",
+    "tooBig": "Too large to count",
+    "atLeast": "at least",
+    "unit_one": "line of code",
+    "unit_other": "lines of code",
+    "detail": "{{files}} files. Blank lines and comments counted; documents, data, dependencies and build output left out."
+  }
+}

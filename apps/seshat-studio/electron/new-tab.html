@@ -1,0 +1,55 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>New tab</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 28px; padding: 24px;
+    background: radial-gradient(1200px 600px at 50% -10%, #3a2a22 0%, #1e2128 55%); color: #e6e8ec; font: 14px system-ui, 'Segoe UI', sans-serif; }
+  #clock { font-size: clamp(44px, 9vw, 76px); font-weight: 300; letter-spacing: -0.02em; line-height: 1; text-align: center; }
+  #date { margin-top: 6px; text-align: center; color: #9aa3b2; font-size: 15px; text-transform: capitalize; }
+  form { width: min(560px, 100%); position: relative; }
+  input { width: 100%; height: 48px; border-radius: 24px; border: 1px solid #3a404c; background: rgba(255,255,255,.06); color: inherit; padding: 0 22px 0 48px; font: inherit; font-size: 15px; outline: none; }
+  input::placeholder { color: #8b93a1; }
+  input:focus { border-color: #e8833a; background: rgba(255,255,255,.09); box-shadow: 0 0 0 3px rgba(232,131,58,.18); }
+  form svg { position: absolute; left: 18px; top: 15px; width: 18px; height: 18px; stroke: #8b93a1; fill: none; stroke-width: 2; stroke-linecap: round; }
+  #tiles { display: grid; grid-template-columns: repeat(auto-fit, 88px); justify-content: center; gap: 14px; width: min(560px, 100%); }
+  #tiles a { display: grid; justify-items: center; gap: 8px; padding: 12px 6px; border-radius: 14px; color: #c3c9d4; text-decoration: none; font-size: 12px; }
+  #tiles a:hover { background: rgba(255,255,255,.07); color: #fff; }
+  #tiles span { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; background: #2a2f39; font-weight: 700; font-size: 18px; color: #e8833a; }
+</style>
+</head>
+<body>
+<div><div id="clock"></div><div id="date"></div></div>
+<form id="search" autocomplete="off">
+  <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+  <input id="q" type="text" spellcheck="false" autofocus>
+</form>
+<div id="tiles"></div>
+<script>
+  const fr = (navigator.language || 'en').toLowerCase().startsWith('fr')
+  document.getElementById('q').placeholder = fr ? 'Rechercher sur le web ou saisir une adresse' : 'Search the web or type an address'
+  const tick = () => {
+    const now = new Date()
+    document.getElementById('clock').textContent = now.toLocaleTimeString(fr ? 'fr-FR' : 'en-GB', { hour: '2-digit', minute: '2-digit' })
+    document.getElementById('date').textContent = now.toLocaleDateString(fr ? 'fr-FR' : 'en-GB', { weekday: 'long', day: 'numeric', month: 'long' })
+  }
+  tick(); setInterval(tick, 15000)
+  // Where a lone word goes: the engine the person chose in the settings, put here by the app when it makes the page.
+  const SEARCH = '__SEARCH__'
+  document.getElementById('search').addEventListener('submit', (e) => {
+    e.preventDefault()
+    const v = document.getElementById('q').value.trim()
+    if (!v) return
+    if (/^[a-z][a-z0-9+.-]*:\/\//i.test(v)) location.href = v
+    else if (/^[^\s]+\.[^\s]{2,}(\/.*)?$/.test(v)) location.href = 'https://' + v
+    else location.href = SEARCH + encodeURIComponent(v)
+  })
+  // News of the whole world (AI, finance, science, politics...) first, then the person's tools.
+  const tiles = [['Google News', 'https://news.google.com/'], ['Hacker News', 'https://news.ycombinator.com/'], ['GitHub', 'https://github.com/'], ['YouTube', 'https://www.youtube.com/'], ['OpenStreetMap', 'https://www.openstreetmap.org/']]
+  document.getElementById('tiles').innerHTML = tiles.map(([n, u]) => '<a href="' + u + '"><span>' + n[0] + '</span>' + n + '</a>').join('')
+</script>
+</body>
+</html>

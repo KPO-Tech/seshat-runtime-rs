@@ -1,0 +1,28 @@
+[package]
+name = "seshat-tools-work"
+description = "Tools about the work itself for the Seshat agent library: the task list, plan mode, plan reviews and questions to the person."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[dependencies]
+seshat-core-types.workspace = true
+# Asking the person (`Human`, `Ask`) for `ask_user_question` and for the confirmation of a plan.
+seshat-core-human.workspace = true
+seshat-agent-tools.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+schemars.workspace = true
+tokio = { workspace = true, features = ["sync"] }
+tokio-util.workspace = true
+futures-util = { workspace = true, features = ["std"] }
+
+[dev-dependencies]
+tokio = { workspace = true, features = ["rt", "rt-multi-thread", "macros", "test-util"] }
+tempfile.workspace = true
+
+[lints]
+workspace = true

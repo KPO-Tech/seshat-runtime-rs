@@ -1,0 +1,62 @@
+{
+ "thinking": {
+  "values": [
+   true,
+   false
+  ],
+  "default": true
+ },
+ "parameters": "repeat_last_n                  -1\nrepeat_penalty                 1.1\ntemperature                    0.1\ntop_k                          50\ntop_p                          1",
+ "renderer": "lfm3",
+ "parser": "lfm3",
+ "details": {
+  "parent_model": "LFM3-1.7B-Q4_K_M.gguf",
+  "format": "gguf",
+  "family": "lfm3",
+  "families": [
+   "lfm3"
+  ],
+  "parameter_size": "1.7B",
+  "quantization_level": "Q4_K_M",
+  "runner": "llamacpp"
+ },
+ "model_info": {
+  "general.architecture": "lfm3",
+  "general.base_model.0.name": "LFM3 1.7B Base",
+  "general.base_model.0.organization": "LiquidAI",
+  "general.base_model.0.repo_url": "https://huggingface.co/LiquidAI/LFM3-1.7B-Base",
+  "general.base_model.count": 1,
+  "general.basename": "LFM3",
+  "general.file_type": 15,
+  "general.license": "other",
+  "general.license.link": "LICENSE",
+  "general.license.name": "lfm1.0",
+  "general.parameter_count": 1728801600,
+  "general.quantization_version": 2,
+  "general.sampling.penalty_repeat": 1.1,
+  "general.sampling.temp": 0.1,
+  "general.sampling.top_k": 50,
+  "general.size_label": "1.7B",
+  "general.type": "model",
+  "lfm3.attention.head_count": 16,
+  "lfm3.attention.key_length": 128,
+  "lfm3.attention.layer_norm_rms_epsilon": 1e-05,
+  "lfm3.attention.sliding_window": 256,
+  "lfm3.attention.value_length": 128,
+  "lfm3.block_count": 24,
+  "lfm3.context_length": 262144,
+  "lfm3.embedding_length": 2048,
+  "lfm3.feed_forward_length": 7680,
+  "lfm3.rope.dimension_count": 128,
+  "lfm3.rope.freq_base": 1000000,
+  "lfm3.rope.freq_base_swa": 10000,
+  "lfm3.shortconv.l_cache": 7
+ },
+ "capabilities": [
+  "completion",
+  "tools",
+  "thinking"
+ ],
+ "modified_at": "2026-11-13T19:19:56.565181+01:00",
+ "requires": "0.40.13"
+}

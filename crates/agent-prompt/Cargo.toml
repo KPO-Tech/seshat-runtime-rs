@@ -1,0 +1,21 @@
+[package]
+name = "seshat-agent-prompt"
+description = "The system prompt of the Seshat agent library: texts kept as files, lines gated by the tools in the list, a stable prefix and a dynamic suffix."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[dependencies]
+# The catalog of rich answer components the app writes (14.16b) is JSON.
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true
+
+[lints]
+workspace = true

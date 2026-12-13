@@ -1,0 +1,169 @@
+@import "tailwindcss";
+@import "./app-theme.css";
+@import "./base.css";
+
+@theme {
+  --font-sans: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-ui: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-display: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+:root {
+  --type-xs: 11px;
+  --type-sm: 12px;
+  --type-md: 13px;
+  --type-base: 14px;
+  --type-lg: 16px;
+  --type-xl: 20px;
+  --type-title: 28px;
+  --type-hero: 42px;
+  --leading-tight: 1.18;
+  --leading-ui: 1.35;
+  --leading-copy: 1.55;
+  /* Appearance > text size, spacing, width (lib/appearance.ts sets them at start-up). */
+  --chat-font-size: 14px;
+  --message-gap: 36px;
+  --list-item-pad-y: 6px;
+  --chat-max-width: 900px;
+  /* The background of the conversation, which the session panel shares so its cards float beside the chat. */
+  --chat-bg: color-mix(in srgb, var(--surface-root) 68%, var(--surface-panel));
+  /* The left navigation: a rail of icons that never changes width, and the tasks panel beside it, whose width the person drags.
+     --nav-width is the room both take together (the rail, an 8 px gap, the panel, an 8 px gap), i.e. where the page starts. */
+  --sidebar-width: 240px;
+  --sidebar-collapsed-width: 56px;
+  --nav-width: calc(var(--sidebar-collapsed-width) + var(--sidebar-width) + 16px);
+  /* Seshat identity: cool grey surfaces, orange accent (ported from
+     the earlier client's tokens.css). Dark is the default; light overrides below. */
+  --surface-root: #2a2d33;
+  --surface-sidebar: #24272c;
+  --surface-panel: #33363d;
+  --surface-muted: #3e424a;
+  /* The tasks panel beside the rail: one step off the rail's own surface, so the card reads as a surface of its own while the
+     task card and the rows inside it keep --surface-panel. Derived, so every preset and custom theme has it. */
+  --surface-tasks: color-mix(in srgb, var(--surface-sidebar) 55%, var(--surface-muted));
+  --border-soft: #444952;
+  --border-strong: #4d525c;
+  --text-primary: #e6e8ec;
+  --text-secondary: #b9bec8;
+  /* Muted text reads at 4.5:1 on the page, the sidebar and a card (it was 4.3 on a card): see textMuted in lib/themes.ts,
+     which keeps the same rule for every preset. */
+  --text-muted: #a1a3a8;
+  /* A step quieter than --text-muted: timestamps, the line under a title, the placeholder of a field, a disabled control.
+     Derived, so every theme (the presets of lib/themes.ts included) has it without naming it. */
+  --text-faint: color-mix(in srgb, var(--text-muted) 72%, transparent);
+  --accent-primary: #ef7c2f;
+  /* The accent where it is text (or an icon): pushed toward the text colour until it reads at 4.5:1 (accentText in
+     lib/themes.ts). Fills keep --accent-primary. */
+  --accent-text: #ed9a63;
+  --accent-success: #6faf7b;
+  --accent-warning: #d6a15f;
+  --accent-danger: #c96b5c;
+  --accent-info: #7d9ccf;
+  --surface-hover: rgba(230, 232, 236, 0.05);
+  --surface-menu: rgba(36, 39, 44, 0.98);
+  --accent-subtle: rgba(239, 124, 47, 0.12);
+  /* The small marks (before a section title, under a page title, beside the active item): the accent unless a theme
+     names its own. */
+  --accent-mark: var(--accent-primary);
+  /* Text on the accent: white on Seshat's orange; a theme with a light accent sets its own (lib/themes.ts). */
+  --accent-on: #ffffff;
+  /* The diagrams' colours (Mermaid), mixed from the theme's own: every theme, light or dark, gets them. */
+  --diagram-node: color-mix(in srgb, var(--surface-panel) 86%, var(--accent-info));
+  --diagram-stroke: color-mix(in srgb, var(--accent-info) 82%, var(--text-primary));
+  --diagram-line: color-mix(in srgb, var(--accent-info) 70%, var(--text-secondary));
+  --diagram-text: var(--text-primary);
+  --diagram-cluster: color-mix(in srgb, var(--surface-root) 90%, var(--accent-info));
+  --diagram-accent: var(--accent-primary);
+}
+
+:root[data-theme="light"] {
+  --surface-root: #fbfcfd;
+  --surface-sidebar: #f6f8fb;
+  --surface-panel: #ffffff;
+  --surface-muted: #eef2f8;
+  --border-soft: #e6ebf1;
+  --border-strong: #d5dce6;
+  --text-primary: #0c182e;
+  --text-secondary: #4f5a6b;
+  --text-muted: #646c7a;
+  --accent-primary: #ef7c2f;
+  --accent-text: #94542f;
+  --accent-success: #41b883;
+  --accent-warning: #d99a25;
+  --accent-danger: #e05252;
+  --accent-info: #6485b8;
+  --surface-hover: rgba(12, 24, 46, 0.05);
+  --surface-menu: rgba(255, 255, 255, 0.98);
+  --accent-subtle: rgba(239, 124, 47, 0.12);
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme]) {
+    --surface-root: #fbfcfd;
+    --surface-sidebar: #f6f8fb;
+    --surface-panel: #ffffff;
+    --surface-muted: #eef2f8;
+    --border-soft: #e6ebf1;
+    --border-strong: #d5dce6;
+    --text-primary: #0c182e;
+    --text-secondary: #4f5a6b;
+    --text-muted: #646c7a;
+    --accent-primary: #ef7c2f;
+    --accent-text: #94542f;
+    --accent-success: #41b883;
+    --accent-warning: #d99a25;
+    --accent-danger: #e05252;
+    --accent-info: #6485b8;
+    --surface-hover: rgba(12, 24, 46, 0.05);
+    --surface-menu: rgba(255, 255, 255, 0.98);
+    --accent-subtle: rgba(239, 124, 47, 0.12);
+  }
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+/* The window is an app, not a page: the document itself never scrolls (each pane scrolls inside the shell), and a wheel or
+   touchpad gesture at the end of a pane must not drag the whole window along (overscroll). */
+html,
+body {
+  overflow: clip;
+  overscroll-behavior: none;
+}
+
+#root {
+  overflow: clip;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: var(--type-base);
+  line-height: var(--leading-ui);
+  /* A theme with a wallpaper sets --wallpaper; its surfaces are translucent so it shows through. */
+  background: var(--wallpaper, var(--surface-root));
+}
+
+button,
+input {
+  font: inherit;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.font-ui {
+  font-family: var(--font-ui);
+}
+
+.font-display {
+  font-family: var(--font-display);
+}

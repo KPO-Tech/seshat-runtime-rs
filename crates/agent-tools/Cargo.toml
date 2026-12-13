@@ -1,0 +1,28 @@
+[package]
+name = "seshat-agent-tools"
+description = "Tools for the Seshat agent library: the Tool trait, typed tools with generated schemas, the registry."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[dependencies]
+seshat-core-types.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+schemars.workspace = true
+# `std` for catching the panic of a tool.
+futures-util = { workspace = true, features = ["std"] }
+tokio.workspace = true
+tokio-util.workspace = true
+
+[features]
+
+[dev-dependencies]
+tokio = { workspace = true, features = ["rt", "rt-multi-thread", "test-util"] }
+tempfile.workspace = true
+
+[lints]
+workspace = true

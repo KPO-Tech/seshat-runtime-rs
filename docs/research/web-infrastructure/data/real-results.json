@@ -1,0 +1,391 @@
+{
+  "started_epoch_s": 1795915649,
+  "queries": [
+    {
+      "query": "rust reqwest timeout configuration",
+      "ms": 493,
+      "failed": null,
+      "notes": [
+        "DuckDuckGo blocked the request (DuckDuckGo answered a challenge page (captcha or rate limit)), left out for an hour",
+        "Mojeek blocked the request (Mojeek answered a challenge page (captcha or rate limit)), left out for an hour"
+      ],
+      "hits": [
+        {
+          "rank": 1,
+          "title": "webscraping.aihttps://webscraping.ai › blog › rust-reqwest-guide",
+          "url": "https://webscraping.ai/blog/rust-reqwest-guide",
+          "score": 1.0,
+          "engines": [
+            "bing"
+          ],
+          "snippet": "Rust Reqwest Guide: Requests, JSON, Timeouts, RetriesJul 28, 2026&nbsp;&#0183;&#32;Practical reqwest tutorial for Rust: async and blocking clients, JSON with serde, timeouts, error handling, retries, …"
+        },
+        {
+          "rank": 2,
+          "title": "docs.rshttps://docs.rs › reqwest › latest › reqwest › struct.ClientBuilder.html",
+          "url": "https://docs.rs/reqwest/latest/reqwest/struct.ClientBuilder.html",
+          "score": 0.984,
+          "engines": [
+            "bing"
+          ],
+          "snippet": "ClientBuilder in reqwest - Rust - Docs.rsSource pub fn timeout (self, timeout: Duration) -&gt; ClientBuilder Enables a total request timeout. The timeout is applied from when the …"
+        },
+        {
+          "rank": 3,
+          "title": "docs.rshttps://docs.rs › reqwest › latest › reqwest",
+          "url": "https://docs.rs/reqwest/latest/reqwest/",
+          "score": 0.969,
+          "engines": [
+            "bing"
+          ],
+          "snippet": "reqwest - Rust - Docs.rsSome of the features are disabled in wasm : tls, cookie, blocking, as well as various ClientBuilder methods such as timeout () and …"
+        },
+        {
+          "rank": 4,
+          "title": "safeguard.shhttps://safeguard.sh › resources › blog › reqwest...",
+          "url": "https://safeguard.sh/resources/blog/reqwest-default-client-has-no-timeout-set-one",
+          "score": 0.939,
+          "engines": [
+            "bing"
+          ],
+          "snippet": "Does Rust's reqwest client time out by default? - safeguard.shOct 19, 2026&nbsp;&#0183;&#32;No. According to the reqwest ClientBuilder documentation, the default for timeout is &quot;no timeout&quot;, connect_timeout …"
+        },
+        {
+          "rank": 5,
+          "title": "reintech.iohttps://reintech.io › blog › reqwest-tutorial-http-client-best-practices-rust",
+          "url": "https://reintech.io/blog/reqwest-tutorial-http-client-best-practices-rust",
+          "score": 0.925,
+          "engines": [
+            "bing"
+          ],
+          "snippet": "reqwest Tutorial: HTTP Client Best Practices in RustMar 23, 2026&nbsp;&#0183;&#32;This pattern wraps the reqwest client with your own struct, allowing you to add configuration and helper methods. The …"
+        },
+        {
+          "rank": 6,
+          "title": "projectai.inhttps://projectai.in › projects › tasks",
+          "url": "https://projectai.in/projects/1289d7e5-3080-462c-938a-d02832674f6a/tasks/07bced79-e8b2-4c77-8dd3-cd650bfbe9be",
+          "score": 0.912,
+          "engines": [
+            "bing"
+          ],
+          "snippet": "Setting Up Reqwest Client with Timeout Configuration in RustTo set up the reqwest client with proper timeout configuration, we'll create a client instance with a reasonable timeout setting. The …"
+        },
+        {
+          "rank": 7,
+          "title": "amazon.comhttps://docs.aws.amazon.com › sdk-for-rust › latest › dg › timeouts.html",
+          "url": "https://docs.aws.amazon.com/sdk-for-rust/latest/dg/timeouts.html",
+          "score": 0.899,
+          "engines": [
+            "bing"
+          ],
+          "snippet": "Configuring timeouts in the AWS SDK for RustThis section describes some of the available timeout configuration and related options for the SDK for Rust, and how to configure them."
+        }
+      ]
+    },
+    {
+      "query": "git undo last commit keep changes",
+      "ms": 362,
+      "failed": null,
+      "notes": [
+        "DuckDuckGo is resting: DuckDuckGo answered a challenge page (captcha or rate limit)",
+        "Mojeek is resting: Mojeek answered a challenge page (captcha or rate limit)"
+      ],
+      "hits": [
+        {
+          "rank": 1,
+          "title": "How to undo the last commit in git, but keep my changes as unstaged?",
+          "url": "https://stackoverflow.com/questions/22355612/how-to-undo-the-last-commit-in-git-but-keep-my-changes-as-unstaged",
+          "score": 1.0,
+          "engines": [
+            "stackexchange"
+          ],
+          "snippet": "A Stack Overflow question, answered, score 59; tags: git, git-revert, git-stage."
+        },
+        {
+          "rank": 2,
+          "title": "git revert commit/push but keep changes",
+          "url": "https://stackoverflow.com/questions/10184637/git-revert-commit-push-but-keep-changes",
+          "score": 0.984,
+          "engines": [
+            "stackexchange"
+          ],
+          "snippet": "A Stack Overflow question, answered, score 23; tags: git, commit, revert."
+        },
+        {
+          "rank": 3,
+          "title": "How can I efficiently undo multiple recent commits in Git without losing changes?",
+          "url": "https://stackoverflow.com/questions/79209624/how-can-i-efficiently-undo-multiple-recent-commits-in-git-without-losing-changes",
+          "score": 0.924,
+          "engines": [
+            "stackexchange"
+          ],
+          "snippet": "A Stack Overflow question, answered, score -1; tags: git."
+        },
+        {
+          "rank": 4,
+          "title": "How to undo a git merge, but keep history?",
+          "url": "https://stackoverflow.com/questions/33374132/how-to-undo-a-git-merge-but-keep-history",
+          "score": 0.91,
+          "engines": [
+            "stackexchange"
+          ],
+          "snippet": "A Stack Overflow question, answered, score 11; tags: git."
+        }
+      ]
+    },
+    {
+      "query": "postgres index not used",
+      "ms": 393,
+      "failed": null,
+      "notes": [
+        "DuckDuckGo is resting: DuckDuckGo answered a challenge page (captcha or rate limit)",
+        "Mojeek is resting: Mojeek answered a challenge page (captcha or rate limit)"
+      ],
+      "hits": [
+        {
+          "rank": 1,
+          "title": "w3schools.comhttps://www.w3schools.com › postgresql › index.php",
+          "url": "https://www.w3schools.com/postgresql/index.php",
+          "score": 1.0,
+          "engines": [
+            "bing"
+          ],
+          "snippet": "PostgreSQL Tutorial - W3SchoolsPostgreSQL is an advanced, free, and open-source relational database system."
+        },
+        {
+          "rank": 2,
+          "title": "postgres index not used",
+          "url": "https://stackoverflow.com/questions/40176337/postgres-index-not-used",
+          "score": 0.746,
+          "engines": [
+            "stackexchange"
+          ],
+          "snippet": "A Stack Overflow question, answered, score 2; tags: postgresql, indexing."
+        },
+        {
+          "rank": 3,
+          "title": "Postgres GIN index not used",
+          "url": "https://stackoverflow.com/questions/75594185/postgres-gin-index-not-used",
+          "score": 0.734,
+          "engines": [
+            "stackexchange"
+          ],
+          "snippet": "A Stack Overflow question, not answered yet, score 0; tags: sql, postgresql."
+        },
+        {
+          "rank": 4,
+          "title": "Database index",
+          "url": "https://en.wikipedia.org/wiki/Database_index",
+          "score": 0.577,
+          "engines": [
+            "wikipedia"
+          ],
+          "snippet": "of additional writes and storage space to maintain the index data structure. Indexes are used to quickly locate data without having to search every row"
+        },
+        {
+          "rank": 5,
+          "title": "Expression index",
+          "url": "https://en.wikipedia.org/wiki/Expression_index",
+          "score": 0.567,
+          "engines": [
+            "wikipedia"
+          ],
+          "snippet": "databases which support expression indexes include: IBM Db2 (since version 10.5), Oracle Database (since release 8i.) and PostgreSQL (since at least version 7)"
+        },
+        {
+          "rank": 6,
+          "title": "Show HN: Pathway – Build Mission Critical ETL and RAG in Python (NATO, F1 Used)",
+          "url": "https://github.com/pathwaycom/pathway",
+          "score": 0.524,
+          "engines": [
+            "hackernews"
+          ],
+          "snippet": "On Hacker News: 73 points, 19 comments."
+        }
+      ]
+    },
+    {
+      "query": "sqlite fts5 porter tokenizer",
+      "ms": 270,
+      "failed": null,
+      "notes": [
+        "DuckDuckGo is resting: DuckDuckGo answered a challenge page (captcha or rate limit)",
+        "Mojeek is resting: Mojeek answered a challenge page (captcha or rate limit)"
+      ],
+      "hits": [
+        {
+          "rank": 1,
+          "title": "How do I use the trigram tokenizer/similarity option with Peewee and SQLite's FTS5?",
+          "url": "https://stackoverflow.com/questions/69604836/how-do-i-use-the-trigram-tokenizer-similarity-option-with-peewee-and-sqlites-ft",
+          "score": 1.0,
+          "engines": [
+            "stackexchange"
+          ],
+          "snippet": "A Stack Overflow question, answered, score 0; tags: sqlite, peewee, fts5."
+        }
+      ]
+    },
+    {
+      "query": "python reverse a string",
+      "ms": 420,
+      "failed": null,
+      "notes": [
+        "DuckDuckGo is resting: DuckDuckGo answered a challenge page (captcha or rate limit)",
+        "Mojeek is resting: Mojeek answered a challenge page (captcha or rate limit)"
+      ],
+      "hits": [
+        {
+          "rank": 1,
+          "title": "How do I reverse a string in Python?",
+          "url": "https://stackoverflow.com/questions/931092/how-do-i-reverse-a-string-in-python",
+          "score": 1.0,
+          "engines": [
+            "stackexchange"
+          ],
+          "snippet": "A Stack Overflow question, answered, score 1718; tags: python, string."
+        },
+        {
+          "rank": 2,
+          "title": "How do I parse a string to a float or int?",
+          "url": "https://stackoverflow.com/questions/379906/how-do-i-parse-a-string-to-a-float-or-int",
+          "score": 0.984,
+          "engines": [
+            "stackexchange"
+          ],
+          "snippet": "A Stack Overflow question, answered, score 2787; tags: python, parsing, floating-point, type-conversion, integer."
+        },
+        {
+          "rank": 3,
+          "title": "Comparison of programming languages (string functions)",
+          "url": "https://en.wikipedia.org/wiki/Comparison_of_programming_languages_(string_functions)",
+          "score": 0.786,
+          "engines": [
+            "wikipedia"
+          ],
+          "snippet": "returns \"olleh\" # Example in Python \"hello\"[::-1] # returns \"olleh\" ; Example in Scheme (use-modules (srfi srfi-13)) (string-reverse \"hello\") ; returns \"olleh\""
+        },
+        {
+          "rank": 4,
+          "title": "String (computer science)",
+          "url": "https://en.wikipedia.org/wiki/String_(computer_science)",
+          "score": 0.749,
+          "engines": [
+            "wikipedia"
+          ],
+          "snippet": "In computer programming, a string is traditionally a sequence of characters, either as a literal constant or as some kind of variable. The latter may"
+        },
+        {
+          "rank": 5,
+          "title": "What's the best way to reverse a string in Python?",
+          "url": "https://dbader.org/blog/python-reverse-string#info",
+          "score": 0.714,
+          "engines": [
+            "hackernews"
+          ],
+          "snippet": "On Hacker News: 4 points, 0 comments."
+        },
+        {
+          "rank": 6,
+          "title": "Shortest way to reverse a string in programming languages",
+          "url": "https://news.ycombinator.com/item?id=8558429",
+          "score": 0.703,
+          "engines": [
+            "hackernews"
+          ],
+          "snippet": "On Hacker News: 2 points, 6 comments."
+        }
+      ]
+    },
+    {
+      "query": "photosynthèse définition simple",
+      "ms": 314,
+      "failed": null,
+      "notes": [
+        "DuckDuckGo is resting: DuckDuckGo answered a challenge page (captcha or rate limit)",
+        "Mojeek is resting: Mojeek answered a challenge page (captcha or rate limit)",
+        "Stack Overflow and Hacker News were not asked: the question names no code and no news"
+      ],
+      "hits": [
+        {
+          "rank": 1,
+          "title": "projetecolo.comhttps://www.projetecolo.com › qu-est-ce-que-la-photosynthese-definition...",
+          "url": "https://www.projetecolo.com/qu-est-ce-que-la-photosynthese-definition-principe-et-formule-19.html",
+          "score": 1.0,
+          "engines": [
+            "bing"
+          ],
+          "snippet": "Qu'est-ce que la photosynth&#232;se - D&#233;finition, principe et formule20 juin 2025&nbsp;&#0183;&#32;Voyons d'abord quelle est la d&#233;finition de la photosynth&#232;se : &quot;Chez les v&#233;g&#233;taux et certaines bact&#233;ries, en pr&#233;sence …"
+        },
+        {
+          "rank": 2,
+          "title": "futura-sciences.comhttps://www.futura-sciences.com › planete › definitions",
+          "url": "https://www.futura-sciences.com/planete/definitions/botanique-photosynthese-227/",
+          "score": 0.954,
+          "engines": [
+            "bing"
+          ],
+          "snippet": "D&#233;finition | Photosynth&#232;se : qu'est-ce que c'est ? | plan&#232;te22 janv. 2024&nbsp;&#0183;&#32;Photosynth&#232;se en C3 : c'est la forme la plus courante et se produit dans la plupart des plantes. Elle utilise une …"
+        },
+        {
+          "rank": 3,
+          "title": "Biologie",
+          "url": "https://fr.wikipedia.org/wiki/Biologie",
+          "score": 0.501,
+          "engines": [
+            "wikipedia"
+          ],
+          "snippet": "expérimentale ; ce serait là une définition a priori et « la méthode qui consiste à définir et à tout déduire d'une définition peut convenir aux sciences de"
+        }
+      ]
+    },
+    {
+      "query": "reciprocal rank fusion formula",
+      "ms": 307,
+      "failed": null,
+      "notes": [
+        "DuckDuckGo is resting: DuckDuckGo answered a challenge page (captcha or rate limit)",
+        "Mojeek is resting: Mojeek answered a challenge page (captcha or rate limit)",
+        "Stack Overflow and Hacker News were not asked: the question names no code and no news"
+      ],
+      "hits": [
+        {
+          "rank": 1,
+          "title": "List of statistics articles",
+          "url": "https://en.wikipedia.org/wiki/List_of_statistics_articles",
+          "score": 1.0,
+          "engines": [
+            "wikipedia"
+          ],
+          "snippet": "circular quantities Mean percentage error Mean preserving spread Mean reciprocal rank Mean signed difference Mean square quantization error Mean square weighted"
+        },
+        {
+          "rank": 2,
+          "title": "Vertex operator algebra",
+          "url": "https://en.wikipedia.org/wiki/Vertex_operator_algebra",
+          "score": 0.968,
+          "engines": [
+            "wikipedia"
+          ],
+          "snippet": "q1/24 times the weight −1/2 modular form 1/η (the reciprocal of the Dedekind eta function). The rank n free boson then has an n parameter family of Virasoro"
+        },
+        {
+          "rank": 3,
+          "title": "Positional voting",
+          "url": "https://en.wikipedia.org/wiki/Positional_voting",
+          "score": 0.938,
+          "engines": [
+            "wikipedia"
+          ],
+          "snippet": "progression going up in rank order while r is the complementary common ratio descending in rank. Therefore, r is the reciprocal of R and the r ratios are"
+        }
+      ]
+    },
+    {
+      "query": "temps de cuisson oeuf dur",
+      "ms": 257,
+      "failed": "the keyless sources found nothing relevant for “temps de cuisson oeuf dur” (DuckDuckGo is resting: DuckDuckGo answered a challenge page (captcha or rate limit); Mojeek is resting: Mojeek answered a challenge page (captcha or rate limit); Stack Overflow and Hacker News were not asked: the question names no code and no news; 10 results talked about another subject and were dropped)",
+      "notes": [],
+      "hits": []
+    }
+  ]
+}

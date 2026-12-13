@@ -1,0 +1,190 @@
+.home-root {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--surface-root);
+  overflow-y: auto;
+}
+
+/* Studio's start page (14.17c): one centred column over faint lines of the accent. */
+.home-hero {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  overflow: hidden auto;
+  isolation: isolate;
+}
+
+.home-hero-inner {
+  position: relative;
+  z-index: 1;
+  margin: auto;
+  width: 100%;
+  max-width: calc(var(--chat-max-width, 900px) - 36px);
+  padding: 32px 18px 96px;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 26px;
+}
+
+/* The logo in a soft glow of the accent: a halo behind it, never a fill. Kept faint on purpose: at 26 % and a tight stop it
+   read as an orange cloud around the mark, louder than the orange of the logo itself (the owner, 2026-11-22). */
+.home-logo {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 150px;
+  height: 150px;
+}
+
+.home-logo::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: 50%;
+  background: radial-gradient(circle, color-mix(in srgb, var(--accent-primary) 14%, transparent) 0%, transparent 62%);
+  filter: blur(10px);
+}
+
+.home-greeting {
+  margin: 6px 0 0;
+  font-size: clamp(28px, 4vw, 44px);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  color: var(--text-primary);
+  text-align: center;
+}
+
+/* The input carries the accent on its border, the one place the page asks to act: a coloured edge and a hint of light under it,
+   not a bloom of orange around the field. */
+.home-composer {
+  width: 100%;
+}
+
+.home-composer > div:first-child > div:first-child {
+  border-color: color-mix(in srgb, var(--accent-primary) 42%, var(--border-soft));
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--accent-primary) 9%, transparent),
+    0 16px 40px -26px color-mix(in srgb, var(--accent-primary) 26%, transparent);
+}
+
+.home-dock-input {
+  width: 100%;
+}
+
+.home-input-status {
+  text-align: center;
+  font-size: var(--font-size-xs);
+  color: var(--text-muted);
+  margin-top: var(--space-4);
+}
+
+.home-input-status.error {
+  color: var(--accent-danger);
+}
+
+.home-starts {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+.home-start {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 18px;
+  border: 1px solid var(--border-soft);
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--surface-panel) 82%, transparent);
+  color: var(--text-primary);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color 0.15s, transform 0.15s, background-color 0.15s;
+}
+
+.home-start:hover {
+  border-color: color-mix(in srgb, var(--accent-primary) 55%, var(--border-soft));
+  background: var(--surface-panel);
+  transform: translateY(-1px);
+}
+
+.home-start:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--accent-primary) 70%, transparent);
+  outline-offset: 2px;
+}
+
+.home-start-icon {
+  display: flex;
+  color: var(--accent-primary);
+}
+
+/* Thin lines of the accent across the bottom of the page: faint in a dark theme, fainter in a light one. */
+.home-waves {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 0;
+  width: 100%;
+  height: min(38%, 320px);
+  color: var(--accent-primary);
+  opacity: 0.8;
+  pointer-events: none;
+}
+
+.home-waves-glow {
+  stroke-opacity: 0.35;
+  filter: blur(8px);
+}
+
+:root[data-color-scheme='light'] .home-waves {
+  opacity: 0.45;
+}
+
+/* Quick starts of the input placed elsewhere than the home page (a project's overview). */
+.home-quick-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-4);
+}
+
+.qa-btn {
+  background: var(--surface-panel);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-lg);
+  padding: 7px var(--space-6);
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.qa-btn:hover {
+  background: var(--surface-root);
+  border-color: var(--border-strong);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+  transform: translateY(-1px);
+}
+
+.qa-icon {
+  color: var(--text-secondary);
+  display: flex;
+  align-items: center;
+}
+
+.qa-label {
+  font-size: var(--font-size-sm);
+  font-weight: 500;
+  color: var(--text-primary);
+}

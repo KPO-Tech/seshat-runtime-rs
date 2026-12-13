@@ -1,0 +1,219 @@
+
+== climate summit
+  bingnews           4 hits (4 dated)   252 ms  bingnews:Answered/8
+      2026-11-27 | Turkey Spent Nearly $700 Million to Host Failed Climate Summit | bloomberg.com
+      2026-11-26 | UN climate summit may have ended in failure, but momentum for fossil f | msn.com
+      2026-12-01 | Nepal seeks formal mountain ecosystem agenda at COP31 climate summit | msn.com
+  gdelt             failed: provider unavailable: the keyless sources found nothing relevant for “climate summit” (GDELT did not answer in 6 s, left out for ten minutes)
+  hackernews         4 hits (4 dated)  2304 ms  hackernews:Answered/8
+      2026-11-22 | EU rejects deal as longest climate summit ever faces collapse | theguardian.com
+      2026-10-06 | The methane mega-leaks from UN climate summit host Turkey | theguardian.com
+      2026-10-28 | Amazon rainforest cut down to build highway for COP climate summit (20 | bbc.com
+  general           failed: provider unavailable: the keyless sources found nothing relevant for “climate summit” (DuckDuckGo blocked the request (DuckDuckGo answered a challenge page (captcha or rate limit)), left out for an hour; Mojeek blocked the request (Mojeek answered a challenge page (captcha or rate limit)), left out for an hour; 10 results talked about another subject and were dropped)
+  all-but-bingnews   4 hits (4 dated)  6009 ms  duckduckgo:Blocked/0 mojeek:Blocked/0 gdelt:Slow/0 bing:Degraded/10 hackernews:Answered/8
+      2026-11-22 | EU rejects deal as longest climate summit ever faces collapse | theguardian.com
+      2026-10-06 | The methane mega-leaks from UN climate summit host Turkey | theguardian.com
+      2026-10-28 | Amazon rainforest cut down to build highway for COP climate summit (20 | bbc.com
+  all                8 hits (8 dated)  6028 ms  duckduckgo:Blocked/0 mojeek:Blocked/0 gdelt:Slow/0 bing:Degraded/10 hackernews:Answered/8 bingnews:Answered/8
+      2026-11-27 | Turkey Spent Nearly $700 Million to Host Failed Climate Summit | bloomberg.com
+      2026-12-01 | Nepal seeks formal mountain ecosystem agenda at COP31 climate summit | msn.com
+      2026-11-26 | UN climate summit may have ended in failure, but momentum for fossil f | msn.com
+
+== elections présidentielles résultats
+  bingnews           1 hits (1 dated)   196 ms  bingnews:Answered/8
+      2026-12-01 | Résultats des élections municipales 2026 : Folgensbourg (68220) | ici.fr
+  gdelt             failed: provider unavailable: the keyless sources found nothing relevant for “elections présidentielles résultats” (GDELT did not answer in 6 s, left out for ten minutes)
+  hackernews        failed: provider unavailable: the keyless sources found nothing relevant for “elections présidentielles résultats”
+  general            3 hits (0 dated)   220 ms  duckduckgo:Blocked/0 mojeek:Blocked/0 bing:Answered/10
+      - | lemonde.frhttps://www.lemonde.fr | lemonde.fr
+      - | ouest-france.frhttps://www.ouest-france.fr › elections › resultats › i | ouest-france.fr
+      - | linternaute.comhttps://election-municipale.linternaute.com › resultats | election-municipale.linternaute.com
+  all-but-bingnews   3 hits (0 dated)  6016 ms  duckduckgo:Blocked/0 mojeek:Blocked/0 gdelt:Slow/0 bing:Answered/10 hackernews:NoResults/0
+      - | lemonde.frhttps://www.lemonde.fr | lemonde.fr
+      - | ouest-france.frhttps://www.ouest-france.fr › elections › resultats › i | ouest-france.fr
+      - | linternaute.comhttps://election-municipale.linternaute.com › resultats | election-municipale.linternaute.com
+  all                4 hits (1 dated)  6019 ms  duckduckgo:Blocked/0 mojeek:Blocked/0 gdelt:Slow/0 bing:Answered/10 hackernews:NoResults/0 bingnews:Answered/8
+      - | lemonde.frhttps://www.lemonde.fr | lemonde.fr
+      - | ouest-france.frhttps://www.ouest-france.fr › elections › resultats › i | ouest-france.fr
+      - | linternaute.comhttps://election-municipale.linternaute.com › resultats | election-municipale.linternaute.com
+
+== OpenAI new model release
+  bingnews           4 hits (4 dated)   448 ms  bingnews:Answered/8
+      2026-12-02 | Anthropic Delayed Its Next Model and Paused New Releases: What That Me | memeburn.com
+      2026-12-01 | Axios: Anthropic Staff Doubt New Models Can Be “Safely Released.” That | finance.yahoo.com
+      2026-11-30 | Anthropic, OpenAI CEOs Call for Reining in Advanced AI Systems | bloomberg.com
+  gdelt             failed: provider unavailable: the keyless sources found nothing relevant for “OpenAI new model release” (GDELT did not answer in 6 s, left out for ten minutes)
+  hackernews         1 hits (1 dated)   924 ms  hackernews:Answered/8
+      2026-09-29 | OpenAI scraps release of new model over safety concerns | theguardian.com
+  general           failed: provider unavailable: the keyless sources found nothing relevant for “OpenAI new model release” (DuckDuckGo blocked the request (DuckDuckGo answered a challenge page (captcha or rate limit)), left out for an hour; Mojeek blocked the request (Mojeek answered a challenge page (captcha or rate limit)), left out for an hour; 10 results talked about another subject and were dropped)
+  all-but-bingnews   1 hits (1 dated)  6019 ms  duckduckgo:Blocked/0 mojeek:Blocked/0 gdelt:Slow/0 bing:Degraded/10 hackernews:Answered/8
+      2026-09-29 | OpenAI scraps release of new model over safety concerns | theguardian.com
+  all                5 hits (5 dated)  6017 ms  duckduckgo:Blocked/0 mojeek:Blocked/0 gdelt:Slow/0 bing:Degraded/10 hackernews:Answered/8 bingnews:Answered/8
+      2026-12-02 | Anthropic Delayed Its Next Model and Paused New Releases: What That Me | memeburn.com
+      2026-12-01 | Axios: Anthropic Staff Doubt New Models Can Be “Safely Released.” That | finance.yahoo.com
+      2026-11-30 | Anthropic, OpenAI CEOs Call for Reining in Advanced AI Systems | bloomberg.com
+
+== Ligue 1 match résumé
+  bingnews           6 hits (6 dated)   223 ms  bingnews:Answered/8
+      2026-11-29 | Olympique Lyonnais - AS Monaco : le résumé en vidéo du match de la 12è | lequipe.fr
+      2026-11-28 | AJ Auxerre - Olympique de Marseille : le résumé en vidéo du match de l | lequipe.fr
+      2026-11-28 | PSG/Lorient (2-0), le résumé et les buts en video | culturepsg.com
+  gdelt             failed: provider unavailable: the keyless sources found nothing relevant for “Ligue 1 match résumé” (GDELT did not answer in 6 s, left out for ten minutes)
+  hackernews        failed: provider unavailable: the keyless sources found nothing relevant for “Ligue 1 match résumé”
+  general            4 hits (0 dated)   251 ms  duckduckgo:Blocked/0 mojeek:Blocked/0 bing:Answered/10
+      - | ligue1.comhttps://plus.ligue1.com › section › home | plus.ligue1.com
+      - | lequipe.frhttps://www.lequipe.fr › Football | lequipe.fr
+      - | lequipe.frhttps://www.lequipe.fr › Football › page-calendrier-resultat | lequipe.fr
+  all-but-bingnews   4 hits (0 dated)  6005 ms  duckduckgo:Blocked/0 mojeek:Blocked/0 gdelt:Slow/0 bing:Answered/10 hackernews:NoResults/0
+      - | ligue1.comhttps://plus.ligue1.com › section › home | plus.ligue1.com
+      - | lequipe.frhttps://www.lequipe.fr › Football | lequipe.fr
+      - | lequipe.frhttps://www.lequipe.fr › Football › page-calendrier-resultat | lequipe.fr
+  all                5 hits (5 dated)  6019 ms  duckduckgo:Blocked/0 mojeek:Blocked/0 gdelt:Slow/0 bing:Answered/10 hackernews:NoResults/0 bingnews:Answered/8
+      2026-11-29 | Olympique Lyonnais - AS Monaco : le résumé en vidéo du match de la 12è | lequipe.fr
+      2026-11-28 | AJ Auxerre - Olympique de Marseille : le résumé en vidéo du match de l | lequipe.fr
+      2026-11-28 | PSG/Lorient (2-0), le résumé et les buts en video | culturepsg.com
+
+== earthquake today
+  bingnews          failed: provider unavailable: the keyless sources found nothing relevant for “earthquake today” (8 results talked about another subject and were dropped)
+  gdelt             failed: provider unavailable: the keyless sources found nothing relevant for “earthquake today” (GDELT did not answer in 6 s, left out for ten minutes)
+  hackernews         1 hits (1 dated)   583 ms  hackernews:Answered/8
+      2026-11-29 | SoCal has over 80 aftershocks after a 5.0 earthquake earlier today | l.facebook.com
+  general           failed: provider unavailable: the keyless sources found nothing relevant for “earthquake today” (DuckDuckGo blocked the request (DuckDuckGo answered a challenge page (captcha or rate limit)), left out for an hour; Mojeek blocked the request (Mojeek answered a challenge page (captcha or rate limit)), left out for an hour; 10 results talked about another subject and were dropped)
+  all-but-bingnews   1 hits (1 dated)  6018 ms  duckduckgo:Blocked/0 mojeek:Blocked/0 gdelt:Slow/0 bing:Degraded/10 hackernews:Answered/8
+      2026-11-29 | SoCal has over 80 aftershocks after a 5.0 earthquake earlier today | l.facebook.com
+  all                1 hits (1 dated)  6016 ms  duckduckgo:Blocked/0 mojeek:Blocked/0 gdelt:Slow/0 bing:Degraded/10 hackernews:Answered/8 bingnews:Degraded/8
+      2026-11-29 | SoCal has over 80 aftershocks after a 5.0 earthquake earlier today | l.facebook.com
+
+== inflation rate central bank decision
+  bingnews           1 hits (1 dated)   336 ms  bingnews:Answered/8
+      2026-12-01 | The Fed isn't controlling inflation, it's creating it: Grant Cardone t | msn.com
+  gdelt             failed: provider unavailable: the keyless sources found nothing relevant for “inflation rate central bank decision” (GDELT did not answer in 6 s, left out for ten minutes)
+  hackernews        failed: provider unavailable: the keyless sources found nothing relevant for “inflation rate central bank decision”
+  general           failed: provider unavailable: the keyless sources found nothing relevant for “inflation rate central bank decision” (DuckDuckGo blocked the request (DuckDuckGo answered a challenge page (captcha or rate limit)), left out for an hour; Mojeek blocked the request (Mojeek answered a challenge page (captcha or rate limit)), left out for an hour; 10 results talked about another subject and were dropped)
+  all-but-bingnews  failed: provider unavailable: the keyless sources found nothing relevant for “inflation rate central bank decision” (DuckDuckGo blocked the request (DuckDuckGo answered a challenge page (captcha or rate limit)), left out for an hour; Mojeek blocked the request (Mojeek answered a challenge page (captcha or rate limit)), left out for an hour; GDELT did not answer in 6 s, left out for ten minutes; 10 results talked about another subject and were dropped)
+  all                1 hits (1 dated)  6017 ms  duckduckgo:Blocked/0 mojeek:Blocked/0 gdelt:Slow/0 bing:Degraded/10 hackernews:NoResults/0 bingnews:Answered/8
+      2026-12-01 | The Fed isn't controlling inflation, it's creating it: Grant Cardone t | msn.com
+
+== Tesla earnings
+  bingnews           3 hits (3 dated)   201 ms  bingnews:Answered/7
+      2026-12-01 | Tesla Stock Valuation: Is 194x Earnings Too High As Robotaxi Rivals Mu | coinpedia.org
+      2026-12-01 | Tesla's Cybercab Fleet Is Growing Fast, but Top Analyst Says More Driv | finance.yahoo.com
+      2026-12-01 | Why Tesla removed solar deployment from its earnings report | msn.com
+  gdelt             failed: provider unavailable: the keyless sources found nothing relevant for “Tesla earnings” (GDELT did not answer in 6 s, left out for ten minutes)
+  hackernews         3 hits (3 dated)   300 ms  hackernews:Answered/8
+      2026-07-24 | Earnings at Tesla fall as research spending cuts into profit from sell | apnews.com
+      2026-04-24 | George Noble on Tesla Earnings | xcancel.com
+      2026-07-23 | Tesla misses on earnings, as free cash flow turns negative and margins | cnbc.com
+  general           failed: provider unavailable: the keyless sources found nothing relevant for “Tesla earnings” (DuckDuckGo blocked the request (DuckDuckGo answered a challenge page (captcha or rate limit)), left out for an hour; Mojeek blocked the request (Mojeek answered a challenge page (captcha or rate limit)), left out for an hour; 10 results talked about another subject and were dropped)
+  all-but-bingnews   3 hits (3 dated)  6014 ms  duckduckgo:Blocked/0 mojeek:Blocked/0 gdelt:Slow/0 bing:Degraded/10 hackernews:Answered/8
+      2026-07-24 | Earnings at Tesla fall as research spending cuts into profit from sell | apnews.com
+      2026-04-24 | George Noble on Tesla Earnings | xcancel.com
+      2026-07-23 | Tesla misses on earnings, as free cash flow turns negative and margins | cnbc.com
+  all                6 hits (6 dated)  6010 ms  duckduckgo:Blocked/0 mojeek:Blocked/0 gdelt:Slow/0 bing:Degraded/10 hackernews:Answered/8 bingnews:Answered/7
+      2026-12-01 | Tesla Stock Valuation: Is 194x Earnings Too High As Robotaxi Rivals Mu | coinpedia.org
+      2026-12-01 | Tesla's Cybercab Fleet Is Growing Fast, but Top Analyst Says More Driv | finance.yahoo.com
+      2026-12-01 | Why Tesla removed solar deployment from its earnings report | msn.com
+
+== grève SNCF
+  bingnews           8 hits (8 dated)   224 ms  bingnews:Answered/8
+      2026-11-30 | Grève du 1er décembre : SNCF, RATP, manifestation à Paris… À quoi faut | leparisien.fr
+      2026-11-29 | Nouvelle grève des fonctionnaires et salariés ce mardi en France : à q | msn.com
+      2026-12-01 | Grève SNCF : les billets touchés s’échangent sans frais sous 7 jours s | stephanelarue.com
+  gdelt             failed: provider unavailable: the keyless sources found nothing relevant for “grève SNCF” (GDELT did not answer in 6 s, left out for ten minutes)
+  hackernews        failed: provider unavailable: the keyless sources found nothing relevant for “grève SNCF” (1 results talked about another subject and were dropped)
+  general            7 hits (0 dated)   263 ms  duckduckgo:Blocked/0 mojeek:Blocked/0 bing:Answered/10
+      - | cestlagreve.frhttps://www.cestlagreve.fr › secteur-d-activite › transp | cestlagreve.fr
+      - | sncf-connect.comhttps://www.sncf-connect.com › aide › informations-sit | sncf-connect.com
+      - | garesetconnexions.sncfhttps://www.garesetconnexions.sncf › fr | garesetconnexions.sncf
+  all-but-bingnews   7 hits (0 dated)  6012 ms  duckduckgo:Blocked/0 mojeek:Blocked/0 gdelt:Slow/0 bing:Answered/10 hackernews:Answered/1
+      - | cestlagreve.frhttps://www.cestlagreve.fr › secteur-d-activite › transp | cestlagreve.fr
+      - | sncf-connect.comhttps://www.sncf-connect.com › aide › informations-sit | sncf-connect.com
+      - | garesetconnexions.sncfhttps://www.garesetconnexions.sncf › fr | garesetconnexions.sncf
+  all                8 hits (3 dated)  6012 ms  duckduckgo:Blocked/0 mojeek:Blocked/0 gdelt:Slow/0 bing:Answered/10 hackernews:Answered/1 bingnews:Answered/8
+      2026-11-30 | leparisien.frhttps://www.leparisien.fr › societe | leparisien.fr
+      2026-11-29 | actu.frhttps://actu.fr › societe | actu.fr
+      - | garesetconnexions.sncfhttps://www.garesetconnexions.sncf › fr | garesetconnexions.sncf
+
+== Mars mission launch
+  bingnews           3 hits (3 dated)   257 ms  bingnews:Answered/8
+      2026-12-01 | Why NASA thinks its nuclear Mars mission won't join a long list of flo | mashable.com
+      2026-12-01 | In the 2010s, scientists planned to save human poop for an important u | msn.com
+      2026-11-27 | NASA’s Curiosity rover, expected to last 23 months, has now climbed 1  | earth.com
+  gdelt             failed: provider unavailable: the keyless sources found nothing relevant for “Mars mission launch” (GDELT did not answer in 6 s, left out for ten minutes)
+  hackernews         6 hits (6 dated)   484 ms  hackernews:Answered/8
+      2026-09-08 | Tianwen-3 Mars Sample Return Mission Progresses Towards 2028 Launch | china-in-space.com
+      2026-09-12 | China on track to launch Mars sample-return mission in 2028: 'A Sputni | space.com
+      2026-03-31 | Can NASA launch a nuclear mission to Mars by 2028? | scientificamerican.com
+  general           failed: provider unavailable: the keyless sources found nothing relevant for “Mars mission launch” (DuckDuckGo blocked the request (DuckDuckGo answered a challenge page (captcha or rate limit)), left out for an hour; Mojeek blocked the request (Mojeek answered a challenge page (captcha or rate limit)), left out for an hour; 10 results talked about another subject and were dropped)
+  all-but-bingnews   6 hits (6 dated)  6009 ms  duckduckgo:Blocked/0 mojeek:Blocked/0 gdelt:Slow/0 bing:Degraded/10 hackernews:Answered/8
+      2026-09-08 | Tianwen-3 Mars Sample Return Mission Progresses Towards 2028 Launch | china-in-space.com
+      2026-09-12 | China on track to launch Mars sample-return mission in 2028: 'A Sputni | space.com
+      2026-03-31 | Can NASA launch a nuclear mission to Mars by 2028? | scientificamerican.com
+  all                8 hits (8 dated)  6021 ms  duckduckgo:Blocked/0 mojeek:Blocked/0 gdelt:Slow/0 bing:Degraded/10 hackernews:Answered/8 bingnews:Answered/8
+      2026-12-01 | Why NASA thinks its nuclear Mars mission won't join a long list of flo | mashable.com
+      2026-12-01 | In the 2010s, scientists planned to save human poop for an important u | msn.com
+      2026-11-30 | The Probe That Grazed Mars in Silence—Zond 2, Half Power, and a 1,500- | note.com
+
+== Ukraine peace talks
+  bingnews           6 hits (6 dated)   240 ms  bingnews:Answered/8
+      2026-12-01 | Russia welcomes Meloni's openness to Ukraine peace talks | msn.com
+      2026-11-29 | Russia and Ukraine trade massive drone barrages, killing 4 as US peace | yahoo.com
+      2026-12-01 | US envoy Jared Kushner reports ‘very positive progress’ in Ukraine pea | france24.com
+  gdelt             failed: provider unavailable: the keyless sources found nothing relevant for “Ukraine peace talks” (GDELT did not answer in 6 s, left out for ten minutes)
+  hackernews         7 hits (7 dated)   312 ms  hackernews:Answered/8
+      2026-06-15 | Ukraine's Zelenskiy discusses peace talks in call with Trump | reuters.com
+      2026-10-15 | US floats unfreezing some Russian assets to restart Ukraine peace talk | app.ft.com
+      2025-02-13 | EU criticises Trump's negotiation tactics in Ukraine peace talks | telegraph.co.uk
+  general           failed: provider unavailable: the keyless sources found nothing relevant for “Ukraine peace talks” (DuckDuckGo blocked the request (DuckDuckGo answered a challenge page (captcha or rate limit)), left out for an hour; Mojeek blocked the request (Mojeek answered a challenge page (captcha or rate limit)), left out for an hour)
+  all-but-bingnews   7 hits (7 dated)  6012 ms  duckduckgo:Blocked/0 mojeek:Blocked/0 gdelt:Slow/0 bing:Degraded/10 hackernews:Answered/8
+      2026-06-15 | Ukraine's Zelenskiy discusses peace talks in call with Trump | reuters.com
+      2026-10-15 | US floats unfreezing some Russian assets to restart Ukraine peace talk | app.ft.com
+      2025-02-13 | EU criticises Trump's negotiation tactics in Ukraine peace talks | telegraph.co.uk
+  all                8 hits (8 dated)  6028 ms  duckduckgo:Blocked/0 mojeek:Blocked/0 gdelt:Slow/0 bing:Degraded/10 hackernews:Answered/8 bingnews:Answered/8
+      2026-12-01 | Russia welcomes Meloni's openness to Ukraine peace talks | msn.com
+      2026-11-29 | Russia and Ukraine trade massive drone barrages, killing 4 as US peace | yahoo.com
+      2026-12-01 | US envoy Jared Kushner reports ‘very positive progress’ in Ukraine pea | france24.com
+
+== Apple iPhone announcement
+  bingnews           1 hits (1 dated)   234 ms  bingnews:Answered/8
+      2026-12-02 | Jon Rettinger on WWDC, iOS 6 features and iPhone 5 rumors | msn.com
+  gdelt             failed: provider unavailable: the keyless sources found nothing relevant for “Apple iPhone announcement” (GDELT did not answer in 6 s, left out for ten minutes)
+  hackernews         3 hits (3 dated)   364 ms  hackernews:Answered/8
+      2025-09-09 | Ask HN: Should Apple move to biennial iPhone announcements? | news.ycombinator.com
+      2025-09-09 | Apple announces the ultra-slim iPhone Air | theverge.com
+      2025-05-10 | Acquisition made last year by Apple could lead to big AI announcement  | phonearena.com
+  general            3 hits (0 dated)   270 ms  duckduckgo:Blocked/0 mojeek:Blocked/0 bing:Answered/10
+      - | apple.comhttps://www.apple.com | apple.com
+      - | apple.comhttps://www.apple.com › fr | apple.com
+      - | apple.com.cnhttps://www.apple.com.cn | apple.com.cn
+  all-but-bingnews   2 hits (2 dated)  6004 ms  duckduckgo:Blocked/0 mojeek:Blocked/0 gdelt:Slow/0 bing:Answered/10 hackernews:Answered/8
+      2025-09-09 | Ask HN: Should Apple move to biennial iPhone announcements? | news.ycombinator.com
+      2025-05-10 | Acquisition made last year by Apple could lead to big AI announcement  | phonearena.com
+  all                3 hits (3 dated)  6023 ms  duckduckgo:Blocked/0 mojeek:Blocked/0 gdelt:Slow/0 bing:Answered/10 hackernews:Answered/8 bingnews:Answered/8
+      2026-12-02 | Jon Rettinger on WWDC, iOS 6 features and iPhone 5 rumors | msn.com
+      2025-09-09 | Ask HN: Should Apple move to biennial iPhone announcements? | news.ycombinator.com
+      2025-05-10 | Acquisition made last year by Apple could lead to big AI announcement  | phonearena.com
+
+== réforme des retraites
+  bingnews           7 hits (7 dated)   223 ms  bingnews:Answered/8
+      2026-11-30 | Réforme des retraites : que proposent les candidats à la présidentiell | lemonde.fr
+      2026-11-30 | Présidentielle 2027 : Farandou fustige la réforme des retraites du RN, | leparisien.fr
+      2026-12-01 | Retraites : vive passe d'armes entre le ministre du Travail et le RN s | lesechos.fr
+  gdelt             failed: provider unavailable: the keyless sources found nothing relevant for “réforme des retraites” (GDELT did not answer in 6 s, left out for ten minutes)
+  hackernews        failed: provider unavailable: the keyless sources found nothing relevant for “réforme des retraites”
+  general            1 hits (0 dated)   361 ms  duckduckgo:Blocked/0 mojeek:Blocked/0 bing:Answered/10
+      - | retraite.comhttps://www.retraite.com › actualites › retraite | retraite.com
+  all-but-bingnews   1 hits (0 dated)  6019 ms  duckduckgo:Blocked/0 mojeek:Blocked/0 gdelt:Slow/0 bing:Answered/10 hackernews:NoResults/0
+      - | retraite.comhttps://www.retraite.com › actualites › retraite | retraite.com
+  all                8 hits (7 dated)  6008 ms  duckduckgo:Blocked/0 mojeek:Blocked/0 gdelt:Slow/0 bing:Answered/10 hackernews:NoResults/0 bingnews:Answered/8
+      - | retraite.comhttps://www.retraite.com › actualites › retraite | retraite.com
+      2026-11-30 | Réforme des retraites : que proposent les candidats à la présidentiell | lemonde.fr
+      2026-12-02 | Retraites : la réforme à laquelle le prochain président n’échappera pa | lepoint.fr
+
+== totals over 12 questions
+  bingnews           44 hits, 11 questions answered, 236 ms on average
+  gdelt               0 hits,  0 questions answered, 0 ms on average
+  hackernews         25 hits,  7 questions answered, 439 ms on average
+  general            18 hits,  5 questions answered, 113 ms on average
+  all-but-bingnews   39 hits, 11 questions answered, 5511 ms on average
+  all                65 hits, 12 questions answered, 6018 ms on average

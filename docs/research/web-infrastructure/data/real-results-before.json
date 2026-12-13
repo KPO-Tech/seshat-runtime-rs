@@ -1,0 +1,431 @@
+{
+  "started_epoch_s": 1795914573,
+  "queries": [
+    {
+      "query": "rust reqwest timeout configuration",
+      "ms": 564,
+      "failed": null,
+      "notes": [
+        "DuckDuckGo blocked the request (DuckDuckGo answered a challenge page (captcha or rate limit)), left out for an hour",
+        "Mojeek blocked the request (Mojeek answered a challenge page (captcha or rate limit)), left out for an hour"
+      ],
+      "hits": [
+        {
+          "rank": 1,
+          "title": "rust-lang.orghttps://rust-lang.org",
+          "url": "https://rust-lang.org/",
+          "score": 1.0,
+          "engines": [
+            "bing"
+          ],
+          "snippet": "Rust Programming LanguageRust is blazingly fast and memory-efficient: with no runtime or garbage collector, it can power performance-critical services, run on …Read more &nbsp;"
+        },
+        {
+          "rank": 2,
+          "title": "wikipedia.orghttps://en.wikipedia.org › wiki › Rust_(programming_language)",
+          "url": "https://en.wikipedia.org/wiki/Rust_(programming_language)",
+          "score": 0.984,
+          "engines": [
+            "bing"
+          ],
+          "snippet": "Rust (programming language) - WikipediaThe first stable release, Rust 1.0, was published in May 2015. The project has been sponsored by the Rust Foundation since …Read more"
+        },
+        {
+          "rank": 3,
+          "title": "rust-lang.orghttps://rust-lang.org › tools › install",
+          "url": "https://rust-lang.org/tools/install/",
+          "score": 0.968,
+          "engines": [
+            "bing"
+          ],
+          "snippet": "Install Rust - Rust Programming LanguageTo start using Rust, download the installer, then run the program and follow the onscreen instructions. You may need to install the …Read more"
+        },
+        {
+          "rank": 4,
+          "title": "facepunch.comhttps://rust.facepunch.com",
+          "url": "https://rust.facepunch.com/",
+          "score": 0.953,
+          "engines": [
+            "bing"
+          ],
+          "snippet": "Rust - Explore, Build and SurviveThe only aim in Rust is to survive. Everything wants you to die - the island’s wildlife and other inhabitants, the environment, other …Read more"
+        },
+        {
+          "rank": 5,
+          "title": "wikipedia.orghttps://fr.wikipedia.org › wiki › Rust_(langage)",
+          "url": "https://fr.wikipedia.org/wiki/Rust_(langage)",
+          "score": 0.938,
+          "engines": [
+            "bing"
+          ],
+          "snippet": "Rust (langage) — Wikip&#233;diaRust est un langage de programmation compil&#233; multi- paradigme qui met l'accent sur la performance, la s&#251;ret&#233; des types et la …Read more"
+        },
+        {
+          "rank": 6,
+          "title": "steampowered.comhttps://store.steampowered.com › app",
+          "url": "https://store.steampowered.com/app/252490/Rust/",
+          "score": 0.924,
+          "engines": [
+            "bing"
+          ],
+          "snippet": "Rust on SteamThe only aim in Rust is to survive. Everything wants you to die - the island’s wildlife, other inhabitants, the environment, and other …Read more"
+        },
+        {
+          "rank": 7,
+          "title": "facepunch.comhttps://rust.facepunch.com › companion",
+          "url": "https://rust.facepunch.com/companion",
+          "score": 0.91,
+          "engines": [
+            "bing"
+          ],
+          "snippet": "Rust+ - Official Companion App - RustThe official Rust companion app. Track your base status, chat to your clan members and control your bases electricity."
+        },
+        {
+          "rank": 8,
+          "title": "w3schools.comhttps://www.w3schools.com › rust",
+          "url": "https://www.w3schools.com/rust/",
+          "score": 0.897,
+          "engines": [
+            "bing"
+          ],
+          "snippet": "Rust Tutorial - W3SchoolsRust is a popular programming language used to build everything from web servers to game engines. Rust is known for being very …Read more"
+        },
+        {
+          "rank": 9,
+          "title": "rust-lang.orghttps://doc.rust-lang.org › stable › book",
+          "url": "https://doc.rust-lang.org/stable/book/",
+          "score": 0.884,
+          "engines": [
+            "bing"
+          ],
+          "snippet": "The Rust Programming LanguageThe Rust Programming Language by Steve Klabnik, Carol Nichols, and Chris Krycho, with contributions from the Rust Community …Read more"
+        },
+        {
+          "rank": 10,
+          "title": "wikipedia.orghttps://en.wikipedia.org › wiki › Rust",
+          "url": "https://en.wikipedia.org/wiki/Rust",
+          "score": 0.871,
+          "engines": [
+            "bing"
+          ],
+          "snippet": "Rust - WikipediaRust is permeable to air and water, therefore the interior metallic iron beneath a rust layer continues to corrode. Rust prevention thus …Read more"
+        }
+      ]
+    },
+    {
+      "query": "git undo last commit keep changes",
+      "ms": 380,
+      "failed": null,
+      "notes": [
+        "DuckDuckGo is resting: DuckDuckGo answered a challenge page (captcha or rate limit)",
+        "Mojeek is resting: Mojeek answered a challenge page (captcha or rate limit)"
+      ],
+      "hits": [
+        {
+          "rank": 1,
+          "title": "How to undo the last commit in git, but keep my changes as unstaged?",
+          "url": "https://stackoverflow.com/questions/22355612/how-to-undo-the-last-commit-in-git-but-keep-my-changes-as-unstaged",
+          "score": 1.0,
+          "engines": [
+            "stackexchange"
+          ],
+          "snippet": "A Stack Overflow question, answered, score 59; tags: git, git-revert, git-stage."
+        },
+        {
+          "rank": 2,
+          "title": "git revert commit/push but keep changes",
+          "url": "https://stackoverflow.com/questions/10184637/git-revert-commit-push-but-keep-changes",
+          "score": 0.984,
+          "engines": [
+            "stackexchange"
+          ],
+          "snippet": "A Stack Overflow question, answered, score 23; tags: git, commit, revert."
+        },
+        {
+          "rank": 3,
+          "title": "How can I efficiently undo multiple recent commits in Git without losing changes?",
+          "url": "https://stackoverflow.com/questions/79209624/how-can-i-efficiently-undo-multiple-recent-commits-in-git-without-losing-changes",
+          "score": 0.924,
+          "engines": [
+            "stackexchange"
+          ],
+          "snippet": "A Stack Overflow question, answered, score -1; tags: git."
+        },
+        {
+          "rank": 4,
+          "title": "How to undo a git merge, but keep history?",
+          "url": "https://stackoverflow.com/questions/33374132/how-to-undo-a-git-merge-but-keep-history",
+          "score": 0.91,
+          "engines": [
+            "stackexchange"
+          ],
+          "snippet": "A Stack Overflow question, answered, score 11; tags: git."
+        }
+      ]
+    },
+    {
+      "query": "postgres index not used",
+      "ms": 342,
+      "failed": null,
+      "notes": [
+        "DuckDuckGo is resting: DuckDuckGo answered a challenge page (captcha or rate limit)",
+        "Mojeek is resting: Mojeek answered a challenge page (captcha or rate limit)"
+      ],
+      "hits": [
+        {
+          "rank": 1,
+          "title": "postgres index not used",
+          "url": "https://stackoverflow.com/questions/40176337/postgres-index-not-used",
+          "score": 1.0,
+          "engines": [
+            "stackexchange"
+          ],
+          "snippet": "A Stack Overflow question, answered, score 2; tags: postgresql, indexing."
+        },
+        {
+          "rank": 2,
+          "title": "Postgres GIN index not used",
+          "url": "https://stackoverflow.com/questions/75594185/postgres-gin-index-not-used",
+          "score": 0.984,
+          "engines": [
+            "stackexchange"
+          ],
+          "snippet": "A Stack Overflow question, not answered yet, score 0; tags: sql, postgresql."
+        },
+        {
+          "rank": 3,
+          "title": "Database index",
+          "url": "https://en.wikipedia.org/wiki/Database_index",
+          "score": 0.773,
+          "engines": [
+            "wikipedia"
+          ],
+          "snippet": "of additional writes and storage space to maintain the index data structure. Indexes are used to quickly locate data without having to search every row"
+        },
+        {
+          "rank": 4,
+          "title": "Expression index",
+          "url": "https://en.wikipedia.org/wiki/Expression_index",
+          "score": 0.726,
+          "engines": [
+            "wikipedia"
+          ],
+          "snippet": "databases which support expression indexes include: IBM Db2 (since version 10.5), Oracle Database (since release 8i.) and PostgreSQL (since at least version 7)"
+        },
+        {
+          "rank": 5,
+          "title": "Show HN: Pathway – Build Mission Critical ETL and RAG in Python (NATO, F1 Used)",
+          "url": "https://github.com/pathwaycom/pathway",
+          "score": 0.703,
+          "engines": [
+            "hackernews"
+          ],
+          "snippet": "On Hacker News: 73 points, 19 comments."
+        }
+      ]
+    },
+    {
+      "query": "sqlite fts5 porter tokenizer",
+      "ms": 261,
+      "failed": null,
+      "notes": [
+        "DuckDuckGo is resting: DuckDuckGo answered a challenge page (captcha or rate limit)",
+        "Mojeek is resting: Mojeek answered a challenge page (captcha or rate limit)"
+      ],
+      "hits": [
+        {
+          "rank": 1,
+          "title": "How do I use the trigram tokenizer/similarity option with Peewee and SQLite's FTS5?",
+          "url": "https://stackoverflow.com/questions/69604836/how-do-i-use-the-trigram-tokenizer-similarity-option-with-peewee-and-sqlites-ft",
+          "score": 1.0,
+          "engines": [
+            "stackexchange"
+          ],
+          "snippet": "A Stack Overflow question, answered, score 0; tags: sqlite, peewee, fts5."
+        }
+      ]
+    },
+    {
+      "query": "python reverse a string",
+      "ms": 414,
+      "failed": null,
+      "notes": [
+        "DuckDuckGo is resting: DuckDuckGo answered a challenge page (captcha or rate limit)",
+        "Mojeek is resting: Mojeek answered a challenge page (captcha or rate limit)"
+      ],
+      "hits": [
+        {
+          "rank": 1,
+          "title": "How do I reverse a string in Python?",
+          "url": "https://stackoverflow.com/questions/931092/how-do-i-reverse-a-string-in-python",
+          "score": 1.0,
+          "engines": [
+            "stackexchange"
+          ],
+          "snippet": "A Stack Overflow question, answered, score 1718; tags: python, string."
+        },
+        {
+          "rank": 2,
+          "title": "How do I parse a string to a float or int?",
+          "url": "https://stackoverflow.com/questions/379906/how-do-i-parse-a-string-to-a-float-or-int",
+          "score": 0.984,
+          "engines": [
+            "stackexchange"
+          ],
+          "snippet": "A Stack Overflow question, answered, score 2787; tags: python, parsing, floating-point, type-conversion, integer."
+        },
+        {
+          "rank": 3,
+          "title": "Comparison of programming languages (string functions)",
+          "url": "https://en.wikipedia.org/wiki/Comparison_of_programming_languages_(string_functions)",
+          "score": 0.786,
+          "engines": [
+            "wikipedia"
+          ],
+          "snippet": "returns \"olleh\" # Example in Python \"hello\"[::-1] # returns \"olleh\" ; Example in Scheme (use-modules (srfi srfi-13)) (string-reverse \"hello\") ; returns \"olleh\""
+        },
+        {
+          "rank": 4,
+          "title": "String (computer science)",
+          "url": "https://en.wikipedia.org/wiki/String_(computer_science)",
+          "score": 0.726,
+          "engines": [
+            "wikipedia"
+          ],
+          "snippet": "In computer programming, a string is traditionally a sequence of characters, either as a literal constant or as some kind of variable. The latter may"
+        },
+        {
+          "rank": 5,
+          "title": "What's the best way to reverse a string in Python?",
+          "url": "https://dbader.org/blog/python-reverse-string#info",
+          "score": 0.714,
+          "engines": [
+            "hackernews"
+          ],
+          "snippet": "On Hacker News: 4 points, 0 comments."
+        },
+        {
+          "rank": 6,
+          "title": "Shortest way to reverse a string in programming languages",
+          "url": "https://news.ycombinator.com/item?id=8558429",
+          "score": 0.703,
+          "engines": [
+            "hackernews"
+          ],
+          "snippet": "On Hacker News: 2 points, 6 comments."
+        }
+      ]
+    },
+    {
+      "query": "photosynthèse définition simple",
+      "ms": 422,
+      "failed": null,
+      "notes": [
+        "DuckDuckGo is resting: DuckDuckGo answered a challenge page (captcha or rate limit)",
+        "Mojeek is resting: Mojeek answered a challenge page (captcha or rate limit)",
+        "Stack Overflow and Hacker News were not asked: the question names no code and no news"
+      ],
+      "hits": [
+        {
+          "rank": 1,
+          "title": "projetecolo.comhttps://www.projetecolo.com › qu-est-ce-que-la-photosynthese-definition...",
+          "url": "https://www.projetecolo.com/qu-est-ce-que-la-photosynthese-definition-principe-et-formule-19.html",
+          "score": 1.0,
+          "engines": [
+            "bing"
+          ],
+          "snippet": "Qu'est-ce que la photosynth&#232;se - D&#233;finition, principe et formule20 juin 2025&nbsp;&#0183;&#32;Pour commencer, il faut pr&#233;ciser que la photosynth&#232;se est un processus qui permet aux organismes v&#233;g&#233;taux et …Lire la suite &nbsp;"
+        },
+        {
+          "rank": 2,
+          "title": "faire-decouvrir-l-ecologie-aux-enfants.frhttps://faire-decouvrir-l-ecologie-aux-enfants.fr › definition-photosynthese",
+          "url": "https://faire-decouvrir-l-ecologie-aux-enfants.fr/definition-photosynthese/",
+          "score": 0.968,
+          "engines": [
+            "bing"
+          ],
+          "snippet": "D&#233;finition photosynth&#232;se : explications et exp&#233;rience11 juil. 2024&nbsp;&#0183;&#32;La photosynth&#232;se est un processus dans lequel les plantes vertes cr&#233;ent leur propre nourriture. Pour cela, elles ont …Lire la suite"
+        },
+        {
+          "rank": 3,
+          "title": "anouslascience.frhttps://anouslascience.fr › photosynthese-expliquee-simplement...",
+          "url": "https://anouslascience.fr/photosynthese-expliquee-simplement-comprendre-le-mecanisme-etape-par-etape-et-son-role-dans-la-vie-des-plantes/",
+          "score": 0.953,
+          "engines": [
+            "bing"
+          ],
+          "snippet": "Photosynth&#232;se expliqu&#233;e simplement : comprendre le m&#233;canisme …30 juil. 2026&nbsp;&#0183;&#32;La photosynth&#232;se est le processus par lequel une plante transforme l’&#233;nergie lumineuse en &#233;nergie utilisable. En …Lire la suite"
+        },
+        {
+          "rank": 4,
+          "title": "aquaportail.comhttps://www.aquaportail.com › dictionnaire › definition › photosynthese",
+          "url": "https://www.aquaportail.com/dictionnaire/definition/1251/photosynthese",
+          "score": 0.938,
+          "engines": [
+            "bing"
+          ],
+          "snippet": "Photosynth&#232;se : d&#233;finition et explications - AquaPortailLa photosynth&#232;se des v&#233;g&#233;taux convertit les photons de la lumi&#232;re, le dioxyde de carbone (CO 2) et l'eau en glucose. Ce processus …Lire la suite"
+        },
+        {
+          "rank": 5,
+          "title": "growled.frhttps://www.growled.fr › ... › photosynthese › photosynthese-definition-simple",
+          "url": "https://www.growled.fr/blog-lampe-horticole/photosynthese/photosynthese-definition-simple",
+          "score": 0.924,
+          "engines": [
+            "bing"
+          ],
+          "snippet": "Photosynth&#232;se d&#233;finition simple : processus des plantes3 janv. 2026&nbsp;&#0183;&#32;Voici la d&#233;finition de la photosynth&#232;se en termes simples : gr&#226;ce &#224; leurs feuilles, les plantes vertes transforment la …Lire la suite"
+        }
+      ]
+    },
+    {
+      "query": "reciprocal rank fusion formula",
+      "ms": 297,
+      "failed": null,
+      "notes": [
+        "DuckDuckGo is resting: DuckDuckGo answered a challenge page (captcha or rate limit)",
+        "Mojeek is resting: Mojeek answered a challenge page (captcha or rate limit)",
+        "Stack Overflow and Hacker News were not asked: the question names no code and no news"
+      ],
+      "hits": [
+        {
+          "rank": 1,
+          "title": "List of statistics articles",
+          "url": "https://en.wikipedia.org/wiki/List_of_statistics_articles",
+          "score": 1.0,
+          "engines": [
+            "wikipedia"
+          ],
+          "snippet": "circular quantities Mean percentage error Mean preserving spread Mean reciprocal rank Mean signed difference Mean square quantization error Mean square weighted"
+        },
+        {
+          "rank": 2,
+          "title": "Vertex operator algebra",
+          "url": "https://en.wikipedia.org/wiki/Vertex_operator_algebra",
+          "score": 0.968,
+          "engines": [
+            "wikipedia"
+          ],
+          "snippet": "q1/24 times the weight −1/2 modular form 1/η (the reciprocal of the Dedekind eta function). The rank n free boson then has an n parameter family of Virasoro"
+        },
+        {
+          "rank": 3,
+          "title": "Positional voting",
+          "url": "https://en.wikipedia.org/wiki/Positional_voting",
+          "score": 0.938,
+          "engines": [
+            "wikipedia"
+          ],
+          "snippet": "progression going up in rank order while r is the complementary common ratio descending in rank. Therefore, r is the reciprocal of R and the r ratios are"
+        }
+      ]
+    },
+    {
+      "query": "temps de cuisson oeuf dur",
+      "ms": 283,
+      "failed": "the keyless sources found nothing relevant for “temps de cuisson oeuf dur” (DuckDuckGo is resting: DuckDuckGo answered a challenge page (captcha or rate limit); Mojeek is resting: Mojeek answered a challenge page (captcha or rate limit); Stack Overflow and Hacker News were not asked: the question names no code and no news; 10 results talked about another subject and were dropped)",
+      "notes": [],
+      "hits": []
+    }
+  ]
+}

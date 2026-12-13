@@ -1,0 +1,3 @@
+For an Architecture, give each Panel or Item you want to link its own named statement and name it in quotes in a Flow: Flow("api", "storage"). Put linked boxes side by side or one above the other, so that no arrow crosses a third box; keep a Panel to a handful of Items and a Flow label to a few words. A poster of stages (a pipeline, a platform): direction "row", framed true, Items of shape cylinder for databases, Flows of style block between stages.
+
+An Architecture also says: a system in layers (Panels in a framed Architecture); a procedure that is running or ran (Items with a status: todo, running, done, failed); a decision, a diagnosis or a loop (an Item of shape decision with one labelled, toned Flow per branch: Yes green, No red).

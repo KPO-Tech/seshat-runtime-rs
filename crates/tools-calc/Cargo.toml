@@ -1,0 +1,23 @@
+[package]
+name = "seshat-tools-calc"
+description = "A spreadsheet formula engine and the calculate tool for the Seshat agent library: arithmetic, statistics and finance, exact."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[dependencies]
+seshat-core-types.workspace = true
+seshat-agent-tools.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+schemars.workspace = true
+
+[dev-dependencies]
+tokio = { workspace = true, features = ["rt", "macros", "test-util"] }
+tempfile.workspace = true
+
+[lints]
+workspace = true

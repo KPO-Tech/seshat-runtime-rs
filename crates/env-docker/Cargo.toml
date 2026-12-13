@@ -1,0 +1,27 @@
+[package]
+name = "seshat-env-docker"
+description = "The container place: environments that run a session's commands in a hardened Docker container (Linux first)."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[dependencies]
+seshat-env-api.workspace = true
+seshat-tools-process.workspace = true
+seshat-core-egress.workspace = true
+bollard.workspace = true
+futures-util = { workspace = true, features = ["std"] }
+tokio = { workspace = true, features = ["rt", "time", "sync", "io-util", "net"] }
+tokio-util.workspace = true
+seshat-core-types.workspace = true
+thiserror.workspace = true
+
+[dev-dependencies]
+tokio = { workspace = true, features = ["rt", "macros"] }
+tempfile.workspace = true
+
+[lints]
+workspace = true

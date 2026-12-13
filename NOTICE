@@ -1,0 +1,10 @@
+Seshat Runtime (Rust)
+Copyright 2026 Stéphane Kpoviessi
+
+This product is licensed under the Apache License, Version 2.0.
+
+Parts of this product may be derived from Wayland Core (https://github.com/FerroxLabs/wayland-core),
+Copyright 2026 Ferrox Labs, licensed under the Apache License, Version 2.0, which is itself in part a
+derivative work of aionrs (https://github.com/iOfficeAI/aionrs), Copyright the aionrs / iOfficeAI authors,
+licensed under the Apache License, Version 2.0. Each derived file says so in its header, and
+docs/provenance.md lists them with the changes made.

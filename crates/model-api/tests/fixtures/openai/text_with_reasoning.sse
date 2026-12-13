@@ -1,0 +1,18 @@
+: hand-written in the DeepSeek / GLM format: reasoning_content, CRLF line ends, a keep-alive comment
+
+data: {"id":"r1","object":"chat.completion.chunk","choices":[{"index":0,"delta":{"role":"assistant","content":null,"reasoning_content":"The user "}}]}
+
+: keep-alive
+
+data: {"id":"r1","object":"chat.completion.chunk","choices":[{"index":0,"delta":{"content":null,"reasoning_content":"greets."}}]}
+
+data: {"id":"r1","object":"chat.completion.chunk","choices":[{"index":0,"delta":{"content":"Hello, ","reasoning_content":null}}]}
+
+data: {"id":"r1","object":"chat.completion.chunk","choices":[{"index":0,"delta":{"content":"café!"},"finish_reason":null}]}
+
+data: {"id":"r1","object":"chat.completion.chunk","choices":[{"index":0,"delta":{},"finish_reason":"stop"}]}
+
+data: {"id":"r1","object":"chat.completion.chunk","choices":[],"usage":{"prompt_tokens":100,"completion_tokens":9,"total_tokens":109,"prompt_tokens_details":{"cached_tokens":80}}}
+
+data: [DONE]
+

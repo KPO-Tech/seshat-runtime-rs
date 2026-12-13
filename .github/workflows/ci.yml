@@ -1,0 +1,208 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Debug information and incremental files fill a runner's disk (the Ubuntu check ran out of it): no job needs them.
+env:
+  CARGO_INCREMENTAL: 0
+  CARGO_PROFILE_DEV_DEBUG: 0
+  CARGO_PROFILE_TEST_DEBUG: 0
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: Check (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        # One scope everywhere since the GPUI client left the workspace (ADR 0017, step 19.1): no window to leave out.
+        os: [windows-latest, ubuntu-latest, macos-latest]
+    steps:
+      - uses: actions/checkout@v7
+
+      # rustup reads rust-toolchain.toml and installs the pinned version with clippy and rustfmt.
+      - name: Toolchain
+        run: rustup show active-toolchain || rustup toolchain install
+
+      - uses: Swatinem/rust-cache@v2
+
+      # The Windows runner is an administrator, which Seshat refuses the autonomous modes to: the tests are told it is not
+      # (read by debug builds only, `running_elevated`).
+      - name: cargo xtask check
+        run: cargo xtask check
+        env:
+          SESHAT_TEST_NOT_ELEVATED: 1
+
+  # The page of Seshat Studio (apps/seshat-studio, the Electron app) is a Node project of its own, outside the Cargo workspace:
+  # neither `cargo xtask check` nor the job above sees it, so its type check and its tests run in a job of their own (14.20e2).
+  studio:
+    name: Studio page
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: apps/seshat-studio/package-lock.json
+
+      - name: Install
+        working-directory: apps/seshat-studio
+        run: npm ci --no-audit --no-fund
+
+      - name: Type check
+        working-directory: apps/seshat-studio
+        run: npm run typecheck
+
+      - name: Tests
+        working-directory: apps/seshat-studio
+        run: npm test
+
+      - name: Shell tests
+        working-directory: apps/seshat-studio
+        run: npm run test:shell
+
+  # The sidecar is its own workspace, with its own toolchain pin and `unsafe` rule: the root check never sees it.
+  # Windows is where its AppContainer backend lives; Linux is where the next backend will land (14.23c).
+  sandboxd:
+    name: Sandbox sidecar (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Toolchain
+        working-directory: sidecars/seshat-sandboxd
+        run: rustup show active-toolchain || rustup toolchain install
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: sidecars/seshat-sandboxd -> target
+
+      - name: Format
+        working-directory: sidecars/seshat-sandboxd
+        run: cargo fmt --check
+
+      - name: Clippy
+        working-directory: sidecars/seshat-sandboxd
+        run: cargo clippy --all-targets -- -D warnings
+
+      - name: Tests
+        working-directory: sidecars/seshat-sandboxd
+        run: cargo test --locked
+
+  # The standing check of the sandbox (23.8), by hand before a release (`Run workflow`): the sidecar built, the tests that
+  # need its program, then commands confined by it, timed, the registries reached. Not on each pull request, for the
+  # minutes it takes. What a runner lacks is listed as not run in the table, which is kept even when the check fails.
+  sandbox:
+    name: Sandbox check (${{ matrix.os }})
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Toolchain
+        run: rustup show active-toolchain || rustup toolchain install
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: |
+            . -> target
+            sidecars/seshat-sandboxd -> target
+
+      - name: cargo xtask sandbox
+        run: cargo xtask sandbox --live
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sandbox-standing-${{ matrix.os }}
+          if-no-files-found: warn
+          path: target/sandbox-standing-*.md
+
+  # The installers (NSIS on Windows; deb, rpm and AppImage on Linux), built by hand (`Run workflow`) because a release build of the host plus the
+  # packaging takes a long time. Linux builds on the oldest Ubuntu offered, so that the package runs on the newer ones.
+  bundle:
+    name: Installers (${{ matrix.os }})
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-22.04, windows-latest]
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: apps/seshat-studio/package-lock.json
+
+      - name: Toolchain
+        run: rustup show active-toolchain || rustup toolchain install
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: |
+            . -> target
+            sidecars/seshat-sandboxd -> target
+
+      - name: Dependencies
+        run: make studio-install
+
+      - name: Installers
+        run: make studio-bundle
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: studio-${{ matrix.os }}
+          if-no-files-found: error
+          path: |
+            apps/seshat-studio/release/*.exe
+            apps/seshat-studio/release/*.deb
+            apps/seshat-studio/release/*.rpm
+            apps/seshat-studio/release/*.AppImage
+
+  # 14.x licences (ADR 0016): every dependency of the three Cargo trees has a licence `deny.toml` allows, and Studio's npm
+  # packages are listed for a person to read (`docs/licensing.md`).
+  licenses:
+    name: Licences
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        manifest:
+          - Cargo.toml
+          - sidecars/seshat-sandboxd/Cargo.toml
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: EmbarkStudios/cargo-deny-action@v2
+        with:
+          manifest-path: ${{ matrix.manifest }}
+          command: check licenses

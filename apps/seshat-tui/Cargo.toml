@@ -1,0 +1,34 @@
+[package]
+name = "seshat-tui"
+description = "seshat-tui, the terminal client: a conversation with the agent, in a terminal."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[dependencies]
+seshat-core-types.workspace = true
+# The permission rules a turn is given, and the stop reason a turn ends on.
+seshat-agent-loop.workspace = true
+seshat-host.workspace = true
+# The answers the client gives when no one can be asked (19.2 refuses a change; 19.3 asks).
+seshat-core-human.workspace = true
+seshat-model-api.workspace = true
+# The providers page reads the model's window, its price and where the facts came from.
+seshat-model-catalog.workspace = true
+# 19.2: the cells, the layout and the test buffer.
+ratatui.workspace = true
+crossterm.workspace = true
+# 19.2: the answer is Markdown, read with the same parser the tools use.
+pulldown-cmark.workspace = true
+# The landing page's mark: the brand's PNG, drawn with braille dots.
+image.workspace = true
+tokio = { workspace = true, features = ["rt", "sync"] }
+
+[dev-dependencies]
+serde_json.workspace = true
+
+[lints]
+workspace = true

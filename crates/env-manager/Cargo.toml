@@ -1,0 +1,29 @@
+[package]
+name = "seshat-env-manager"
+description = "The environments of a host: which place each session's commands run in, found by lookup, started when needed and refused when they cannot be."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[dependencies]
+seshat-env-api.workspace = true
+tokio-util.workspace = true
+# 31.E9: the gate that keeps an environment from being stopped while it is started.
+tokio = { workspace = true, features = ["sync"] }
+# 31.E7: the shared files of a team (the checksum of what is stored and handed out).
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+thiserror.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true
+seshat-env-confined.workspace = true
+seshat-tools-process.workspace = true
+tokio = { workspace = true, features = ["rt", "macros"] }
+
+[lints]
+workspace = true

@@ -1,0 +1,23 @@
+{
+  "title": "Tâches planifiées",
+  "subtitle": "Le travail que l'agent fait de lui-même, une fois ou selon un calendrier.",
+  "loading": "Chargement des tâches…",
+  "error": "Impossible de lire les tâches.",
+  "retry": "Réessayer",
+  "empty": {
+    "title": "Aucune tâche planifiée pour l'instant",
+    "body": "Demandez-le à l'agent dans une conversation, par exemple : « chaque jour ouvré à 8 h, résume l'actualité de mon projet ». Il crée la tâche, et elle apparaît ici."
+  },
+  "status": { "active": "Active", "paused": "En pause", "done": "Terminée", "running": "En cours" },
+  "mode": { "auto": "Peut modifier des fichiers", "autoHint": "Cette tâche peut modifier des fichiers et lancer des commandes sans demander." },
+  "trigger": { "cron": "Cron {{expr}} (UTC)", "every": "Toutes les {{interval}}", "once": "Une fois, {{at}}" },
+  "fact": { "schedule": "Calendrier", "next": "Prochaine exécution", "last": "Dernière exécution", "runs": "Exécutions", "none": "—", "never": "Jamais" },
+  "run": { "running": "En cours", "success": "Terminée", "error": "Échec" },
+  "runNow": "Lancer maintenant",
+  "pause": "Mettre en pause",
+  "resume": "Reprendre",
+  "delete": "Supprimer",
+  "openConversation": "Ouvrir la conversation",
+  "history": "Historique ({{count}})",
+  "confirmDelete": "Supprimer la tâche « {{name}} » et son historique ?"
+}

@@ -1,0 +1,35 @@
+
+== photosynthèse définition simple
+   3 hits in 367 ms, dropped 16, insufficient true
+   [EngineReport { engine: "duckduckgo", family: Some("Bing's index"), outcome: Blocked, results: 0 }]
+   [EngineReport { engine: "bing", family: Some("Bing's index"), outcome: Answered, results: 10 }]
+   [EngineReport { engine: "mojeek", family: Some("Mojeek's index"), outcome: Blocked, results: 0 }]
+   [EngineReport { engine: "wikipedia", family: Some("Wikipedia"), outcome: Answered, results: 10 }]
+   [EngineReport { engine: "stackexchange", family: Some("Stack Exchange"), outcome: NotAsked, results: 0 }]
+   [EngineReport { engine: "hackernews", family: Some("Hacker News"), outcome: NotAsked, results: 0 }]
+   note: DuckDuckGo blocked the request (DuckDuckGo answered a challenge page (captcha or rate limit)), left out for an hour
+   note: Mojeek blocked the request (Mojeek answered a challenge page (captcha or rate limit)), left out for an hour
+   note: Stack Overflow and Hacker News were not asked: the question names no code and no news
+   1. projetecolo.comhttps://www.projetecolo.com › qu-est-ce-que-la-photosynthese-definition... | https://www.projetecolo.com/qu-est-ce-que-la-photosynthese-definition-principe-et-formule-19.html
+      score 1.00, from [HitSource { engine: "bing", rank: 2 }]
+      Qu'est-ce que la photosynth&#232;se - D&#233;finition, principe et formule20 juin 2025&nbsp;&#0183;&#32;Voyons d'abord quelle est la d&#233;
+   2. futura-sciences.comhttps://www.futura-sciences.com › planete › definitions | https://www.futura-sciences.com/planete/definitions/botanique-photosynthese-227/
+      score 0.94, from [HitSource { engine: "bing", rank: 6 }]
+      D&#233;finition | Photosynth&#232;se : qu'est-ce que c'est ? | plan&#232;te22 janv. 2024&nbsp;&#0183;&#32;Photosynth&#232;se en C3 : c'est l
+   3. Biologie | https://fr.wikipedia.org/wiki/Biologie
+      score 0.50, from [HitSource { engine: "wikipedia", rank: 8 }]
+      expérimentale ; ce serait là une définition a priori et « la méthode qui consiste à définir et à tout déduire d'une définition peut convenir
+
+== prix immobilier Abidjan 2026
+   1 hits in 573 ms, dropped 19, insufficient true
+   [EngineReport { engine: "bing", family: Some("Bing's index"), outcome: Answered, results: 10 }]
+   [EngineReport { engine: "wikipedia", family: Some("Wikipedia"), outcome: Answered, results: 10 }]
+   [EngineReport { engine: "hackernews", family: Some("Hacker News"), outcome: NoResults, results: 0 }]
+   [EngineReport { engine: "stackexchange", family: Some("Stack Exchange"), outcome: NotAsked, results: 0 }]
+   [EngineReport { engine: "duckduckgo", family: Some("Bing's index"), outcome: Rested, results: 0 }]
+   [EngineReport { engine: "mojeek", family: Some("Mojeek's index"), outcome: Rested, results: 0 }]
+   note: DuckDuckGo is resting: DuckDuckGo answered a challenge page (captcha or rate limit)
+   note: Mojeek is resting: Mojeek answered a challenge page (captcha or rate limit)
+   1. Tia Philomène Glao | https://fr.wikipedia.org/wiki/Tia_Philomène_Glao
+      score 1.00, from [HitSource { engine: "wikipedia", rank: 7 }]
+      mars 2026) Fraternité Matin, « avis de constitution », sur abidjan.net, 21 août 2014 (consulté le 8 mars 2026) république de Côte d'Ivoire, 

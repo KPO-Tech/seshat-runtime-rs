@@ -1,0 +1,45 @@
+[package]
+name = "seshat-tools-process"
+description = "Tools that run programs for the Seshat agent library: the process helper, bash and powershell, background jobs and project checks."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[dependencies]
+seshat-core-types.workspace = true
+seshat-agent-tools.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+schemars.workspace = true
+futures-util = { workspace = true, features = ["std"] }
+tokio = { workspace = true, features = ["process", "io-util", "time", "sync", "rt"] }
+tokio-util.workspace = true
+process-wrap.workspace = true
+
+[target.'cfg(windows)'.dependencies]
+windows.workspace = true
+
+[dev-dependencies]
+tokio = { workspace = true, features = ["rt", "rt-multi-thread", "macros", "test-util"] }
+tempfile.workspace = true
+
+# Runs its own binary as the child process, so it needs its own `main`.
+[[test]]
+name = "process"
+harness = false
+
+# Runs its own binary as the shell, to see the arguments the tool passes.
+[[test]]
+name = "shell"
+harness = false
+
+# Runs its own binary as the shell, which plays a server, a process tree or a prompt.
+[[test]]
+name = "jobs"
+harness = false
+
+[lints]
+workspace = true

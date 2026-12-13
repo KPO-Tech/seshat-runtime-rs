@@ -1,0 +1,2 @@
+# The sidecar keeps rustfmt's defaults, as in the Go repository it came from (this repository's own
+# rustfmt.toml would otherwise apply here).

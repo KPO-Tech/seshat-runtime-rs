@@ -1,0 +1,27 @@
+[package]
+name = "seshat-model-download"
+description = "Resumable file downloads for the Seshat agent library: big model files through the egress client, with progress, cancel and a checksum."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[dependencies]
+seshat-core-types.workspace = true
+seshat-core-egress.workspace = true
+# Header types only: requests are built by the egress client.
+reqwest.workspace = true
+futures-core.workspace = true
+sha2.workspace = true
+tokio = { workspace = true, features = ["rt", "sync", "time", "fs", "io-util"] }
+tokio-util.workspace = true
+
+[dev-dependencies]
+futures-util = { workspace = true, features = ["std"] }
+tempfile.workspace = true
+tokio = { workspace = true, features = ["rt", "rt-multi-thread", "macros", "net", "io-util", "time", "fs"] }
+
+[lints]
+workspace = true

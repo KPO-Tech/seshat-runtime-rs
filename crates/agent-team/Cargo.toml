@@ -1,0 +1,31 @@
+[package]
+name = "seshat-agent-team"
+description = "Teams of the Seshat agent library: agents calling agents, within the authority of the caller."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[dependencies]
+seshat-core-types.workspace = true
+seshat-agent-tools.workspace = true
+seshat-agent-loop.workspace = true
+# 8.2: the patterns are graphs, over a state that can be checkpointed.
+seshat-agent-graph.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+# `std` for running the members of a parallel team together.
+futures-util = { workspace = true, features = ["std"] }
+# 14.5: the sub-agents the parent starts in the background run as tasks; waiting for one is a watch with a time-out.
+tokio = { workspace = true, features = ["rt", "sync", "time"] }
+
+[dev-dependencies]
+# The live example talks to real providers.
+seshat-model-api = { workspace = true, features = ["openai", "anthropic"] }
+tokio = { workspace = true, features = ["rt", "rt-multi-thread", "test-util", "macros"] }
+tempfile.workspace = true
+
+[lints]
+workspace = true

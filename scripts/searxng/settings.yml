@@ -1,0 +1,14 @@
+# SearXNG for local tests: the default settings, plus the JSON format the `searxng` provider reads (off by default).
+use_default_settings: true
+
+server:
+  # A local test instance only: never reuse this key for an instance reachable from elsewhere.
+  secret_key: "seshat-local-test-only-not-a-secret"
+  # The limiter needs a Valkey/Redis next to it; a single local user does not need it.
+  limiter: false
+  image_proxy: false
+
+search:
+  formats:
+    - html
+    - json

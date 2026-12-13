@@ -1,0 +1,37 @@
+[package]
+name = "seshat-tools-documents"
+description = "Document tools for the Seshat agent library: write_xlsx, write_docx, notebooks, present_artifact and render_document_page."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[dependencies]
+seshat-core-types.workspace = true
+# The file tools' paths, their shared `FileStates`, and the formula engine `write_xlsx` computes with.
+seshat-agent-tools.workspace = true
+seshat-tools-calc.workspace = true
+seshat-tools-files.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+schemars.workspace = true
+base64.workspace = true
+rust_xlsxwriter.workspace = true
+docx-rs.workspace = true
+pulldown-cmark.workspace = true
+pdfium-render = { workspace = true, optional = true }
+image = { workspace = true, optional = true }
+
+[features]
+# render_document_page: a PDF page drawn as an image by pdfium (the library is loaded at run time, shipped beside the app).
+render = ["dep:pdfium-render", "dep:image"]
+
+[dev-dependencies]
+tokio = { workspace = true, features = ["rt", "rt-multi-thread", "test-util"] }
+tempfile.workspace = true
+zip.workspace = true
+
+[lints]
+workspace = true

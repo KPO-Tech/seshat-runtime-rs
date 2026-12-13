@@ -1,0 +1,6 @@
+# LF everywhere, so files are identical on Windows, Linux and macOS.
+* text=auto eol=lf
+*.png binary
+*.ico binary
+# Recorded and hand-written streams keep their exact bytes (some test CRLF line ends).
+*.sse -text

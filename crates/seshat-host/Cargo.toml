@@ -1,0 +1,85 @@
+[package]
+name = "seshat-host"
+description = "The local host of the Seshat apps: sessions, settings, files and workspaces of one user, behind the platform traits."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[dependencies]
+seshat-core-types.workspace = true
+seshat-agent-loop.workspace = true
+seshat-core-human.workspace = true
+seshat-agent-prompt.workspace = true
+seshat-agent-tools.workspace = true
+seshat-tools-calc.workspace = true
+seshat-tools-files = { workspace = true, features = ["pdf", "search"] }
+seshat-tools-process.workspace = true
+seshat-tools-work.workspace = true
+seshat-tools-documents = { workspace = true, features = ["render"] }
+seshat-tools-code.workspace = true
+seshat-agent-team.workspace = true
+seshat-agent-skills.workspace = true
+seshat-agent-memory.workspace = true
+# 20.3: the embedder of the memory search by meaning.
+seshat-model-embed.workspace = true
+seshat-agent-sandbox.workspace = true
+# 31.E3: the places a session's commands run in.
+seshat-env-api.workspace = true
+seshat-env-confined.workspace = true
+seshat-env-manager.workspace = true
+seshat-agent-mailbox.workspace = true
+seshat-agent-wakeup.workspace = true
+seshat-agent-team-memory.workspace = true
+seshat-agent-meetings.workspace = true
+seshat-agent-playbooks.workspace = true
+seshat-agent-graph.workspace = true
+# 31.E5: the container place, opt in (it is not in the default features).
+seshat-env-docker = { workspace = true, optional = true }
+seshat-env-microvm = { workspace = true, optional = true }
+seshat-agent-mcp = { workspace = true, features = ["stdio", "http"] }
+# `pdf`: web_fetch reads a PDF as read_file does (14.8d1); `browser`: pages that need JavaScript (14.8d2).
+seshat-web-fetch = { workspace = true, features = ["pdf"] }
+seshat-web-search = { workspace = true, features = ["semantic"] }
+seshat-web-browser.workspace = true
+futures-util = { workspace = true, features = ["std"] }
+seshat-agent-store = { workspace = true, features = ["sqlite"] }
+seshat-model-api = { workspace = true, features = ["openai", "anthropic", "codex", "gemini"] }
+seshat-model-catalog.workspace = true
+seshat-core-egress.workspace = true
+seshat-model-local = { workspace = true, features = ["ollama", "llamacpp", "vllm", "huggingface", "install"] }
+# 15.3b: model downloads, and the memory and disk of this machine.
+seshat-model-download.workspace = true
+sysinfo = { version = "0.40.3", default-features = false, features = ["system", "disk"] }
+reqwest.workspace = true
+# 14.10d2: a skill repository downloaded as GitHub's zip when git is not installed.
+zip.workspace = true
+# 14.9d2: a previewed page's CDN addresses, and the cache of its libraries.
+regex.workspace = true
+sha2.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tokio = { workspace = true, features = ["rt", "sync", "time", "process"] }
+# 14.9d3b: the host's servers end with it (a Windows job object), without `unsafe` here.
+process-wrap.workspace = true
+
+[target.'cfg(windows)'.dependencies]
+# The `CREATE_NO_WINDOW` value process-wrap takes; already a dependency of process-wrap.
+windows.workspace = true
+
+[features]
+# The container place (phase 31): `Host::docker_connect` adds it to the environments.
+docker = ["dep:seshat-env-docker"]
+# The micro-VM place (phase 31, E10): `Host::microvm_connect` adds it to the environments.
+microvm = ["dep:seshat-env-microvm"]
+
+[dev-dependencies]
+tempfile.workspace = true
+tokio-util.workspace = true
+schemars.workspace = true
+tokio = { workspace = true, features = ["rt", "macros", "time", "net", "io-util"] }
+
+[lints]
+workspace = true

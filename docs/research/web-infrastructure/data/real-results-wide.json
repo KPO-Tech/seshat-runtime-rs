@@ -1,0 +1,4035 @@
+{
+  "started_epoch_s": 1796215593,
+  "queries": [
+    {
+      "query": "how to stop a runaway process on linux",
+      "ms": 736,
+      "failed": null,
+      "notes": [
+        "Mojeek blocked the request (Mojeek answered a challenge page (captcha or rate limit)), left out for an hour",
+        "Bing answered with pages about another subject than the query; its results were left out",
+        "Wikipedia answered with pages about another subject than the query; its results were left out"
+      ],
+      "hits": [
+        {
+          "rank": 1,
+          "title": "www.linux.com/training-tutorials/stopping-runaway-applications-linux/",
+          "url": "https://www.linux.com/training-tutorials/stopping-runaway-applications-linux/",
+          "score": 1.0,
+          "engines": [
+            "duckduckgo"
+          ],
+          "snippet": "Stopping Runaway Applications in Linux www.linux.com/training-tutorials/stopping-runaway-applications-linux/ To kill that application quickly, the command killall midori would do the trick. The only trick to killall is the exact name of the process must be known (such as firefox-bin and not firefox.) Killing a Process Using a GUI Many Linux users will prefer to use a graphical tool for the killing of rogue applications."
+        },
+        {
+          "rank": 2,
+          "title": "www.baeldung.com/linux/kill-overloaded-terminals",
+          "url": "https://www.baeldung.com/linux/kill-overloaded-terminals",
+          "score": 0.977,
+          "engines": [
+            "duckduckgo"
+          ],
+          "snippet": "Overloaded Terminals or How To Kill a Runaway cat in Linux www.baeldung.com/linux/kill-overloaded-terminals In this article, we discussed how to handle overburdened terminals with the primary example of a runaway cat command. In conclusion, there are multiple ways to overwhelm a terminal, but also many methods to either rescue it or kill the overwhelming process after."
+        },
+        {
+          "rank": 3,
+          "title": "medium.com/@sukanthi2000r/how-one-runaway-process-can-crash-your-entire-linux-system-and-how-to-stop-it-b6a51f1fedaa",
+          "url": "https://medium.com/@sukanthi2000r/how-one-runaway-process-can-crash-your-entire-linux-system-and-how-to-stop-it-b6a51f1fedaa",
+          "score": 0.971,
+          "engines": [
+            "duckduckgo"
+          ],
+          "snippet": "How One Runaway Process Can Crash Your Entire Linux System - Medium medium.com/@sukanthi2000r/how-one-runaway-process-can-crash-your-entire-linux-system-and-how-to-stop-it-b6a51f1fedaa All of this happened because one runaway process choked the entire system. This is why Linux process management matters. 🧠 What Is a Process in Linux? A process is simply a running program."
+        },
+        {
+          "rank": 4,
+          "title": "www.fosslinux.com/45755/ways-kill-process-linux.htm",
+          "url": "https://www.fosslinux.com/45755/ways-kill-process-linux.htm",
+          "score": 0.954,
+          "engines": [
+            "duckduckgo"
+          ],
+          "snippet": "5 Quick Ways to Kill a Process in Linux (2026 Guide) www.fosslinux.com/45755/ways-kill-process-linux.htm Arjun&#x27;s Systems Brief: I have managed Linux servers for over a decade, and knowing how to kill a runaway process is a skill that separates casual users from administrators who keep systems online. This guide covers every method I rely on in production, from the gentle SIGTERM to the nuclear SIGKILL, plus the tools that make process management second nature."
+        },
+        {
+          "rank": 5,
+          "title": "cmdcv.com/en/guides/how-do-i-find-and-stop-runaway-processes-on-linux",
+          "url": "https://cmdcv.com/en/guides/how-do-i-find-and-stop-runaway-processes-on-linux",
+          "score": 0.949,
+          "engines": [
+            "duckduckgo"
+          ],
+          "snippet": "How do I find and stop runaway processes on Linux? cmdcv.com/en/guides/how-do-i-find-and-stop-runaway-processes-on-linux Related guides How do I find what is holding a port on Linux? ss state filters isolate the listener, lsof maps it to the process, nc probes independently."
+        },
+        {
+          "rank": 6,
+          "title": "www.cs.utexas.edu/faq/693",
+          "url": "https://www.cs.utexas.edu/faq/693",
+          "score": 0.916,
+          "engines": [
+            "duckduckgo"
+          ],
+          "snippet": "How do I find a process I know I must have running that I can&#x27;t see ... www.cs.utexas.edu/faq/693 To find a runaway process, use the ps command. On linux machines type ps -augx. The man pages (man ps) show all possible flags. To kill a process once you&#x27;ve found its process ID (PID), type &quot;kill PID&quot;. If that doesn&#x27;t work, you can use &quot;kill -9 PID&quot;. If you need to kill all your processes, you can ..."
+        },
+        {
+          "rank": 7,
+          "title": "linuxvox.com/blog/can-i-abort-the-current-running-bash-command/",
+          "url": "https://linuxvox.com/blog/can-i-abort-the-current-running-bash-command/",
+          "score": 0.913,
+          "engines": [
+            "duckduckgo"
+          ],
+          "snippet": "How to Abort a Running Bash Command: Stop Long-Running Processes Like ... linuxvox.com/blog/can-i-abort-the-current-running-bash-command/ In this guide, we&#x27;ll demystify the process of terminating Bash commands, from simple keyboard shortcuts to advanced process-killing techniques. We&#x27;ll focus on real-world scenarios, such as stopping a runaway `find` command, and explain how to identify, target, and terminate processes safely and efficiently."
+        },
+        {
+          "rank": 8,
+          "title": "www.sfu.ca/fas/computing/support/csil/unix/kill-processes.html",
+          "url": "https://www.sfu.ca/fas/computing/support/csil/unix/kill-processes.html",
+          "score": 0.912,
+          "engines": [
+            "duckduckgo"
+          ],
+          "snippet": "How to kill Linux/Unix Processes - Simon Fraser University www.sfu.ca/fas/computing/support/csil/unix/kill-processes.html How to kill Linux/Unix Processes The Concern Some CSIL Linux users experience either slowness from their system or applications that simply stop responding to user inputs. Slow (long response time) of a system might indicate ORPHANED or RUNAWAY process (es). FROZEN or HUNG processes may appear for numerous reasons."
+        },
+        {
+          "rank": 9,
+          "title": "unix.stackexchange.com/questions/281006/how-to-identify-kill-runaway-processes-that-runs-exits-then-runs-again",
+          "url": "https://unix.stackexchange.com/questions/281006/how-to-identify-kill-runaway-processes-that-runs-exits-then-runs-again",
+          "score": 0.887,
+          "engines": [
+            "duckduckgo"
+          ],
+          "snippet": "centos - How to identify &amp; kill runaway processes that runs, exits ... unix.stackexchange.com/questions/281006/how-to-identify-kill-runaway-processes-that-runs-exits-then-runs-again Question How can I identify a program caught in an endless loop; where it runs, dies, then runs again? How can I kill it and prevent it from starting again - is reinstalling the package the only way? Background I&#x27;ve just removed the sos package from a CentOS 6.7 machine in order to stop it running sosreport as root around once every minute, which was tying up major resources and slowing down ..."
+        },
+        {
+          "rank": 10,
+          "title": "www.ibm.com/docs/en/zos/2.1.0?topic=processes-killing-runaway-process",
+          "url": "https://www.ibm.com/docs/en/zos/2.1.0?topic=processes-killing-runaway-process",
+          "score": 0.875,
+          "engines": [
+            "duckduckgo"
+          ],
+          "snippet": "Killing a runaway process - IBM www.ibm.com/docs/en/zos/2.1.0?topic=processes-killing-runaway-process Before you can kill an application program&#x27;s processes, you must know the process IDs to send a kill signal to. See Obtaining the status of z/OS UNIX application program processes for information on how to do this. It is possible to add signal-handling code to your XL C/C++ application program, enabling it to monitor the status of its processes."
+        },
+        {
+          "rank": 11,
+          "title": "C# Create Detached Process on Linux",
+          "url": "https://stackoverflow.com/questions/64079577/c-create-detached-process-on-linux",
+          "score": 0.796,
+          "engines": [
+            "stackexchange"
+          ],
+          "snippet": "A Stack Overflow question, answered, score 9; tags: c#, .net, linux."
+        },
+        {
+          "rank": 12,
+          "title": "How to stop runaway processes",
+          "url": "https://stackoverflow.com/questions/5862436/how-to-stop-runaway-processes",
+          "score": 0.769,
+          "engines": [
+            "stackexchange"
+          ],
+          "snippet": "A Stack Overflow question, answered, score 0; tags: iphone, multithreading, ios, race-condition."
+        }
+      ],
+      "pool": []
+    },
+    {
+      "query": "why does my rust program use so much memory",
+      "ms": 796,
+      "failed": null,
+      "notes": [
+        "DuckDuckGo blocked the request (DuckDuckGo answered a challenge page (captcha or rate limit)), left out for an hour",
+        "Mojeek is resting: Mojeek answered a challenge page (captcha or rate limit)"
+      ],
+      "hits": [
+        {
+          "rank": 1,
+          "title": "Why do Rust programs use so much more memory than the C, Haskell and OCaml versions?",
+          "url": "https://stackoverflow.com/questions/32762102/why-do-rust-programs-use-so-much-more-memory-than-the-c-haskell-and-ocaml-versi",
+          "score": 1.0,
+          "engines": [
+            "stackexchange"
+          ],
+          "snippet": "A Stack Overflow question, answered, score 51; tags: rust."
+        },
+        {
+          "rank": 2,
+          "title": "Why my program use so much memory?",
+          "url": "https://stackoverflow.com/questions/12170439/why-my-program-use-so-much-memory",
+          "score": 0.968,
+          "engines": [
+            "stackexchange"
+          ],
+          "snippet": "A Stack Overflow question, answered, score 5; tags: haskell, memory-leaks."
+        },
+        {
+          "rank": 3,
+          "title": "List of programming languages by type",
+          "url": "https://en.wikipedia.org/wiki/List_of_programming_languages_by_type",
+          "score": 0.89,
+          "engines": [
+            "wikipedia"
+          ],
+          "snippet": "Objective-C Objective-C++ PostScript Rust V Vala Some programming languages without the inherent ability to manually manage memory, like Cython, Swift, and Scala"
+        },
+        {
+          "rank": 4,
+          "title": "Lightning Memory-Mapped Database",
+          "url": "https://en.wikipedia.org/wiki/Lightning_Memory-Mapped_Database",
+          "score": 0.844,
+          "engines": [
+            "wikipedia"
+          ],
+          "snippet": "their use of Berkeley DB, with a preference for LMDB. There are wrappers for several programming languages, such as C++, Java, Python, Lua, Rust, Go, Ruby"
+        },
+        {
+          "rank": 5,
+          "title": "Show HN: The Mog Programming Language",
+          "url": "https://moglang.org",
+          "score": 0.68,
+          "engines": [
+            "hackernews"
+          ],
+          "snippet": "On Hacker News: 163 points, 83 comments."
+        }
+      ],
+      "pool": []
+    },
+    {
+      "query": "difference between a mutex and a semaphore",
+      "ms": 631,
+      "failed": null,
+      "notes": [
+        "Bing answered with pages about another subject than the query; its results were left out",
+        "Wikipedia answered with pages about another subject than the query; its results were left out",
+        "DuckDuckGo is resting: DuckDuckGo answered a challenge page (captcha or rate limit)",
+        "Mojeek is resting: Mojeek answered a challenge page (captcha or rate limit)"
+      ],
+      "hits": [
+        {
+          "rank": 1,
+          "title": "Difference between binary semaphore and mutex",
+          "url": "https://stackoverflow.com/questions/62814/difference-between-binary-semaphore-and-mutex",
+          "score": 1.0,
+          "engines": [
+            "stackexchange"
+          ],
+          "snippet": "A Stack Overflow question, answered, score 1025; tags: multithreading, operating-system, mutex, semaphore, binary-semaphore."
+        },
+        {
+          "rank": 2,
+          "title": "Difference between Mutex and Semaphore=1?",
+          "url": "https://stackoverflow.com/questions/44598559/difference-between-mutex-and-semaphore-1",
+          "score": 0.999,
+          "engines": [
+            "stackexchange"
+          ],
+          "snippet": "A Stack Overflow question, answered, score 2; tags: multithreading, language-agnostic, mutex, semaphore."
+        },
+        {
+          "rank": 3,
+          "title": "What is the difference between lock, mutex and semaphore?",
+          "url": "https://stackoverflow.com/questions/2332765/what-is-the-difference-between-lock-mutex-and-semaphore",
+          "score": 0.967,
+          "engines": [
+            "stackexchange"
+          ],
+          "snippet": "A Stack Overflow question, answered, score 734; tags: concurrency, locking, mutex, semaphore."
+        },
+        {
+          "rank": 4,
+          "title": "Actual difference between Mutex and Binary semaphore",
+          "url": "https://stackoverflow.com/questions/59292035/actual-difference-between-mutex-and-binary-semaphore",
+          "score": 0.959,
+          "engines": [
+            "stackexchange"
+          ],
+          "snippet": "A Stack Overflow question, answered, score 0; tags: multithreading, thread-safety, mutex, semaphore, binary-semaphore."
+        },
+        {
+          "rank": 5,
+          "title": "Difference between a mutex and semaphore - intra process and inter process",
+          "url": "https://stackoverflow.com/questions/27120277/difference-between-a-mutex-and-semaphore-intra-process-and-inter-process",
+          "score": 0.944,
+          "engines": [
+            "stackexchange"
+          ],
+          "snippet": "A Stack Overflow question, answered, score 4; tags: c++, multithreading, boost, mutex, semaphore."
+        },
+        {
+          "rank": 6,
+          "title": "What is difference between mutex and semaphore in .Net?",
+          "url": "https://stackoverflow.com/questions/44470878/what-is-difference-between-mutex-and-semaphore-in-net",
+          "score": 0.94,
+          "engines": [
+            "stackexchange"
+          ],
+          "snippet": "A Stack Overflow question, answered, score -1; tags: .net, multithreading, synchronous."
+        },
+        {
+          "rank": 7,
+          "title": "what is the difference between binary semaphore and mutex?",
+          "url": "https://stackoverflow.com/questions/29175609/what-is-the-difference-between-binary-semaphore-and-mutex",
+          "score": 0.918,
+          "engines": [
+            "stackexchange"
+          ],
+          "snippet": "A Stack Overflow question, answered, score 4; tags: synchronization, multithreading, semaphore."
+        },
+        {
+          "rank": 8,
+          "title": "Difference between Mutex, Semaphore & Spin Locks",
+          "url": "https://stackoverflow.com/questions/23511058/difference-between-mutex-semaphore-spin-locks",
+          "score": 0.918,
+          "engines": [
+            "stackexchange"
+          ],
+          "snippet": "A Stack Overflow question, answered, score 35; tags: multithreading, ipc, mutex, semaphore, spinlock."
+        },
+        {
+          "rank": 9,
+          "title": "What is the difference between semaphore and mutex in implementation?",
+          "url": "https://stackoverflow.com/questions/4953496/what-is-the-difference-between-semaphore-and-mutex-in-implementation",
+          "score": 0.909,
+          "engines": [
+            "stackexchange"
+          ],
+          "snippet": "A Stack Overflow question, answered, score 4; tags: multithreading, synchronization, mutex, semaphore."
+        },
+        {
+          "rank": 10,
+          "title": "Monitor vs Mutex",
+          "url": "https://stackoverflow.com/questions/38159668/monitor-vs-mutex",
+          "score": 0.883,
+          "engines": [
+            "stackexchange"
+          ],
+          "snippet": "A Stack Overflow question, answered, score 57; tags: multithreading, operating-system, mutex, semaphore, monitor."
+        },
+        {
+          "rank": 11,
+          "title": "Difference between Semaphore and Mutex with respect to Priority Inversion ( and also, perhaps, priority inheritance )",
+          "url": "https://stackoverflow.com/questions/20949071/difference-between-semaphore-and-mutex-with-respect-to-priority-inversion-and",
+          "score": 0.883,
+          "engines": [
+            "stackexchange"
+          ],
+          "snippet": "A Stack Overflow question, answered, score 4; tags: java, multithreading, concurrency."
+        },
+        {
+          "rank": 12,
+          "title": "What are the differences between various threading synchronization options in C#?",
+          "url": "https://stackoverflow.com/questions/301160/what-are-the-differences-between-various-threading-synchronization-options-in-c",
+          "score": 0.881,
+          "engines": [
+            "stackexchange"
+          ],
+          "snippet": "A Stack Overflow question, answered, score 194; tags: c#, multithreading, synchronization, locking, mutex."
+        },
+        {
+          "rank": 13,
+          "title": "timing a mutex,unsynchronized threads, and a semaphore in C#",
+          "url": "https://stackoverflow.com/questions/59297457/timing-a-mutex-unsynchronized-threads-and-a-semaphore-in-c",
+          "score": 0.858,
+          "engines": [
+            "stackexchange"
+          ],
+          "snippet": "A Stack Overflow question, answered, score 0; tags: c#, multithreading, parallel-processing, mutex, semaphore."
+        },
+        {
+          "rank": 14,
+          "title": "In Linux kernel, why a mutex cannot be acquired in bottom half?",
+          "url": "https://stackoverflow.com/questions/13466941/in-linux-kernel-why-a-mutex-cannot-be-acquired-in-bottom-half",
+          "score": 0.851,
+          "engines": [
+            "stackexchange"
+          ],
+          "snippet": "A Stack Overflow question, answered, score 7; tags: linux, linux-kernel, synchronization, mutex."
+        },
+        {
+          "rank": 15,
+          "title": "How can any thread signal for release of a binary semaphore",
+          "url": "https://stackoverflow.com/questions/30008204/how-can-any-thread-signal-for-release-of-a-binary-semaphore",
+          "score": 0.84,
+          "engines": [
+            "stackexchange"
+          ],
+          "snippet": "A Stack Overflow question, answered, score 3; tags: multithreading, concurrency, locking, mutex, semaphore."
+        },
+        {
+          "rank": 16,
+          "title": "How std::mutex got unlocked in different thread?",
+          "url": "https://stackoverflow.com/questions/43487357/how-stdmutex-got-unlocked-in-different-thread",
+          "score": 0.818,
+          "engines": [
+            "stackexchange"
+          ],
+          "snippet": "A Stack Overflow question, answered, score 2; tags: c++, multithreading, c++14, mutex."
+        },
+        {
+          "rank": 17,
+          "title": "Binary Semaphore vs a ReentrantLock",
+          "url": "https://stackoverflow.com/questions/17683575/binary-semaphore-vs-a-reentrantlock",
+          "score": 0.812,
+          "engines": [
+            "stackexchange"
+          ],
+          "snippet": "A Stack Overflow question, answered, score 39; tags: java, multithreading, semaphore."
+        },
+        {
+          "rank": 18,
+          "title": "What is a valid use case for one thread accquring a semaphore and another one releasing it?",
+          "url": "https://stackoverflow.com/questions/44356909/what-is-a-valid-use-case-for-one-thread-accquring-a-semaphore-and-another-one-re",
+          "score": 0.795,
+          "engines": [
+            "stackexchange"
+          ],
+          "snippet": "A Stack Overflow question, not answered yet, score 0; tags: linux, linux-kernel."
+        },
+        {
+          "rank": 19,
+          "title": "How expensive are semaphores vs. spin locks in practice?",
+          "url": "https://stackoverflow.com/questions/16225293/how-expensive-are-semaphores-vs-spin-locks-in-practice",
+          "score": 0.789,
+          "engines": [
+            "stackexchange"
+          ],
+          "snippet": "A Stack Overflow question, answered, score 5; tags: multithreading, performance, real-time, semaphore."
+        },
+        {
+          "rank": 20,
+          "title": "Is it safe to use an Events with ThreadPool.RegisterWaitForSingleObject?",
+          "url": "https://stackoverflow.com/questions/1861944/is-it-safe-to-use-an-events-with-threadpool-registerwaitforsingleobject",
+          "score": 0.341,
+          "engines": [
+            "stackexchange"
+          ],
+          "snippet": "A Stack Overflow question, answered, score 0; tags: .net, multithreading."
+        }
+      ],
+      "pool": []
+    },
+    {
+      "query": "make http requests give up after a few seconds in rust",
+      "ms": 1023,
+      "failed": null,
+      "notes": [
+        "DuckDuckGo is resting: DuckDuckGo answered a challenge page (captcha or rate limit)",
+        "Mojeek is resting: Mojeek answered a challenge page (captcha or rate limit)"
+      ],
+      "hits": [
+        {
+          "rank": 1,
+          "title": "Make a JLabel disappear after a few seconds in java",
+          "url": "https://stackoverflow.com/questions/74628989/make-a-jlabel-disappear-after-a-few-seconds-in-java",
+          "score": 1.0,
+          "engines": [
+            "stackexchange"
+          ],
+          "snippet": "A Stack Overflow question, not answered yet, score 0; tags: java, timer, jframe, jlabel."
+        },
+        {
+          "rank": 2,
+          "title": "Android Heads-up notification disappears after a few seconds",
+          "url": "https://stackoverflow.com/questions/41639846/android-heads-up-notification-disappears-after-a-few-seconds",
+          "score": 0.995,
+          "engines": [
+            "stackexchange"
+          ],
+          "snippet": "A Stack Overflow question, answered, score 6; tags: android, notifications, heads-up-notifications."
+        },
+        {
+          "rank": 3,
+          "title": "roblox.comhttps://devforum.roblox.com › how-to-use-loadstrings",
+          "url": "https://devforum.roblox.com/t/how-to-use-loadstrings/605158",
+          "score": 0.977,
+          "engines": [
+            "bing"
+          ],
+          "snippet": "How to use loadstrings? - Scripting Support - RobloxJun 1, 2020&nbsp;&#0183;&#32;Hello! I’m basically new to loadstrings. I’m trying to make a command on my admin that goes like the following; …"
+        },
+        {
+          "rank": 4,
+          "title": "roblox.comhttps://devforum.roblox.com › viewportframe-masking",
+          "url": "https://devforum.roblox.com/t/viewportframe-masking/2964839",
+          "score": 0.924,
+          "engines": [
+            "bing"
+          ],
+          "snippet": "ViewportFrame Masking - Community Tutorials - RobloxMay 10, 2024&nbsp;&#0183;&#32;After stumbling upon an interesting interaction that meshes with erased vertex alpha have in a ViewportFrame, I’ve …"
+        },
+        {
+          "rank": 5,
+          "title": "Transport Layer Security",
+          "url": "https://en.wikipedia.org/wiki/Transport_Layer_Security",
+          "score": 0.878,
+          "engines": [
+            "wikipedia"
+          ],
+          "snippet": "port used for encrypted HTTPS traffic. Another way to set up an encrypted connection is to make a protocol-specific STARTTLS request to the server to switch"
+        },
+        {
+          "rank": 6,
+          "title": "Fusion power",
+          "url": "https://en.wikipedia.org/wiki/Fusion_power",
+          "score": 0.774,
+          "engines": [
+            "wikipedia"
+          ],
+          "snippet": "up to several hundred degrees Celsius—because of resistive heating—in seconds. A magnet quench is a \"fairly routine event\" during the operation of a particle"
+        },
+        {
+          "rank": 7,
+          "title": "reddit.comhttps://www.reddit.com › robloxgamedev",
+          "url": "https://www.reddit.com/r/robloxgamedev/",
+          "score": 0.591,
+          "engines": [
+            "bing"
+          ],
+          "snippet": "roblox gamedev - game development using roblox - RedditRules 1 All post should be game development related All posts should be directly related to game development. This means we do …"
+        },
+        {
+          "rank": 8,
+          "title": "reddit.comhttps://www.reddit.com › roblox › comments › smnrwp › wat_is_that_roblox",
+          "url": "https://www.reddit.com/r/roblox/comments/smnrwp/wat_is_that_roblox/",
+          "score": 0.582,
+          "engines": [
+            "bing"
+          ],
+          "snippet": "Wat is that roblox : r/roblox - RedditA community for Roblox, the free game building platform. This community is unofficial and is not endorsed, monitored, or run by …"
+        }
+      ],
+      "pool": []
+    },
+    {
+      "query": "how do transformers handle long documents",
+      "ms": 541,
+      "failed": null,
+      "notes": [
+        "DuckDuckGo is resting: DuckDuckGo answered a challenge page (captcha or rate limit)",
+        "Mojeek is resting: Mojeek answered a challenge page (captcha or rate limit)",
+        "Stack Overflow and Hacker News were not asked: the question names no code and no news"
+      ],
+      "hits": [
+        {
+          "rank": 1,
+          "title": "Information retrieval",
+          "url": "https://en.wikipedia.org/wiki/Information_retrieval",
+          "score": 1.0,
+          "engines": [
+            "wikipedia"
+          ],
+          "snippet": "(Bidirectional Encoder Representations from Transformers) to better understand the contextual meaning of queries and documents. This marked one of the first times"
+        },
+        {
+          "rank": 2,
+          "title": "Transformers: Revenge of the Fallen",
+          "url": "https://en.wikipedia.org/wiki/Transformers:_Revenge_of_the_Fallen",
+          "score": 0.97,
+          "engines": [
+            "wikipedia"
+          ],
+          "snippet": "Transformers: Revenge of the Fallen is a 2009 American science fiction action film based on Hasbro's Transformers toy line. It is the sequel to Transformers"
+        },
+        {
+          "rank": 3,
+          "title": "merriam-webster.comhttps://www.merriam-webster.com › dictionary › do",
+          "url": "https://www.merriam-webster.com/dictionary/do",
+          "score": 0.67,
+          "engines": [
+            "bing"
+          ],
+          "snippet": "DO Definition &amp; Meaning - Merriam-Webster6 days ago&nbsp;&#0183;&#32;Feasible comes from faire, the French verb meaning “to do.” Doable and feasible therefore originally meant literally the …Read more &nbsp;"
+        },
+        {
+          "rank": 4,
+          "title": "cambridge.orghttps://dictionary.cambridge.org › dictionary › english › do",
+          "url": "https://dictionary.cambridge.org/dictionary/english/do",
+          "score": 0.659,
+          "engines": [
+            "bing"
+          ],
+          "snippet": "DO | English meaning - Cambridge DictionaryDo is one of three auxiliary verbs in English: be, do, have. We use do to make negatives (do + not), to make question forms, and to …Read more"
+        },
+        {
+          "rank": 5,
+          "title": "webmd.comhttps://www.webmd.com › a-to-z-guides › difference-between-md-and-do",
+          "url": "https://www.webmd.com/a-to-z-guides/difference-between-md-and-do",
+          "score": 0.649,
+          "engines": [
+            "bing"
+          ],
+          "snippet": "DO vs. MD: What's the Difference - WebMDOct 12, 2026&nbsp;&#0183;&#32;Find out the differences between an MD and DO, and discover the pros, cons, risks, and benefits, and how it may …Read more"
+        },
+        {
+          "rank": 6,
+          "title": "youtube.comhttps://www.youtube.com › watch",
+          "url": "https://www.youtube.com/watch?v=g0poc28x6mA",
+          "score": 0.639,
+          "engines": [
+            "bing"
+          ],
+          "snippet": "Basic English Grammar | How To Use DO, DOES, DID, DONEMay 14, 2024&nbsp;&#0183;&#32;Today, you'll learn how to use DO, DOES, DID, and DONE in English. Improve your English fluency by learning …Read more"
+        },
+        {
+          "rank": 7,
+          "title": "cambridge.orghttps://dictionary.cambridge.org › grammar › british-grammar › do",
+          "url": "https://dictionary.cambridge.org/grammar/british-grammar/do",
+          "score": 0.629,
+          "engines": [
+            "bing"
+          ],
+          "snippet": "Do - Grammar - Cambridge DictionaryWe use do, does (present simple) or did (past simple) to give extra force to the main verb. We use the infinitive of the main verb …Read more"
+        },
+        {
+          "rank": 8,
+          "title": "thefreedictionary.comhttps://www.thefreedictionary.com › do",
+          "url": "https://www.thefreedictionary.com/do",
+          "score": 0.619,
+          "engines": [
+            "bing"
+          ],
+          "snippet": "Do - definition of do by The Free Dictionary1. To behave or conduct oneself; act: Do as I say and you won't get into trouble. 2. a. To get along; fare: students who do well at …Read more"
+        },
+        {
+          "rank": 9,
+          "title": "baidu.comhttps://baike.baidu.com › item › do",
+          "url": "https://baike.baidu.com/item/do/14078906",
+          "score": 0.601,
+          "engines": [
+            "bing"
+          ],
+          "snippet": "do（英语单词）_百度百科do是英语中常见的单词，读音为 [duː , də , də]，具有多种词性和词义。 作为助动词，do可构成疑问句、否定句，代替动词以避免重 …Read more"
+        },
+        {
+          "rank": 10,
+          "title": "englishverbs.nethttps://englishverbs.net › verb › do",
+          "url": "https://englishverbs.net/verb/do/",
+          "score": 0.592,
+          "engines": [
+            "bing"
+          ],
+          "snippet": "Do: Past Tense, Past Participle &amp; Conjugation - English Verbs …Do is an irregular verb. Past tense: did. Past participle: done. Full conjugation in all 12 tenses with examples and chart."
+        },
+        {
+          "rank": 11,
+          "title": "youtube.comhttps://www.youtube.com › watch",
+          "url": "https://www.youtube.com/watch?v=ri7XgYoYO6g",
+          "score": 0.584,
+          "engines": [
+            "bing"
+          ],
+          "snippet": "Do Song - YouTubeTeachers: get the Do Song MP3 free for your classroom. No ads, no YouTube needed 👉 …Read more"
+        }
+      ],
+      "pool": []
+    },
+    {
+      "query": "what causes a database deadlock",
+      "ms": 479,
+      "failed": null,
+      "notes": [
+        "Bing answered with pages about another subject than the query; its results were left out",
+        "DuckDuckGo is resting: DuckDuckGo answered a challenge page (captcha or rate limit)",
+        "Mojeek is resting: Mojeek answered a challenge page (captcha or rate limit)",
+        "Stack Overflow and Hacker News were not asked: the question names no code and no news"
+      ],
+      "hits": [
+        {
+          "rank": 1,
+          "title": "Commitment ordering",
+          "url": "https://en.wikipedia.org/wiki/Commitment_ordering",
+          "score": 1.0,
+          "engines": [
+            "wikipedia"
+          ],
+          "snippet": "global cycle (i.e., spans two databases or more) causes a voting deadlock. Different CO variants may differ on whether a certain conflict is materialized"
+        },
+        {
+          "rank": 2,
+          "title": "Matrimonial Causes Act 1937",
+          "url": "https://en.wikipedia.org/wiki/Matrimonial_Causes_Act_1937",
+          "score": 0.995,
+          "engines": [
+            "wikipedia"
+          ],
+          "snippet": "best-selling novel Holy Deadlock (1934) may have galvanized public opinion on the issue. His novel, along with others, such as Evelyn Waugh's A Handful of Dust"
+        },
+        {
+          "rank": 3,
+          "title": "Real-time database",
+          "url": "https://en.wikipedia.org/wiki/Real-time_database",
+          "score": 0.963,
+          "engines": [
+            "wikipedia"
+          ],
+          "snippet": "Real-time database has two meanings. The most common use of the term refers to a database system which uses streaming technologies to handle workloads"
+        },
+        {
+          "rank": 4,
+          "title": "Lock (computer science)",
+          "url": "https://en.wikipedia.org/wiki/Lock_(computer_science)",
+          "score": 0.959,
+          "engines": [
+            "wikipedia"
+          ],
+          "snippet": "introduce a deadlock.[citation needed ] In a database management system, for example, a lock could protect, in order of decreasing granularity, part of a field"
+        },
+        {
+          "rank": 5,
+          "title": "Deadlock (EP)",
+          "url": "https://en.wikipedia.org/wiki/Deadlock_(EP)",
+          "score": 0.953,
+          "engines": [
+            "wikipedia"
+          ],
+          "snippet": "Deadlock is the third extended play by South Korean rock band Xdinary Heroes. It was released by Studio J and JYP Entertainment on April 26, 2023. The"
+        },
+        {
+          "rank": 6,
+          "title": "Concurrency control",
+          "url": "https://en.wikipedia.org/wiki/Concurrency_control",
+          "score": 0.945,
+          "engines": [
+            "wikipedia"
+          ],
+          "snippet": "involve \"locks\" similar to the locks used in databases, but they risk causing problems of their own such as deadlock. Other solutions are Non-blocking algorithms"
+        },
+        {
+          "rank": 7,
+          "title": "Software testing",
+          "url": "https://en.wikipedia.org/wiki/Software_testing",
+          "score": 0.93,
+          "engines": [
+            "wikipedia"
+          ],
+          "snippet": "common repositories. In a database system, you may also be able to see past test results, who generated the results, and what system configuration was"
+        },
+        {
+          "rank": 8,
+          "title": "Concurrent testing",
+          "url": "https://en.wikipedia.org/wiki/Concurrent_testing",
+          "score": 0.904,
+          "engines": [
+            "wikipedia"
+          ],
+          "snippet": "scheduling, deadlock avoidance, priority inversion and race conditions are also highlighted. Approaches to concurrency testing may be on a limited unit"
+        },
+        {
+          "rank": 9,
+          "title": "Anthony Dawson",
+          "url": "https://en.wikipedia.org/wiki/Anthony_Dawson",
+          "score": 0.899,
+          "engines": [
+            "wikipedia"
+          ],
+          "snippet": "General Morelli Rosolino Paternò, soldato... (1970) – Italian General Deadlock (1970) – Anthony Sunshine Red Sun (1971) – Hyatt The Valachi Papers (1972)"
+        },
+        {
+          "rank": 10,
+          "title": "Kathleen Turner",
+          "url": "https://en.wikipedia.org/wiki/Kathleen_Turner",
+          "score": 0.885,
+          "engines": [
+            "wikipedia"
+          ],
+          "snippet": "Killing Orders and Deadlock, released in 2007, featured Turner reprising her 1991 film role, which had been based on Paretsky's novel Deadlock; however, the"
+        },
+        {
+          "rank": 11,
+          "title": "Tamango",
+          "url": "https://en.wikipedia.org/wiki/Tamango",
+          "score": 0.869,
+          "engines": [
+            "wikipedia"
+          ],
+          "snippet": "plans a revolt and tries to persuade Aiché to join him and the other slaves. When the captured slaves rebel, Tamango holds Aiché hostage. A deadlock between"
+        },
+        {
+          "rank": 12,
+          "title": "2026 Iran war",
+          "url": "https://en.wikipedia.org/wiki/2026_Iran_war",
+          "score": 0.841,
+          "engines": [
+            "wikipedia"
+          ],
+          "snippet": "Bousso described the conflict as a stalemate in which neither side had shown a convincing strategy for breaking the deadlock. Donald Trump's threats to destroy"
+        },
+        {
+          "rank": 13,
+          "title": "Real-time operating system",
+          "url": "https://en.wikipedia.org/wiki/Real-time_operating_system",
+          "score": 0.836,
+          "engines": [
+            "wikipedia"
+          ],
+          "snippet": "to run in high priority context and thus can cause starvation of medium-priority threads. In a deadlock, two or more tasks lock mutex without timeouts"
+        },
+        {
+          "rank": 14,
+          "title": "Sides (album)",
+          "url": "https://en.wikipedia.org/wiki/Sides_(album)",
+          "score": 0.833,
+          "engines": [
+            "wikipedia"
+          ],
+          "snippet": "Stench\") – guitars, keyboards, lead vocals on \"Um & Aargh\", \"Lucy Will\", \"Holy Deadlock\" and \"Magdalen\", cellos on \"Lucy Will\", bass on \"Bleak House\" Michael Giles –"
+        },
+        {
+          "rank": 15,
+          "title": "The First Law",
+          "url": "https://en.wikipedia.org/wiki/The_First_Law",
+          "score": 0.822,
+          "engines": [
+            "wikipedia"
+          ],
+          "snippet": "singlehandedly breaks the deadlock and takes the bridge for the Union, seemingly killing Calder’s brother in the process. Meanwhile behind the lines a raiding party"
+        },
+        {
+          "rank": 16,
+          "title": "Testing high-performance computing applications",
+          "url": "https://en.wikipedia.org/wiki/Testing_high-performance_computing_applications",
+          "score": 0.814,
+          "engines": [
+            "wikipedia"
+          ],
+          "snippet": "programs is a major source of roadblock for detecting error. As an example, consider the following. Clearly, this has a problem of causing deadlocks. Yet, it"
+        },
+        {
+          "rank": 17,
+          "title": "Vanity (singer)",
+          "url": "https://en.wikipedia.org/wiki/Vanity_(singer)",
+          "score": 0.805,
+          "engines": [
+            "wikipedia"
+          ],
+          "snippet": "another woman, and he was later convicted of three murders while a jury deadlocked on a fourth. Matthews met actor Sam J. Jones in 1992 during filming of"
+        },
+        {
+          "rank": 18,
+          "title": "Katie Waissel",
+          "url": "https://en.wikipedia.org/wiki/Katie_Waissel",
+          "score": 0.804,
+          "engines": [
+            "wikipedia"
+          ],
+          "snippet": "by a majority vote over Treyc Cohen when Cole refused to vote against either acts of hers but wanted to vote last to send the result to deadlock but"
+        },
+        {
+          "rank": 19,
+          "title": "Origins of the Six-Day War",
+          "url": "https://en.wikipedia.org/wiki/Origins_of_the_Six-Day_War",
+          "score": 0.781,
+          "engines": [
+            "wikipedia"
+          ],
+          "snippet": "an approaching holocaust. Yitzhak Rabin reported that the cabinet was deadlocked over the issue of the blockade. Interior Minister Haim-Moshe Shapira in"
+        },
+        {
+          "rank": 20,
+          "title": "Lee Grant",
+          "url": "https://en.wikipedia.org/wiki/Lee_Grant",
+          "score": 0.292,
+          "engines": [
+            "wikipedia"
+          ],
+          "snippet": "and asked what was wrong. \"I sat down and told him,\" she said. \"He threw up his hands and said, 'Play it your way. What do I know? I'm a man.'\" Despite"
+        }
+      ],
+      "pool": []
+    },
+    {
+      "query": "reduce docker image size",
+      "ms": 388,
+      "failed": null,
+      "notes": [
+        "DuckDuckGo is resting: DuckDuckGo answered a challenge page (captcha or rate limit)",
+        "Mojeek is resting: Mojeek answered a challenge page (captcha or rate limit)"
+      ],
+      "hits": [
+        {
+          "rank": 1,
+          "title": "Reduce Docker Image Size",
+          "url": "https://stackoverflow.com/questions/53091523/reduce-docker-image-size",
+          "score": 1.0,
+          "engines": [
+            "stackexchange"
+          ],
+          "snippet": "A Stack Overflow question, answered, score -4; tags: python, docker, dockerfile."
+        },
+        {
+          "rank": 2,
+          "title": "Reduce docker image size of tensorflow",
+          "url": "https://stackoverflow.com/questions/77832574/reduce-docker-image-size-of-tensorflow",
+          "score": 0.976,
+          "engines": [
+            "stackexchange"
+          ],
+          "snippet": "A Stack Overflow question, not answered yet, score 0; tags: docker, tensorflow."
+        },
+        {
+          "rank": 3,
+          "title": "How to reduce JVM Docker image size",
+          "url": "https://blog.wolt.com/engineering/2022/05/13/how-to-reduce-jvm-docker-image-size/",
+          "score": 0.881,
+          "engines": [
+            "hackernews"
+          ],
+          "snippet": "On Hacker News: 2 points, 0 comments."
+        },
+        {
+          "rank": 4,
+          "title": "Tips to Reduce Docker Image Sizes",
+          "url": "https://medium.com/@k2xl.com/tips-to-reduce-docker-image-sizes-876095da3b34",
+          "score": 0.801,
+          "engines": [
+            "hackernews"
+          ],
+          "snippet": "On Hacker News: 1 points, 0 comments."
+        },
+        {
+          "rank": 5,
+          "title": "How to Reduce Node Docker Image Size by 10x",
+          "url": "https://itsopensource.com/how-to-reduce-node-docker-image-size-by-ten-times/",
+          "score": 0.796,
+          "engines": [
+            "hackernews"
+          ],
+          "snippet": "On Hacker News: 2 points, 0 comments."
+        },
+        {
+          "rank": 6,
+          "title": "WebP",
+          "url": "https://en.wikipedia.org/wiki/WebP",
+          "score": 0.771,
+          "engines": [
+            "wikipedia"
+          ],
+          "snippet": "WebP has seen widespread adoption across the Internet in order to reduce image size, with all major browsers currently supporting the format. WebP was"
+        },
+        {
+          "rank": 7,
+          "title": "Ask HN: Tips to Reduce Docker Image Sizes",
+          "url": "https://news.ycombinator.com/item?id=23395492",
+          "score": 0.754,
+          "engines": [
+            "hackernews"
+          ],
+          "snippet": "On Hacker News: 1 points, 2 comments."
+        },
+        {
+          "rank": 8,
+          "title": "Reduce Your Image Size with the Dive-In Docker Extension",
+          "url": "https://www.docker.com/blog/reduce-your-image-size-with-the-dive-in-docker-extension/",
+          "score": 0.746,
+          "engines": [
+            "hackernews"
+          ],
+          "snippet": "On Hacker News: 2 points, 0 comments."
+        },
+        {
+          "rank": 9,
+          "title": "Speed Up Your Docker Builds and Reduce Image Size of Your Rust Project",
+          "url": "https://blog.cloudnativefolks.org/cargo-chef-speed-up-your-docker-builds-reduce-image-size-of-your-rust-project",
+          "score": 0.721,
+          "engines": [
+            "hackernews"
+          ],
+          "snippet": "On Hacker News: 1 points, 0 comments."
+        },
+        {
+          "rank": 10,
+          "title": "Front end and back end",
+          "url": "https://en.wikipedia.org/wiki/Front_end_and_back_end",
+          "score": 0.717,
+          "engines": [
+            "wikipedia"
+          ],
+          "snippet": "files, reduce image sizes, and handle other processes using tools such as Webpack and Gulp.js Search engine optimization Accessibility concerns Image editing"
+        },
+        {
+          "rank": 11,
+          "title": "Show HN: Dockershrink – AI Assistant to reduce the size of Docker images",
+          "url": "https://github.com/duaraghav8/dockershrink",
+          "score": 0.711,
+          "engines": [
+            "hackernews"
+          ],
+          "snippet": "On Hacker News: 11 points, 0 comments."
+        },
+        {
+          "rank": 12,
+          "title": "Reducing Your Docker Image Size",
+          "url": "https://blog.codeship.com/reduce-docker-image-size/",
+          "score": 0.704,
+          "engines": [
+            "hackernews"
+          ],
+          "snippet": "On Hacker News: 1 points, 0 comments."
+        },
+        {
+          "rank": 13,
+          "title": "Shrink Docker image size by 77%",
+          "url": "https://medium.com/nebula-graph/how-to-reduce-docker-image-size-404cd7d6986f",
+          "score": 0.703,
+          "engines": [
+            "hackernews"
+          ],
+          "snippet": "On Hacker News: 2 points, 0 comments."
+        },
+        {
+          "rank": 14,
+          "title": "Reducing Docker Image Size for a Python Project",
+          "url": "https://bhavaniravi.com/blog/reduce-docker-image-size",
+          "score": 0.697,
+          "engines": [
+            "hackernews"
+          ],
+          "snippet": "On Hacker News: 2 points, 0 comments."
+        },
+        {
+          "rank": 15,
+          "title": "Show HN: Comparing Docker minimal image size for a JSON API in various languages",
+          "url": "https://andrew.marcuse.info/blog/2025/2025-02-01-docker-image-sizes.html",
+          "score": 0.655,
+          "engines": [
+            "hackernews"
+          ],
+          "snippet": "On Hacker News: 2 points, 3 comments."
+        },
+        {
+          "rank": 16,
+          "title": "Show HN: Novel DB compression models in Libc – Dockerized NY OpenStreetMap 9:1",
+          "url": "https://www.baseshift.com/blog/dc1",
+          "score": 0.606,
+          "engines": [
+            "hackernews"
+          ],
+          "snippet": "On Hacker News: 6 points, 0 comments."
+        },
+        {
+          "rank": 17,
+          "title": "Show HN: I made a developer blog project with Astro and Tailwind",
+          "url": "https://github.com/nemanjam/nemanjam.github.io",
+          "score": 0.254,
+          "engines": [
+            "hackernews"
+          ],
+          "snippet": "On Hacker News: 2 points, 1 comments."
+        }
+      ],
+      "pool": []
+    },
+    {
+      "query": "how does garbage collection work in go",
+      "ms": 607,
+      "failed": null,
+      "notes": [
+        "DuckDuckGo is resting: DuckDuckGo answered a challenge page (captcha or rate limit)",
+        "Mojeek is resting: Mojeek answered a challenge page (captcha or rate limit)",
+        "Stack Overflow and Hacker News were not asked: the question names no code and no news"
+      ],
+      "hits": [
+        {
+          "rank": 1,
+          "title": "Go (programming language)",
+          "url": "https://en.wikipedia.org/wiki/Go_(programming_language)",
+          "score": 1.0,
+          "engines": [
+            "wikipedia"
+          ],
+          "snippet": "example, to track garbage collection pauses), and a data race detector. Another tool maintained by the Go team but is not included in Go distributions is"
+        },
+        {
+          "rank": 2,
+          "title": "Garbage collection (computer science)",
+          "url": "https://en.wikipedia.org/wiki/Garbage_collection_(computer_science)",
+          "score": 0.997,
+          "engines": [
+            "wikipedia"
+          ],
+          "snippet": "In computer science, garbage collection (GC) is a form of automatic memory management. The garbage collector attempts to reclaim memory that was allocated"
+        },
+        {
+          "rank": 3,
+          "title": "Write amplification",
+          "url": "https://en.wikipedia.org/wiki/Write_amplification",
+          "score": 0.965,
+          "engines": [
+            "wikipedia"
+          ],
+          "snippet": "is a process called garbage collection (GC). All SSDs include some level of garbage collection, but they may differ in when and how fast they perform the"
+        },
+        {
+          "rank": 4,
+          "title": "Version 2.0",
+          "url": "https://en.wikipedia.org/wiki/Version_2.0",
+          "score": 0.958,
+          "engines": [
+            "wikipedia"
+          ],
+          "snippet": "— Steve Marker Garbage began writing their second album, which would go under the working title of Sad Alcoholic Clowns, in March 1997 in the band's label"
+        },
+        {
+          "rank": 5,
+          "title": "Garbage in, garbage out",
+          "url": "https://en.wikipedia.org/wiki/Garbage_in,_garbage_out",
+          "score": 0.946,
+          "engines": [
+            "wikipedia"
+          ],
+          "snippet": "In computer science, garbage in, garbage out (GIGO) is the concept that flawed, biased or poor quality (garbage) information or input produces a result"
+        },
+        {
+          "rank": 6,
+          "title": "Region-based memory management",
+          "url": "https://en.wikipedia.org/wiki/Region-based_memory_management",
+          "score": 0.942,
+          "engines": [
+            "wikipedia"
+          ],
+          "snippet": "value. This work was completed in 1995 and integrated into the ML Kit, a version of ML based on region allocation in place of garbage collection. This permitted"
+        },
+        {
+          "rank": 7,
+          "title": "Digital Eclipse",
+          "url": "https://en.wikipedia.org/wiki/Digital_Eclipse",
+          "score": 0.933,
+          "engines": [
+            "wikipedia"
+          ],
+          "snippet": "the video game equivalent of The Criterion Collection. Cifaldi would leave Digital Eclipse around 2020 to work on the Video Game History Foundation full"
+        },
+        {
+          "rank": 8,
+          "title": "Garbage",
+          "url": "https://en.wikipedia.org/wiki/Garbage",
+          "score": 0.932,
+          "engines": [
+            "wikipedia"
+          ],
+          "snippet": "environment. The increase in environmental pollution caused by garbage has resulted in regulation and civic organization efforts. Garbage management includes"
+        },
+        {
+          "rank": 9,
+          "title": "Reference counting",
+          "url": "https://en.wikipedia.org/wiki/Reference_counting",
+          "score": 0.913,
+          "engines": [
+            "wikipedia"
+          ],
+          "snippet": "such as an object, a block of memory, disk space, and others. In garbage collection algorithms, reference counts may be used to deallocate objects that"
+        },
+        {
+          "rank": 10,
+          "title": "Garbage can model",
+          "url": "https://en.wikipedia.org/wiki/Garbage_can_model",
+          "score": 0.908,
+          "engines": [
+            "wikipedia"
+          ],
+          "snippet": "The garbage can model (also known as garbage can process, or garbage can theory) describes the chaotic reality of organizational decision making in an"
+        },
+        {
+          "rank": 11,
+          "title": ".NET Framework",
+          "url": "https://en.wikipedia.org/wiki/.NET_Framework",
+          "score": 0.901,
+          "engines": [
+            "wikipedia"
+          ],
+          "snippet": "2008. \"Garbage collection in .NET\". Archived from the original on May 25, 2008. Retrieved June 1, 2008. \"The .NET Framework 4.5 includes new garbage collector"
+        },
+        {
+          "rank": 12,
+          "title": "Great Pacific Garbage Patch",
+          "url": "https://en.wikipedia.org/wiki/Great_Pacific_Garbage_Patch",
+          "score": 0.895,
+          "engines": [
+            "wikipedia"
+          ],
+          "snippet": "Pacific Garbage Patch (also Pacific trash vortex and North Pacific Garbage Patch) is a garbage patch, a gyre of marine debris particles, in the central"
+        },
+        {
+          "rank": 13,
+          "title": "Garbage (band)",
+          "url": "https://en.wikipedia.org/wiki/Garbage_(band)",
+          "score": 0.888,
+          "engines": [
+            "wikipedia"
+          ],
+          "snippet": "Garbage is an American rock band formed in 1993 in Madison, Wisconsin. The band's line-up, consisting of Scottish musician Shirley Manson (vocals) and"
+        },
+        {
+          "rank": 14,
+          "title": "C dynamic memory allocation",
+          "url": "https://en.wikipedia.org/wiki/C_dynamic_memory_allocation",
+          "score": 0.88,
+          "engines": [
+            "wikipedia"
+          ],
+          "snippet": "authors. Still, there are several situations in which using new/delete is not applicable, such as garbage collection code or performance-sensitive code, and"
+        },
+        {
+          "rank": 15,
+          "title": "Beautiful Garbage",
+          "url": "https://en.wikipedia.org/wiki/Beautiful_Garbage",
+          "score": 0.878,
+          "engines": [
+            "wikipedia"
+          ],
+          "snippet": "Beautiful Garbage (stylized as beautifulgarbage) is the third studio album by American rock band Garbage. It was released on October 1, 2001, by Mushroom"
+        },
+        {
+          "rank": 16,
+          "title": "Absolute Garbage",
+          "url": "https://en.wikipedia.org/wiki/Absolute_Garbage",
+          "score": 0.866,
+          "engines": [
+            "wikipedia"
+          ],
+          "snippet": "Absolute Garbage is a greatest hits album by American rock band Garbage. It was released worldwide on July 23, 2007, through Warner Music imprint A&E Records"
+        },
+        {
+          "rank": 17,
+          "title": "Shirley Manson",
+          "url": "https://en.wikipedia.org/wiki/Shirley_Manson",
+          "score": 0.831,
+          "engines": [
+            "wikipedia"
+          ],
+          "snippet": "solo artist, and recorded an album with her band Angelfish. She joined Garbage in 1994, and they achieved critical and commercial success with their self-titled"
+        },
+        {
+          "rank": 18,
+          "title": "Let All That We Imagine Be the Light",
+          "url": "https://en.wikipedia.org/wiki/Let_All_That_We_Imagine_Be_the_Light",
+          "score": 0.827,
+          "engines": [
+            "wikipedia"
+          ],
+          "snippet": "by American rock band Garbage, released on May 30, 2025, through BMG. It was recorded between 2022 and 2024 across sessions in two California-based studios"
+        },
+        {
+          "rank": 19,
+          "title": "New York City waste management system",
+          "url": "https://en.wikipedia.org/wiki/New_York_City_waste_management_system",
+          "score": 0.813,
+          "engines": [
+            "wikipedia"
+          ],
+          "snippet": "day of garbage, including compostable material and recycling. For residential waste that do not get composted or recycled, items disposed in black bins"
+        },
+        {
+          "rank": 20,
+          "title": "Dumpster diving",
+          "url": "https://en.wikipedia.org/wiki/Dumpster_diving",
+          "score": 0.811,
+          "engines": [
+            "wikipedia"
+          ],
+          "snippet": "used in support of academic research. Garbage picking serves as the main tool for garbologists, who study the sociology and archeology of trash in modern"
+        }
+      ],
+      "pool": []
+    },
+    {
+      "query": "undo the last git commit but keep the changes",
+      "ms": 422,
+      "failed": null,
+      "notes": [
+        "Bing answered with pages about another subject than the query; its results were left out",
+        "Wikipedia answered with pages about another subject than the query; its results were left out",
+        "DuckDuckGo is resting: DuckDuckGo answered a challenge page (captcha or rate limit)",
+        "Mojeek is resting: Mojeek answered a challenge page (captcha or rate limit)"
+      ],
+      "hits": [
+        {
+          "rank": 1,
+          "title": "How to undo the last commit in git, but keep my changes as unstaged?",
+          "url": "https://stackoverflow.com/questions/22355612/how-to-undo-the-last-commit-in-git-but-keep-my-changes-as-unstaged",
+          "score": 1.0,
+          "engines": [
+            "stackexchange"
+          ],
+          "snippet": "A Stack Overflow question, answered, score 59; tags: git, git-revert, git-stage."
+        },
+        {
+          "rank": 2,
+          "title": "git revert commit/push but keep changes",
+          "url": "https://stackoverflow.com/questions/10184637/git-revert-commit-push-but-keep-changes",
+          "score": 0.984,
+          "engines": [
+            "stackexchange"
+          ],
+          "snippet": "A Stack Overflow question, answered, score 23; tags: git, commit, revert."
+        },
+        {
+          "rank": 3,
+          "title": "Show HN: Retcon – A macOS Git client for instantly rewriting history",
+          "url": "https://retcon.app/",
+          "score": 0.754,
+          "engines": [
+            "hackernews"
+          ],
+          "snippet": "On Hacker News: 7 points, 3 comments."
+        },
+        {
+          "rank": 4,
+          "title": "How can I efficiently undo multiple recent commits in Git without losing changes?",
+          "url": "https://stackoverflow.com/questions/79209624/how-can-i-efficiently-undo-multiple-recent-commits-in-git-without-losing-changes",
+          "score": 0.968,
+          "engines": [
+            "stackexchange"
+          ],
+          "snippet": "A Stack Overflow question, answered, score -1; tags: git."
+        },
+        {
+          "rank": 5,
+          "title": "How to undo a git merge, but keep history?",
+          "url": "https://stackoverflow.com/questions/33374132/how-to-undo-a-git-merge-but-keep-history",
+          "score": 0.947,
+          "engines": [
+            "stackexchange"
+          ],
+          "snippet": "A Stack Overflow question, answered, score 11; tags: git."
+        },
+        {
+          "rank": 6,
+          "title": "Git accidentally deleted all of my changes",
+          "url": "https://stackoverflow.com/questions/19628382/git-accidentally-deleted-all-of-my-changes",
+          "score": 0.936,
+          "engines": [
+            "stackexchange"
+          ],
+          "snippet": "A Stack Overflow question, answered, score 7; tags: git."
+        },
+        {
+          "rank": 7,
+          "title": "How do I delete the first and only commit if it's the only commit in the branch?",
+          "url": "https://stackoverflow.com/questions/37008836/how-do-i-delete-the-first-and-only-commit-if-its-the-only-commit-in-the-branch",
+          "score": 0.889,
+          "engines": [
+            "stackexchange"
+          ],
+          "snippet": "A Stack Overflow question, answered, score 3; tags: git, build-process, git-rebase, git-commit, git-config."
+        },
+        {
+          "rank": 8,
+          "title": "How to undo very screwed Git merge and restore branch (accidentally turrned main into another branch and deleted the original)",
+          "url": "https://stackoverflow.com/questions/72320857/how-to-undo-very-screwed-git-merge-and-restore-branch-accidentally-turrned-main",
+          "score": 0.887,
+          "engines": [
+            "stackexchange"
+          ],
+          "snippet": "A Stack Overflow question, not answered yet, score -1; tags: git, git-merge, git-reset, git-reflog."
+        },
+        {
+          "rank": 9,
+          "title": "Visual Studio and GIT ot letting me change branches due to changes when i have no changes",
+          "url": "https://stackoverflow.com/questions/43767732/visual-studio-and-git-ot-letting-me-change-branches-due-to-changes-when-i-have-n",
+          "score": 0.883,
+          "engines": [
+            "stackexchange"
+          ],
+          "snippet": "A Stack Overflow question, not answered yet, score 0; tags: git, visual-studio, github, visual-studio-2015."
+        },
+        {
+          "rank": 10,
+          "title": "Right way to discard changes in Git",
+          "url": "https://stackoverflow.com/questions/11958723/right-way-to-discard-changes-in-git",
+          "score": 0.881,
+          "engines": [
+            "stackexchange"
+          ],
+          "snippet": "A Stack Overflow question, answered, score 11; tags: git, branch, rollback, git-reset."
+        },
+        {
+          "rank": 11,
+          "title": "Git: undoing an unknown mistake",
+          "url": "https://stackoverflow.com/questions/38731191/git-undoing-an-unknown-mistake",
+          "score": 0.88,
+          "engines": [
+            "stackexchange"
+          ],
+          "snippet": "A Stack Overflow question, answered, score 3; tags: git."
+        },
+        {
+          "rank": 12,
+          "title": "reversing commits in git",
+          "url": "https://stackoverflow.com/questions/18995817/reversing-commits-in-git",
+          "score": 0.869,
+          "engines": [
+            "stackexchange"
+          ],
+          "snippet": "A Stack Overflow question, answered, score 2; tags: ios, git."
+        },
+        {
+          "rank": 13,
+          "title": "Using git as an R&D tool",
+          "url": "https://stackoverflow.com/questions/43665440/using-git-as-an-rd-tool",
+          "score": 0.844,
+          "engines": [
+            "stackexchange"
+          ],
+          "snippet": "A Stack Overflow question, answered, score 2; tags: git."
+        },
+        {
+          "rank": 14,
+          "title": "Unable to Push Master After Resetting, Branching, and Merging",
+          "url": "https://stackoverflow.com/questions/7728918/unable-to-push-master-after-resetting-branching-and-merging",
+          "score": 0.835,
+          "engines": [
+            "stackexchange"
+          ],
+          "snippet": "A Stack Overflow question, answered, score 0; tags: git."
+        },
+        {
+          "rank": 15,
+          "title": "Githib is putting my branched commits in to my master branch. Is this expected behavior?",
+          "url": "https://stackoverflow.com/questions/60165317/githib-is-putting-my-branched-commits-in-to-my-master-branch-is-this-expected-b",
+          "score": 0.825,
+          "engines": [
+            "stackexchange"
+          ],
+          "snippet": "A Stack Overflow question, answered, score 2; tags: git, github, git-merge, git-branch, branching-and-merging."
+        },
+        {
+          "rank": 16,
+          "title": "How do I get my WIP after doing a git stash?",
+          "url": "https://stackoverflow.com/questions/74488120/how-do-i-get-my-wip-after-doing-a-git-stash",
+          "score": 0.818,
+          "engines": [
+            "stackexchange"
+          ],
+          "snippet": "A Stack Overflow question, not answered yet, score 0; tags: git."
+        },
+        {
+          "rank": 17,
+          "title": "git rebase not doing what I expected",
+          "url": "https://stackoverflow.com/questions/73471751/git-rebase-not-doing-what-i-expected",
+          "score": 0.815,
+          "engines": [
+            "stackexchange"
+          ],
+          "snippet": "A Stack Overflow question, answered, score 0; tags: gitlab, rebase."
+        },
+        {
+          "rank": 18,
+          "title": "Gitkraken repo, failing to checkout branch, then suddenly deleting dozens of files",
+          "url": "https://stackoverflow.com/questions/55503773/gitkraken-repo-failing-to-checkout-branch-then-suddenly-deleting-dozens-of-fil",
+          "score": 0.809,
+          "engines": [
+            "stackexchange"
+          ],
+          "snippet": "A Stack Overflow question, answered, score 3; tags: git, version-control, git-commit, gitkraken."
+        },
+        {
+          "rank": 19,
+          "title": "Unable to git push, fatal: authentication failed, after username change",
+          "url": "https://stackoverflow.com/questions/70412499/unable-to-git-push-fatal-authentication-failed-after-username-change",
+          "score": 0.807,
+          "engines": [
+            "stackexchange"
+          ],
+          "snippet": "A Stack Overflow question, answered, score 0; tags: git, github, push."
+        },
+        {
+          "rank": 20,
+          "title": "Extremely slow Vite page loading - it was working yesterday",
+          "url": "https://stackoverflow.com/questions/78072321/extremely-slow-vite-page-loading-it-was-working-yesterday",
+          "score": 0.322,
+          "engines": [
+            "stackexchange"
+          ],
+          "snippet": "A Stack Overflow question, not answered yet, score 3; tags: laravel, vue.js, vite, inertiajs."
+        }
+      ],
+      "pool": []
+    },
+    {
+      "query": "secure way to store passwords in a database",
+      "ms": 448,
+      "failed": null,
+      "notes": [
+        "Bing answered with pages about another subject than the query; its results were left out",
+        "DuckDuckGo is resting: DuckDuckGo answered a challenge page (captcha or rate limit)",
+        "Mojeek is resting: Mojeek answered a challenge page (captcha or rate limit)",
+        "Stack Overflow and Hacker News were not asked: the question names no code and no news"
+      ],
+      "hits": [
+        {
+          "rank": 1,
+          "title": "Password strength",
+          "url": "https://en.wikipedia.org/wiki/Password_strength",
+          "score": 1.0,
+          "engines": [
+            "wikipedia"
+          ],
+          "snippet": "use passwords for authentication must have some way to check any password entered to gain access. If the valid passwords are simply stored in a system"
+        },
+        {
+          "rank": 2,
+          "title": "Secure Remote Password protocol",
+          "url": "https://en.wikipedia.org/wiki/Secure_Remote_Password_protocol",
+          "score": 0.969,
+          "engines": [
+            "wikipedia"
+          ],
+          "snippet": "The Secure Remote Password protocol (SRP) is an augmented password-authenticated key exchange (PAKE) protocol, specifically designed to work around existing"
+        },
+        {
+          "rank": 3,
+          "title": "Point of sale",
+          "url": "https://en.wikipedia.org/wiki/Point_of_sale",
+          "score": 0.951,
+          "engines": [
+            "wikipedia"
+          ],
+          "snippet": "restricted to trusted personnel. The database from which these reports are generated should be secured via passwords or via encryption of data stored in the"
+        },
+        {
+          "rank": 4,
+          "title": "Cryptographic hash function",
+          "url": "https://en.wikipedia.org/wiki/Cryptographic_hash_function",
+          "score": 0.95,
+          "engines": [
+            "wikipedia"
+          ],
+          "snippet": "Rather than store plain user passwords, controlled-access systems frequently store the hash of each user's password in a file or database. When someone"
+        },
+        {
+          "rank": 5,
+          "title": "Database encryption",
+          "url": "https://en.wikipedia.org/wiki/Database_encryption",
+          "score": 0.949,
+          "engines": [
+            "wikipedia"
+          ],
+          "snippet": "Database encryption can generally be defined as a process that uses an algorithm to transform data stored in a database into \"cipher text\" that is incomprehensible"
+        },
+        {
+          "rank": 6,
+          "title": "SSH",
+          "url": "https://en.wikipedia.org/wiki/SSH",
+          "score": 0.937,
+          "engines": [
+            "wikipedia"
+          ],
+          "snippet": "password) for this access to these computers across a public network in an unsecured way poses a great risk of third parties obtaining the password and"
+        },
+        {
+          "rank": 7,
+          "title": "Salt (cryptography)",
+          "url": "https://en.wikipedia.org/wiki/Salt_(cryptography)",
+          "score": 0.923,
+          "engines": [
+            "wikipedia"
+          ],
+          "snippet": "used passwords, by vastly growing the size of table needed for a successful attack. It also helps protect passwords that occur multiple times in a database"
+        },
+        {
+          "rank": 8,
+          "title": "Rainbow table",
+          "url": "https://en.wikipedia.org/wiki/Rainbow_table",
+          "score": 0.918,
+          "engines": [
+            "wikipedia"
+          ],
+          "snippet": "typically stored not in plain text form, but as hash values. If such a database of hashed passwords falls into the hands of attackers, they can use a precomputed"
+        },
+        {
+          "rank": 9,
+          "title": "Salted Challenge Response Authentication Mechanism",
+          "url": "https://en.wikipedia.org/wiki/Salted_Challenge_Response_Authentication_Mechanism",
+          "score": 0.914,
+          "engines": [
+            "wikipedia"
+          ],
+          "snippet": "'-PLUS' to the advertised SCRAM algorithm name. Strong password storage: When implemented in a right way, the server can store the passwords in a salted"
+        },
+        {
+          "rank": 10,
+          "title": "Security and privacy of iOS",
+          "url": "https://en.wikipedia.org/wiki/Security_and_privacy_of_iOS",
+          "score": 0.884,
+          "engines": [
+            "wikipedia"
+          ],
+          "snippet": "will then proceed to load the iOS kernel as well as the rest of the operating system. The Secure Enclave is a coprocessor found in iOS devices part of"
+        },
+        {
+          "rank": 11,
+          "title": "Cryptography",
+          "url": "https://en.wikipedia.org/wiki/Cryptography",
+          "score": 0.88,
+          "engines": [
+            "wikipedia"
+          ],
+          "snippet": "digital currencies, computer passwords, email encryption, secure messaging and military communications. Cryptography prior to the modern age was effectively"
+        },
+        {
+          "rank": 12,
+          "title": "Password",
+          "url": "https://en.wikipedia.org/wiki/Password",
+          "score": 0.878,
+          "engines": [
+            "wikipedia"
+          ],
+          "snippet": "identity. Traditionally, passwords were expected to be memorized, but the large number of password-protected services that a typical individual accesses"
+        },
+        {
+          "rank": 13,
+          "title": "Challenge–response authentication",
+          "url": "https://en.wikipedia.org/wiki/Challenge–response_authentication",
+          "score": 0.874,
+          "engines": [
+            "wikipedia"
+          ],
+          "snippet": "password database. This makes it more difficult for an intruder to get the passwords, since the password itself is not stored, and it is very difficult to determine"
+        },
+        {
+          "rank": 14,
+          "title": "Pepper (cryptography)",
+          "url": "https://en.wikipedia.org/wiki/Pepper_(cryptography)",
+          "score": 0.858,
+          "engines": [
+            "wikipedia"
+          ],
+          "snippet": "pepper was proposed for a secret or local parameter stored separately from the password in a discussion of protecting passwords from rainbow table attacks"
+        },
+        {
+          "rank": 15,
+          "title": "Simple Network Management Protocol",
+          "url": "https://en.wikipedia.org/wiki/Simple_Network_Management_Protocol",
+          "score": 0.838,
+          "engines": [
+            "wikipedia"
+          ],
+          "snippet": "keys, if these keys are generated from short (weak) passwords or passwords that can be found in a dictionary. SNMPv3 allows both providing random uniformly"
+        },
+        {
+          "rank": 16,
+          "title": "SQL injection",
+          "url": "https://en.wikipedia.org/wiki/SQL_injection",
+          "score": 0.838,
+          "engines": [
+            "wikipedia"
+          ],
+          "snippet": "injection to steal coupons, download keys, and passwords that were stored in plaintext on Sony's website, accessing the personal information of a million"
+        },
+        {
+          "rank": 17,
+          "title": "HTTP cookie",
+          "url": "https://en.wikipedia.org/wiki/HTTP_cookie",
+          "score": 0.821,
+          "engines": [
+            "wikipedia"
+          ],
+          "snippet": "addresses, passwords, and payment card numbers for subsequent use. Authentication cookies are commonly used by web servers to authenticate that a user is"
+        },
+        {
+          "rank": 18,
+          "title": "Bitwarden",
+          "url": "https://en.wikipedia.org/wiki/Bitwarden",
+          "score": 0.82,
+          "engines": [
+            "wikipedia"
+          ],
+          "snippet": "Bitwarden is a freemium open-source password management service that is used to store sensitive information, such as website credentials, in an encrypted"
+        },
+        {
+          "rank": 19,
+          "title": "Password policy",
+          "url": "https://en.wikipedia.org/wiki/Password_policy",
+          "score": 0.806,
+          "engines": [
+            "wikipedia"
+          ],
+          "snippet": "A password policy is a set of rules designed to enhance computer security by encouraging users to employ strong passwords and use them properly. A password"
+        },
+        {
+          "rank": 20,
+          "title": "S/KEY",
+          "url": "https://en.wikipedia.org/wiki/S/KEY",
+          "score": 0.806,
+          "engines": [
+            "wikipedia"
+          ],
+          "snippet": "a sheet of paper with n passwords on it. If n is very large, either storing all n passwords or calculate the given password from H(W) become inefficient"
+        }
+      ],
+      "pool": []
+    },
+    {
+      "query": "why is my python script slow",
+      "ms": 441,
+      "failed": null,
+      "notes": [
+        "Bing answered with pages about another subject than the query; its results were left out",
+        "Hacker News answered with pages about another subject than the query; its results were left out",
+        "DuckDuckGo is resting: DuckDuckGo answered a challenge page (captcha or rate limit)",
+        "Mojeek is resting: Mojeek answered a challenge page (captcha or rate limit)"
+      ],
+      "hits": [
+        {
+          "rank": 1,
+          "title": "Why is my Python PyAutoGUI / Image grab script slow?",
+          "url": "https://stackoverflow.com/questions/68198927/why-is-my-python-pyautogui-image-grab-script-slow",
+          "score": 1.0,
+          "engines": [
+            "stackexchange"
+          ],
+          "snippet": "A Stack Overflow question, answered, score 3; tags: python, pyautogui."
+        },
+        {
+          "rank": 2,
+          "title": "Why is my python CGI script slow on some machines?",
+          "url": "https://stackoverflow.com/questions/32149025/why-is-my-python-cgi-script-slow-on-some-machines",
+          "score": 0.994,
+          "engines": [
+            "stackexchange"
+          ],
+          "snippet": "A Stack Overflow question, not answered yet, score 0; tags: python, cgi, nohup, slony."
+        },
+        {
+          "rank": 3,
+          "title": "Comment (computer programming)",
+          "url": "https://en.wikipedia.org/wiki/Comment_(computer_programming)",
+          "score": 0.774,
+          "engines": [
+            "wikipedia"
+          ],
+          "snippet": "a script to point to the interpreter to be used. \"Magic comments\" identifying the encoding a source file is using, e.g. Python's PEP 263. The script below"
+        },
+        {
+          "rank": 4,
+          "title": "You Can See Everything",
+          "url": "https://en.wikipedia.org/wiki/You_Can_See_Everything",
+          "score": 0.752,
+          "engines": [
+            "wikipedia"
+          ],
+          "snippet": "his reenactment script, Seyfried suggests that Fielder has allowed his sympathy for Holmes to compromise his objectivity. Footage is shown of Nathan swimming"
+        }
+      ],
+      "pool": []
+    },
+    {
+      "query": "how to read a csv file without loading everything in memory",
+      "ms": 415,
+      "failed": null,
+      "notes": [
+        "DuckDuckGo is resting: DuckDuckGo answered a challenge page (captcha or rate limit)",
+        "Mojeek is resting: Mojeek answered a challenge page (captcha or rate limit)",
+        "Stack Overflow and Hacker News were not asked: the question names no code and no news"
+      ],
+      "hits": [
+        {
+          "rank": 1,
+          "title": "msi.comhttps://forum-en.msi.com › index.php",
+          "url": "https://forum-en.msi.com/index.php?threads/gt70-2oc-bios-update.254417/",
+          "score": 1.0,
+          "engines": [
+            "bing"
+          ],
+          "snippet": "GT70 2OC BIOS UPDATE - MSI Global English ForumFeb 3, 2014&nbsp;&#0183;&#32;I have a GT70 2OC 065 - US With the version of BIOS E1763IMS.50C To upgrade to the latest version I file should I use?"
+        },
+        {
+          "rank": 2,
+          "title": "msi.comhttps://forum-en.msi.com › index.php",
+          "url": "https://forum-en.msi.com/index.php?threads/bios-update-files-not-found-on-usb-stick.357777/",
+          "score": 0.978,
+          "engines": [
+            "bing"
+          ],
+          "snippet": "Bios Update - files not found on usb stick - MSI Global English ForumJan 18, 2021&nbsp;&#0183;&#32;I have a MGP Z490 Gaming Plus MB, all set up and working fine. Went to upgrade the bios using the MFlash utility, …"
+        },
+        {
+          "rank": 3,
+          "title": "AWK",
+          "url": "https://en.wikipedia.org/wiki/AWK",
+          "score": 0.832,
+          "engines": [
+            "wikipedia"
+          ],
+          "snippet": "scripts, as described in the Persistent-Memory gawk User Manual: www.gnu.org/software/gawk/manual/pm-gawk/. gawk-csv. The CSV extension of gawk provides"
+        },
+        {
+          "rank": 4,
+          "title": "Features new to Windows Vista",
+          "url": "https://en.wikipedia.org/wiki/Features_new_to_Windows_Vista",
+          "score": 0.818,
+          "engines": [
+            "wikipedia"
+          ],
+          "snippet": "saving memory contents to a hibernation file on disk and entering sleep. Normally, if a PC loses power when asleep, it will lose all contents in memory, but"
+        }
+      ],
+      "pool": []
+    },
+    {
+      "query": "retrieval augmented generation evaluation metrics",
+      "ms": 548,
+      "failed": null,
+      "notes": [
+        "Bing answered with pages about another subject than the query; its results were left out",
+        "DuckDuckGo is resting: DuckDuckGo answered a challenge page (captcha or rate limit)",
+        "Mojeek is resting: Mojeek answered a challenge page (captcha or rate limit)",
+        "Stack Overflow and Hacker News were not asked: the question names no code and no news"
+      ],
+      "hits": [
+        {
+          "rank": 1,
+          "title": "LLM-as-a-Judge",
+          "url": "https://en.wikipedia.org/wiki/LLM-as-a-Judge",
+          "score": 1.0,
+          "engines": [
+            "wikipedia"
+          ],
+          "snippet": "Espinosa-Anke, Luis; Schockaert, Steven (2024). RAGAs: Automated Evaluation of Retrieval Augmented Generation. Proceedings of the 18th Conference of the European Chapter"
+        },
+        {
+          "rank": 2,
+          "title": "Prompt engineering",
+          "url": "https://en.wikipedia.org/wiki/Prompt_engineering",
+          "score": 0.964,
+          "engines": [
+            "wikipedia"
+          ],
+          "snippet": "assigning roles to the model. Automated prompt generation methods, such as retrieval-augmented generation (RAG), provide for greater accuracy and a wider"
+        },
+        {
+          "rank": 3,
+          "title": "Paraphrasing (computational linguistics)",
+          "url": "https://en.wikipedia.org/wiki/Paraphrasing_(computational_linguistics)",
+          "score": 0.953,
+          "engines": [
+            "wikipedia"
+          ],
+          "snippet": "hurting BLEU and other similar evaluation metrics. Metrics specifically designed to evaluate paraphrase generation include paraphrase in n-gram change"
+        },
+        {
+          "rank": 4,
+          "title": "Computational creativity",
+          "url": "https://en.wikipedia.org/wiki/Computational_creativity",
+          "score": 0.944,
+          "engines": [
+            "wikipedia"
+          ],
+          "snippet": "of internal evaluation, another approach that emerged was that of combining symbolic generation with domain-specific evaluation metrics, modeling generative"
+        },
+        {
+          "rank": 5,
+          "title": "MLOps",
+          "url": "https://en.wikipedia.org/wiki/MLOps",
+          "score": 0.934,
+          "engines": [
+            "wikipedia"
+          ],
+          "snippet": "into the model, such as prompts and documents supplied through retrieval-augmented generation, and checking what comes out. Common practices include versioning"
+        },
+        {
+          "rank": 6,
+          "title": "Nearest neighbor search",
+          "url": "https://en.wikipedia.org/wiki/Nearest_neighbor_search",
+          "score": 0.924,
+          "engines": [
+            "wikipedia"
+          ],
+          "snippet": "retrieve semantically similar records Retrieval-augmented generation systems, where nearest-neighbor retrieval over embeddings is used to fetch candidate"
+        },
+        {
+          "rank": 7,
+          "title": "Deepset",
+          "url": "https://en.wikipedia.org/wiki/Deepset",
+          "score": 0.92,
+          "engines": [
+            "wikipedia"
+          ],
+          "snippet": "processing (NLP) systems, using architectures such as agents, retrieval augmented generation (RAG) and multimodal AI. It was founded in 2018 in Berlin by"
+        },
+        {
+          "rank": 8,
+          "title": "Language model benchmark",
+          "url": "https://en.wikipedia.org/wiki/Language_model_benchmark",
+          "score": 0.906,
+          "engines": [
+            "wikipedia"
+          ],
+          "snippet": "of a dataset and corresponding evaluation metrics. The dataset provides text samples and annotations, while the metrics measure a model's performance on"
+        },
+        {
+          "rank": 9,
+          "title": "AI observability",
+          "url": "https://en.wikipedia.org/wiki/AI_observability",
+          "score": 0.884,
+          "engines": [
+            "wikipedia"
+          ],
+          "snippet": "reasoning steps, the calls to external tools and APIs, and the retrieval-augmented generation chains. Techniques associated with AI observability include:"
+        },
+        {
+          "rank": 10,
+          "title": "Gaussian splatting",
+          "url": "https://en.wikipedia.org/wiki/Gaussian_splatting",
+          "score": 0.877,
+          "engines": [
+            "wikipedia"
+          ],
+          "snippet": "techniques like Mip-NeRF360, InstantNGP, and Plenoxels. Quantitative evaluation metrics used were PSNR, L-PIPS, and SSIM. Their fully converged model (30"
+        },
+        {
+          "rank": 11,
+          "title": "Machine learning",
+          "url": "https://en.wikipedia.org/wiki/Machine_learning",
+          "score": 0.876,
+          "engines": [
+            "wikipedia"
+          ],
+          "snippet": "supported by its input, training data, or outside information. Retrieval augmented generation, citation checking, constrained output formats, and human reviews"
+        },
+        {
+          "rank": 12,
+          "title": "Web analytics",
+          "url": "https://en.wikipedia.org/wiki/Web_analytics",
+          "score": 0.837,
+          "engines": [
+            "wikipedia"
+          ],
+          "snippet": "Bendle, N.T., Pfeifer, P.E. Reibstein, D.J. (2009) Key Marketing Metrics The 50+ Metrics Every Manager needs to know, Prentice Hall, London. Plaza, Beatriz"
+        },
+        {
+          "rank": 13,
+          "title": "Generative adversarial network",
+          "url": "https://en.wikipedia.org/wiki/Generative_adversarial_network",
+          "score": 0.836,
+          "engines": [
+            "wikipedia"
+          ],
+          "snippet": "architectures for image generation report how their architectures break the state of the art on FID or IS. Another evaluation method is the Learned Perceptual"
+        },
+        {
+          "rank": 14,
+          "title": "Entity linking",
+          "url": "https://en.wikipedia.org/wiki/Entity_linking",
+          "score": 0.831,
+          "engines": [
+            "wikipedia"
+          ],
+          "snippet": "information retrieval for question answering. Proc. ECIR. Ferré, Arnaud; Langlais, Philippe (2023). \"An analysis of entity normalization evaluation biases"
+        },
+        {
+          "rank": 15,
+          "title": "Neural scaling law",
+          "url": "https://en.wikipedia.org/wiki/Neural_scaling_law",
+          "score": 0.825,
+          "engines": [
+            "wikipedia"
+          ],
+          "snippet": "network model is evaluated based on its ability to accurately predict the output given some input data. Common metrics for evaluating model performance"
+        },
+        {
+          "rank": 16,
+          "title": "3D reconstruction from multiple images",
+          "url": "https://en.wikipedia.org/wiki/3D_reconstruction_from_multiple_images",
+          "score": 0.792,
+          "engines": [
+            "wikipedia"
+          ],
+          "snippet": "Arefi, 3D Reconstruction from multiview medical X-ray images- Review and evaluation of existing methods\" (PDF). Laporte, S; Skalli, W; de Guise, JA; Lavaste"
+        },
+        {
+          "rank": 17,
+          "title": "Intelligence Advanced Research Projects Activity",
+          "url": "https://en.wikipedia.org/wiki/Intelligence_Advanced_Research_Projects_Activity",
+          "score": 0.788,
+          "engines": [
+            "wikipedia"
+          ],
+          "snippet": "well-defined set of technical problems, regularly scored on a shared set of metrics and milestones. Each program is led by an IARPA Program Manager (PM) who"
+        },
+        {
+          "rank": 18,
+          "title": "List of datasets for machine-learning research",
+          "url": "https://en.wikipedia.org/wiki/List_of_datasets_for_machine-learning_research",
+          "score": 0.784,
+          "engines": [
+            "wikipedia"
+          ],
+          "snippet": "Zhai, Chengxiang (2012). \"Opinion-based entity ranking\". Information Retrieval. 15 (2): 116–150. doi:10.1007/s10791-011-9174-8. hdl:2142/15252. S2CID 16258727"
+        },
+        {
+          "rank": 19,
+          "title": "T-72 operators and variants",
+          "url": "https://en.wikipedia.org/wiki/T-72_operators_and_variants",
+          "score": 0.779,
+          "engines": [
+            "wikipedia"
+          ],
+          "snippet": "and armor). In front-line Russian service, T-72s are being upgraded or augmented by the T-90, itself a modernized version of the T-72B. The T-72 has been"
+        },
+        {
+          "rank": 20,
+          "title": "Scale-invariant feature transform",
+          "url": "https://en.wikipedia.org/wiki/Scale-invariant_feature_transform",
+          "score": 0.776,
+          "engines": [
+            "wikipedia"
+          ],
+          "snippet": "this process. 3D extensions of SIFT have also been evaluated for true 3D object recognition and retrieval. Extensions of the SIFT descriptor to 2+1-dimensional"
+        }
+      ],
+      "pool": []
+    },
+    {
+      "query": "how does a bloom filter work",
+      "ms": 509,
+      "failed": null,
+      "notes": [
+        "Bing answered with pages about another subject than the query; its results were left out",
+        "DuckDuckGo is resting: DuckDuckGo answered a challenge page (captcha or rate limit)",
+        "Mojeek is resting: Mojeek answered a challenge page (captcha or rate limit)",
+        "Stack Overflow and Hacker News were not asked: the question names no code and no news"
+      ],
+      "hits": [
+        {
+          "rank": 1,
+          "title": "Bloom filter",
+          "url": "https://en.wikipedia.org/wiki/Bloom_filter",
+          "score": 1.0,
+          "engines": [
+            "wikipedia"
+          ],
+          "snippet": "In computing, a Bloom filter is a space-efficient probabilistic data structure, conceived by Burton Howard Bloom in 1970, that is used to test whether"
+        },
+        {
+          "rank": 2,
+          "title": "Bloom filters in bioinformatics",
+          "url": "https://en.wikipedia.org/wiki/Bloom_filters_in_bioinformatics",
+          "score": 0.984,
+          "engines": [
+            "wikipedia"
+          ],
+          "snippet": "Bloom filters are space-efficient probabilistic data structures used to test whether an element is a part of a set. Bloom filters require much less space"
+        },
+        {
+          "rank": 3,
+          "title": "Bumble",
+          "url": "https://en.wikipedia.org/wiki/Bumble",
+          "score": 0.94,
+          "engines": [
+            "wikipedia"
+          ],
+          "snippet": "Retrieved May 21, 2026. Johnson, Dave (March 1, 2021). \"How does Bumble work for men? Here's how Bumble chats differ for men, women, and non-binary users\""
+        },
+        {
+          "rank": 4,
+          "title": "Harmful algal bloom",
+          "url": "https://en.wikipedia.org/wiki/Harmful_algal_bloom",
+          "score": 0.921,
+          "engines": [
+            "wikipedia"
+          ],
+          "snippet": "A harmful algal bloom (HAB), or excessive algae growth, sometimes called a red tide in marine environments, is an algal bloom that causes negative impacts"
+        },
+        {
+          "rank": 5,
+          "title": "Randomized algorithm",
+          "url": "https://en.wikipedia.org/wiki/Randomized_algorithm",
+          "score": 0.916,
+          "engines": [
+            "wikipedia"
+          ],
+          "snippet": "approximate-membership data structure known as the Bloom filter. In 1989, Raimund Seidel and Cecilia R. Aragon introduced a randomized balanced search tree known as"
+        },
+        {
+          "rank": 6,
+          "title": "Double hashing",
+          "url": "https://en.wikipedia.org/wiki/Double_hashing",
+          "score": 0.913,
+          "engines": [
+            "wikipedia"
+          ],
+          "snippet": "Performance: Building a Better Bloom Filter\" (PDF). Random Structures and Algorithms. 33 (2): 187–218. doi:10.1002/rsa.20208. How Caching Affects Hashing"
+        },
+        {
+          "rank": 7,
+          "title": "Micro 440",
+          "url": "https://en.wikipedia.org/wiki/Micro_440",
+          "score": 0.911,
+          "engines": [
+            "wikipedia"
+          ],
+          "snippet": "for a Kalman filter-based satellite-tracking antenna; an outside client commissioned Comp-Sultants for the firmware after Bloom had won them as a client"
+        },
+        {
+          "rank": 8,
+          "title": "Algal bloom",
+          "url": "https://en.wikipedia.org/wiki/Algal_bloom",
+          "score": 0.911,
+          "engines": [
+            "wikipedia"
+          ],
+          "snippet": "algal bloom or algae bloom is a rapid increase or accumulation in the population of algae in fresh water or marine water systems. It may be a benign"
+        },
+        {
+          "rank": 9,
+          "title": "Bloom Into You",
+          "url": "https://en.wikipedia.org/wiki/Bloom_Into_You",
+          "score": 0.91,
+          "engines": [
+            "wikipedia"
+          ],
+          "snippet": "Bloom Into You (Japanese: やがて君になる, Hepburn: Yagate Kimi ni Naru; lit. 'Eventually, Becoming You') is a Japanese yuri manga series written and illustrated"
+        },
+        {
+          "rank": 10,
+          "title": "Electric Bloom",
+          "url": "https://en.wikipedia.org/wiki/Electric_Bloom",
+          "score": 0.907,
+          "engines": [
+            "wikipedia"
+          ],
+          "snippet": "over the fact that they have flower-based names. Electric Bloom reflects on their story on how they became the biggest band in the world on their \"Ask Us"
+        },
+        {
+          "rank": 11,
+          "title": "Atomic line filter",
+          "url": "https://en.wikipedia.org/wiki/Atomic_line_filter",
+          "score": 0.906,
+          "engines": [
+            "wikipedia"
+          ],
+          "snippet": "An atomic line filter (ALF) is a more effective optical band-pass filter used in the physical sciences for filtering electromagnetic radiation with precision"
+        },
+        {
+          "rank": 12,
+          "title": "Coffee preparation",
+          "url": "https://en.wikipedia.org/wiki/Coffee_preparation",
+          "score": 0.862,
+          "engines": [
+            "wikipedia"
+          ],
+          "snippet": "onto coffee grounds held in a coffee filter surrounded by a filter holder or brew basket. Drip brew makers can be simple filter holder types manually filled"
+        },
+        {
+          "rank": 13,
+          "title": "Drip coffee",
+          "url": "https://en.wikipedia.org/wiki/Drip_coffee",
+          "score": 0.862,
+          "engines": [
+            "wikipedia"
+          ],
+          "snippet": "brew while seeping through. There are several methods for doing this, including using a filter. Terms used for the resulting coffee often reflect the method"
+        },
+        {
+          "rank": 14,
+          "title": "Audio equalization",
+          "url": "https://en.wikipedia.org/wiki/Audio_equalization",
+          "score": 0.859,
+          "engines": [
+            "wikipedia"
+          ],
+          "snippet": "equalizers because of how they affect the timbre of the musical content by way of audible phase artifacts. A high-pass filter is a filter, an electronic circuit"
+        },
+        {
+          "rank": 15,
+          "title": "Great Black Swamp",
+          "url": "https://en.wikipedia.org/wiki/Great_Black_Swamp",
+          "score": 0.833,
+          "engines": [
+            "wikipedia"
+          ],
+          "snippet": "Following Lake Erie's harmful algal blooms in 2011, interest has grown in restoring portions of the drained Black Swamp to filter nutrients from farm runoff."
+        },
+        {
+          "rank": 16,
+          "title": "Water purification",
+          "url": "https://en.wikipedia.org/wiki/Water_purification",
+          "score": 0.831,
+          "engines": [
+            "wikipedia"
+          ],
+          "snippet": "years ago. Soil and rock layers naturally filter the ground water to a high degree of clarity and often, it does not require additional treatment besides"
+        },
+        {
+          "rank": 17,
+          "title": "Joe Anders",
+          "url": "https://en.wikipedia.org/wiki/Joe_Anders",
+          "score": 0.819,
+          "engines": [
+            "wikipedia"
+          ],
+          "snippet": "News. March 15, 2010. Dowd, Maureen (May 31, 2021). \"Kate Winslet Has No Filter\". The New York Times. Retrieved December 2, 2024. He added 'Winslet' as"
+        },
+        {
+          "rank": 18,
+          "title": "Smith–Mundt Act",
+          "url": "https://en.wikipedia.org/wiki/Smith–Mundt_Act",
+          "score": 0.794,
+          "engines": [
+            "wikipedia"
+          ],
+          "snippet": "component of the Bloom Bill was seen as a revitalization of the Office of War Information, for which many in Congress held contempt as a New Deal \"transgression\""
+        },
+        {
+          "rank": 19,
+          "title": "The Haunting (1963 film)",
+          "url": "https://en.wikipedia.org/wiki/The_Haunting_(1963_film)",
+          "score": 0.787,
+          "engines": [
+            "wikipedia"
+          ],
+          "snippet": "Julie Harris, Claire Bloom, Richard Johnson, and Russ Tamblyn. The film depicts the experiences of a small group of people invited by a paranormal investigator"
+        },
+        {
+          "rank": 20,
+          "title": "List of DoReMi Market episodes",
+          "url": "https://en.wikipedia.org/wiki/List_of_DoReMi_Market_episodes",
+          "score": 0.273,
+          "engines": [
+            "wikipedia"
+          ],
+          "snippet": "DoReMi Market (Korean: 도레미 마켓), better known as Amazing Saturday (놀라운 토요일), is a South Korean television program that airs on tvN. The program airs every"
+        }
+      ],
+      "pool": []
+    },
+    {
+      "query": "pourquoi mon site web est lent",
+      "ms": 562,
+      "failed": null,
+      "notes": [
+        "Bing answered with pages about another subject than the query; its results were left out",
+        "DuckDuckGo is resting: DuckDuckGo answered a challenge page (captcha or rate limit)",
+        "Mojeek is resting: Mojeek answered a challenge page (captcha or rate limit)",
+        "Stack Overflow and Hacker News were not asked: the question names no code and no news"
+      ],
+      "hits": [
+        {
+          "rank": 1,
+          "title": "Wombat",
+          "url": "https://fr.wikipedia.org/wiki/Wombat",
+          "score": 1.0,
+          "engines": [
+            "wikipedia"
+          ],
+          "snippet": "croissance continue, contrairement aux autres marsupiaux. Il a un métabolisme lent, la digestion complète de sa nourriture s'effectuant en deux semaines, ce"
+        },
+        {
+          "rank": 2,
+          "title": "Navigation privée",
+          "url": "https://fr.wikipedia.org/wiki/Navigation_privée",
+          "score": 0.983,
+          "engines": [
+            "wikipedia"
+          ],
+          "snippet": "presse et les sites Web informatiques lors de la discussion sur les versions bêta d'Internet Explorer 8. Adobe Flash Player a été lent à respecter les"
+        },
+        {
+          "rank": 3,
+          "title": "Classe de feux",
+          "url": "https://fr.wikipedia.org/wiki/Classe_de_feux",
+          "score": 0.948,
+          "engines": [
+            "wikipedia"
+          ],
+          "snippet": "combustion est : vive (avec flammes) ; ou lente (sans flamme visible, mais avec formation de braises incandescentes). La phase de combustion lente peut être"
+        },
+        {
+          "rank": 4,
+          "title": "Cannelé",
+          "url": "https://fr.wikipedia.org/wiki/Cannelé",
+          "score": 0.944,
+          "engines": [
+            "wikipedia"
+          ],
+          "snippet": "aura-t-elle lieu ? », La Story Les Echos,‎ 22 juillet 2022 « \"Qu'est-ce qu'un Canelé ?\", site web \"Le canelé de Bordeaux\" », sur caneleiaal.free.fr. Ici Gironde"
+        },
+        {
+          "rank": 5,
+          "title": "ChatGPT",
+          "url": "https://fr.wikipedia.org/wiki/ChatGPT",
+          "score": 0.943,
+          "engines": [
+            "wikipedia"
+          ],
+          "snippet": "du texte, des images ou des réponses vocales. Il est le 5e site web le plus visité en 2026. ChatGPT est capable de répondre à des questions, de tenir des"
+        },
+        {
+          "rank": 6,
+          "title": "Alligator",
+          "url": "https://fr.wikipedia.org/wiki/Alligator",
+          "score": 0.929,
+          "engines": [
+            "wikipedia"
+          ],
+          "snippet": "disposez d'ouvrages ou d'articles de référence ou si vous connaissez des sites web de qualité traitant du thème abordé ici, merci de compléter l'article"
+        },
+        {
+          "rank": 7,
+          "title": "Dyspraxie",
+          "url": "https://fr.wikipedia.org/wiki/Dyspraxie",
+          "score": 0.911,
+          "engines": [
+            "wikipedia"
+          ],
+          "snippet": "disposez d'ouvrages ou d'articles de référence ou si vous connaissez des sites web de qualité traitant du thème abordé ici, merci de compléter l'article"
+        },
+        {
+          "rank": 8,
+          "title": "Réseau social (Internet)",
+          "url": "https://fr.wikipedia.org/wiki/Réseau_social_(Internet)",
+          "score": 0.905,
+          "engines": [
+            "wikipedia"
+          ],
+          "snippet": "ou un média social est une plateforme sur Internet typique du Web social (Web 2.0), accessible via une application mobile et web, qui offre à la fois :"
+        },
+        {
+          "rank": 9,
+          "title": "Poppy Montgomery",
+          "url": "https://fr.wikipedia.org/wiki/Poppy_Montgomery",
+          "score": 0.884,
+          "engines": [
+            "wikipedia"
+          ],
+          "snippet": "disposez d'ouvrages ou d'articles de référence ou si vous connaissez des sites web de qualité traitant du thème abordé ici, merci de compléter l'article"
+        },
+        {
+          "rank": 10,
+          "title": "Paresseux",
+          "url": "https://fr.wikipedia.org/wiki/Paresseux",
+          "score": 0.877,
+          "engines": [
+            "wikipedia"
+          ],
+          "snippet": "lenteur est son meilleur camouflage ; il échappe ainsi à la vue perçante de ses prédateurs[réf. nécessaire]. Chez le Bradypus variegatus, le sol est,"
+        },
+        {
+          "rank": 11,
+          "title": "Générateur électrique",
+          "url": "https://fr.wikipedia.org/wiki/Générateur_électrique",
+          "score": 0.876,
+          "engines": [
+            "wikipedia"
+          ],
+          "snippet": "disposez d'ouvrages ou d'articles de référence ou si vous connaissez des sites web de qualité traitant du thème abordé ici, merci de compléter l'article"
+        },
+        {
+          "rank": 12,
+          "title": "Loi de Murphy",
+          "url": "https://fr.wikipedia.org/wiki/Loi_de_Murphy",
+          "score": 0.864,
+          "engines": [
+            "wikipedia"
+          ],
+          "snippet": "disposez d'ouvrages ou d'articles de référence ou si vous connaissez des sites web de qualité traitant du thème abordé ici, merci de compléter l'article"
+        },
+        {
+          "rank": 13,
+          "title": "Gerry Boulet",
+          "url": "https://fr.wikipedia.org/wiki/Gerry_Boulet",
+          "score": 0.862,
+          "engines": [
+            "wikipedia"
+          ],
+          "snippet": "disposez d'ouvrages ou d'articles de référence ou si vous connaissez des sites web de qualité traitant du thème abordé ici, merci de compléter l'article"
+        },
+        {
+          "rank": 14,
+          "title": "Les Cinq du comté de Yuba",
+          "url": "https://fr.wikipedia.org/wiki/Les_Cinq_du_comté_de_Yuba",
+          "score": 0.84,
+          "engines": [
+            "wikipedia"
+          ],
+          "snippet": "disposez d'ouvrages ou d'articles de référence ou si vous connaissez des sites web de qualité traitant du thème abordé ici, merci de compléter l'article"
+        },
+        {
+          "rank": 15,
+          "title": "Katherine Pancol",
+          "url": "https://fr.wikipedia.org/wiki/Katherine_Pancol",
+          "score": 0.827,
+          "engines": [
+            "wikipedia"
+          ],
+          "snippet": "danse, J'étais là avant, Et monter lentement dans un immense amour, Un homme à distance, Embrassez-moi. Mais c'est en 2006 qu'elle connaît un succès foudroyant"
+        },
+        {
+          "rank": 16,
+          "title": "The Patriot : Le Chemin de la liberté",
+          "url": "https://fr.wikipedia.org/wiki/The_Patriot_:_Le_Chemin_de_la_liberté",
+          "score": 0.821,
+          "engines": [
+            "wikipedia"
+          ],
+          "snippet": "disposez d'ouvrages ou d'articles de référence ou si vous connaissez des sites web de qualité traitant du thème abordé ici, merci de compléter l'article"
+        },
+        {
+          "rank": 17,
+          "title": "Acipenseridae",
+          "url": "https://fr.wikipedia.org/wiki/Acipenseridae",
+          "score": 0.811,
+          "engines": [
+            "wikipedia"
+          ],
+          "snippet": "pour leurs œufs, le caviar, mais aussi pour leur chair. Leur croissance lente, leur maturité tardive et leur alimentation riche en mollusques et crustacés"
+        },
+        {
+          "rank": 18,
+          "title": "Scalaire (poisson)",
+          "url": "https://fr.wikipedia.org/wiki/Scalaire_(poisson)",
+          "score": 0.797,
+          "engines": [
+            "wikipedia"
+          ],
+          "snippet": "poissons atteints de nanification est nettement réduite. La nanification est une maladie lente et douloureuse, c'est pourquoi il faut éviter à tout prix la"
+        },
+        {
+          "rank": 19,
+          "title": "OneWeb (constellation de satellites)",
+          "url": "https://fr.wikipedia.org/wiki/OneWeb_(constellation_de_satellites)",
+          "score": 0.342,
+          "engines": [
+            "wikipedia"
+          ],
+          "snippet": "OneWeb Constellation de satellites Logo d'Eutelsat OneWeb Le ton de cet article est trop promotionnel ou publicitaire (août 2026). Motif : publicité évidente"
+        },
+        {
+          "rank": 20,
+          "title": "The Visual Novel Database",
+          "url": "https://fr.wikipedia.org/wiki/The_Visual_Novel_Database",
+          "score": 0.273,
+          "engines": [
+            "wikipedia"
+          ],
+          "snippet": "de suivi personnelle. JSON est le format utilisé. Après avoir fini Ever 17: The Out of Infinity, yorhel se demanda pourquoi lui a-t-il fallu plusieurs"
+        }
+      ],
+      "pool": []
+    },
+    {
+      "query": "comment fonctionne le chiffrement de bout en bout",
+      "ms": 427,
+      "failed": null,
+      "notes": [
+        "Bing answered with pages about another subject than the query; its results were left out",
+        "DuckDuckGo is resting: DuckDuckGo answered a challenge page (captcha or rate limit)",
+        "Mojeek is resting: Mojeek answered a challenge page (captcha or rate limit)",
+        "Stack Overflow and Hacker News were not asked: the question names no code and no news"
+      ],
+      "hits": [
+        {
+          "rank": 1,
+          "title": "Principe de bout en bout",
+          "url": "https://fr.wikipedia.org/wiki/Principe_de_bout_en_bout",
+          "score": 1.0,
+          "engines": [
+            "wikipedia"
+          ],
+          "snippet": "intelligentes. » Chiffrement de bout en bout : Les messages envoyés au destinataire sont chiffrés localement avant même d'être envoyés sur le réseau. Le serveur"
+        },
+        {
+          "rank": 2,
+          "title": "Telegram (application)",
+          "url": "https://fr.wikipedia.org/wiki/Telegram_(application)",
+          "score": 0.984,
+          "engines": [
+            "wikipedia"
+          ],
+          "snippet": "système de chiffrement utilisé (ce qui permet de publier les éventuelles failles). Par défaut, l'application n'utilise pas le chiffrement de bout en bout entre"
+        },
+        {
+          "rank": 3,
+          "title": "Element (logiciel)",
+          "url": "https://fr.wikipedia.org/wiki/Element_(logiciel)",
+          "score": 0.952,
+          "engines": [
+            "wikipedia"
+          ],
+          "snippet": "Element prend en charge le chiffrement de bout en bout, le fonctionnement par groupes (appelé espaces), l'existence de salons et le partage de fichiers entre"
+        },
+        {
+          "rank": 4,
+          "title": "WhatsApp",
+          "url": "https://fr.wikipedia.org/wiki/WhatsApp",
+          "score": 0.938,
+          "engines": [
+            "wikipedia"
+          ],
+          "snippet": "Champeau, « WhatsApp active le chiffrement de bout-en-bout par défaut : comment ça marche », Numerama, 6 avril 2016 (consulté le 13 janvier 2017). Julien"
+        },
+        {
+          "rank": 5,
+          "title": "Doctolib",
+          "url": "https://fr.wikipedia.org/wiki/Doctolib",
+          "score": 0.924,
+          "engines": [
+            "wikipedia"
+          ],
+          "snippet": "15 mars 2019 Jacques Cheminat, « Doctolib bascule dans le chiffrement de bout en bout », Le Monde informatique, 19 juin 2020. Alice Vitard, « Doctolib"
+        },
+        {
+          "rank": 6,
+          "title": "Proton Mail",
+          "url": "https://fr.wikipedia.org/wiki/Proton_Mail",
+          "score": 0.924,
+          "engines": [
+            "wikipedia"
+          ],
+          "snippet": "échanges de messages avec un destinataire également utilisateur du service, le chiffrement des courriels se fait de bout en bout, c'est-à-dire depuis le terminal"
+        },
+        {
+          "rank": 7,
+          "title": "Signal (application)",
+          "url": "https://fr.wikipedia.org/wiki/Signal_(application)",
+          "score": 0.906,
+          "engines": [
+            "wikipedia"
+          ],
+          "snippet": "utilisateurs à moins de renoncer au chiffrement de bout en bout, ce qui est un principe fondamental du protocole de communication de Signal. À l'instar"
+        },
+        {
+          "rank": 8,
+          "title": "Au bout du labyrinthe",
+          "url": "https://fr.wikipedia.org/wiki/Au_bout_du_labyrinthe",
+          "score": 0.905,
+          "engines": [
+            "wikipedia"
+          ],
+          "snippet": "Au bout du labyrinthe (titre original : A Maze of Death) est un roman de science-fiction de l'écrivain américain Philip K. Dick, publié en 1970. Comme"
+        },
+        {
+          "rank": 9,
+          "title": "Bout-du-Pont-de-Larn",
+          "url": "https://fr.wikipedia.org/wiki/Bout-du-Pont-de-Larn",
+          "score": 0.902,
+          "engines": [
+            "wikipedia"
+          ],
+          "snippet": "Bout-du-Pont-de-l'Arn redirige ici. Bout-du-Pont-de-Larn est une commune française située dans le département du Tarn, en région Occitanie. Sur le plan"
+        },
+        {
+          "rank": 10,
+          "title": "Discord",
+          "url": "https://fr.wikipedia.org/wiki/Discord",
+          "score": 0.902,
+          "engines": [
+            "wikipedia"
+          ],
+          "snippet": "pas chiffrés de bout en bout. Le protocole de chiffrement est expliqué dans un livre blanc public et a été vérifié par la société de consultation en cybersécurité"
+        },
+        {
+          "rank": 11,
+          "title": "I2P",
+          "url": "https://fr.wikipedia.org/wiki/I2P",
+          "score": 0.87,
+          "engines": [
+            "wikipedia"
+          ],
+          "snippet": "envoyer de façon anonyme et sécurisée des informations entre elles. La communication est chiffrée de bout en bout. Au total, quatre couches de chiffrement sont"
+        },
+        {
+          "rank": 12,
+          "title": "Festival du bout du monde",
+          "url": "https://fr.wikipedia.org/wiki/Festival_du_bout_du_monde",
+          "score": 0.869,
+          "engines": [
+            "wikipedia"
+          ],
+          "snippet": "discutez-en. Le Festival du bout du monde (surnommé « le Boudu ») est un festival de musiques métissées et musiques du monde se déroulant le premier week-end"
+        },
+        {
+          "rank": 13,
+          "title": "Montage",
+          "url": "https://fr.wikipedia.org/wiki/Montage",
+          "score": 0.849,
+          "engines": [
+            "wikipedia"
+          ],
+          "snippet": "articles homonymes, voir Montage (homonymie). Le montage est, en audiovisuel, l'action d'assembler bout à bout plusieurs plans pour former des séquences qui"
+        },
+        {
+          "rank": 14,
+          "title": "Fonction de hachage",
+          "url": "https://fr.wikipedia.org/wiki/Fonction_de_hachage",
+          "score": 0.844,
+          "engines": [
+            "wikipedia"
+          ],
+          "snippet": "bout à bout, tout en proposant un accès très rapide. Ainsi, le hachage est un dispositif d'accès aux attributs des données, efficace en termes de calcul"
+        },
+        {
+          "rank": 15,
+          "title": "Chiffrement RSA",
+          "url": "https://fr.wikipedia.org/wiki/Chiffrement_RSA",
+          "score": 0.831,
+          "engines": [
+            "wikipedia"
+          ],
+          "snippet": "RSA. Le chiffrement RSA (nommé par les initiales de ses trois inventeurs) est un algorithme de cryptographie asymétrique, très utilisé dans le commerce"
+        },
+        {
+          "rank": 16,
+          "title": "Gmail",
+          "url": "https://fr.wikipedia.org/wiki/Gmail",
+          "score": 0.818,
+          "engines": [
+            "wikipedia"
+          ],
+          "snippet": "si celui-ci le permet, Gmail utilise un chiffrement TLS. Les messages sont cependant en clair à un endroit de leur parcours, le temps de leur analyse"
+        },
+        {
+          "rank": 17,
+          "title": "Des chiffres et des lettres",
+          "url": "https://fr.wikipedia.org/wiki/Des_chiffres_et_des_lettres",
+          "score": 0.814,
+          "engines": [
+            "wikipedia"
+          ],
+          "snippet": "Des chiffres et des lettres est un jeu télévisé français diffusé sur France 3 créé en 1965 sous sa version Le mot le plus long et 1972 sous le titre « Des"
+        },
+        {
+          "rank": 18,
+          "title": "Infomaniak",
+          "url": "https://fr.wikipedia.org/wiki/Infomaniak",
+          "score": 0.812,
+          "engines": [
+            "wikipedia"
+          ],
+          "snippet": "le chiffrement des données, et qui empêchent la justice de faire son travail, et puis on a de l'autre côté le Conseil fédéral, peut-être à cause de sociétés"
+        },
+        {
+          "rank": 19,
+          "title": "Sky Global",
+          "url": "https://fr.wikipedia.org/wiki/Sky_Global",
+          "score": 0.794,
+          "engines": [
+            "wikipedia"
+          ],
+          "snippet": "le chiffrement dans les 90 jours. Les messages sont stockés à l'aide de la cryptographie ECC 512 bits et les connexions réseau sont protégées par le protocole"
+        },
+        {
+          "rank": 20,
+          "title": "Machine de Lorenz",
+          "url": "https://fr.wikipedia.org/wiki/Machine_de_Lorenz",
+          "score": 0.777,
+          "engines": [
+            "wikipedia"
+          ],
+          "snippet": "machines de Lorenz SZ 40 et SZ 42 (SZ pour « Schlüsselzusatz », qu'on peut traduire par « pièce jointe chiffrée ») sont des machines de chiffrement ayant"
+        }
+      ],
+      "pool": []
+    },
+    {
+      "query": "différence entre un processus et un thread",
+      "ms": 442,
+      "failed": null,
+      "notes": [
+        "Bing answered with pages about another subject than the query; its results were left out",
+        "Stack Overflow answered with pages about another subject than the query; its results were left out",
+        "DuckDuckGo is resting: DuckDuckGo answered a challenge page (captcha or rate limit)",
+        "Mojeek is resting: Mojeek answered a challenge page (captcha or rate limit)"
+      ],
+      "hits": [
+        {
+          "rank": 1,
+          "title": "Apache HTTP Server",
+          "url": "https://fr.wikipedia.org/wiki/Apache_HTTP_Server",
+          "score": 1.0,
+          "engines": [
+            "wikipedia"
+          ],
+          "snippet": "entrantes. La différence est qu'il s'agit d'un mode plus préemptif dans lequel le processus père prépare les ressources pour ses threads. Des modules développés"
+        },
+        {
+          "rank": 2,
+          "title": "MapReduce",
+          "url": "https://fr.wikipedia.org/wiki/MapReduce",
+          "score": 0.98,
+          "engines": [
+            "wikipedia"
+          ],
+          "snippet": "communication entre les processus comme TCP/IP ou JDBC. D'après les tests réalisés dans cette étude, la différence de performance entre ces deux modes"
+        },
+        {
+          "rank": 3,
+          "title": "Mark Russinovich",
+          "url": "https://fr.wikipedia.org/wiki/Mark_Russinovich",
+          "score": 0.979,
+          "engines": [
+            "wikipedia"
+          ],
+          "snippet": "dans un fichier. Processxp : cet utilitaire permet de voir l'ensemble des processus de la machine ainsi que ses thread et DLL associées a un processus. RootkitRevealer"
+        },
+        {
+          "rank": 4,
+          "title": "C10k problem",
+          "url": "https://fr.wikipedia.org/wiki/C10k_problem",
+          "score": 0.976,
+          "engines": [
+            "wikipedia"
+          ],
+          "snippet": "programme en exécution, l’unité de travail dans un système en temps partagé, un thread, également appelé processus léger, est quant à lui l'unité de base d’utilisation"
+        },
+        {
+          "rank": 5,
+          "title": "RTX",
+          "url": "https://fr.wikipedia.org/wiki/RTX",
+          "score": 0.964,
+          "engines": [
+            "wikipedia"
+          ],
+          "snippet": "communication inter-processus (IPC) entre les processus temps réels et les processus Windows (processus utilisateurs ou pilotes noyau Windows). La synchronisation"
+        },
+        {
+          "rank": 6,
+          "title": "Thread Local Storage",
+          "url": "https://fr.wikipedia.org/wiki/Thread_Local_Storage",
+          "score": 0.914,
+          "engines": [
+            "wikipedia"
+          ],
+          "snippet": "Le Thread Local Storage (TLS), ou mémoire locale de thread, est un type de mémoire spécifique et locale à un thread. Ce mécanisme est parfois requis parce"
+        },
+        {
+          "rank": 7,
+          "title": "Analyse d'images mémoire",
+          "url": "https://fr.wikipedia.org/wiki/Analyse_d'images_mémoire",
+          "score": 0.908,
+          "engines": [
+            "wikipedia"
+          ],
+          "snippet": "PsProcessType et PsThreadType. Ces deux Object_Type sont les valeurs associées respectivement à un objet de type processus et à un objet de type thread. L'auteur"
+        },
+        {
+          "rank": 8,
+          "title": "Multitâche",
+          "url": "https://fr.wikipedia.org/wiki/Multitâche",
+          "score": 0.908,
+          "engines": [
+            "wikipedia"
+          ],
+          "snippet": "l’alternance rapide d’exécution des processus présents en mémoire. Le passage de l’exécution d’un processus à un autre est appelé commutation de contexte"
+        },
+        {
+          "rank": 9,
+          "title": "Ordonnancement multicœur soucieux des caches et équilibrage de charge",
+          "url": "https://fr.wikipedia.org/wiki/Ordonnancement_multicœur_soucieux_des_caches_et_équilibrage_de_charge",
+          "score": 0.897,
+          "engines": [
+            "wikipedia"
+          ],
+          "snippet": "exécuté, un processus dans la liste globale des processus qu'il reste à exécuter. Cependant, il ne tient pas compte des partages de données entre les processus"
+        },
+        {
+          "rank": 10,
+          "title": "MariaDB",
+          "url": "https://fr.wikipedia.org/wiki/MariaDB",
+          "score": 0.888,
+          "engines": [
+            "wikipedia"
+          ],
+          "snippet": "distinguent MariaDB et MySQL de PostgreSQL sont l'utilisation de threads plutôt que de processus et une prise en charge étendue et intégrée des configurations"
+        },
+        {
+          "rank": 11,
+          "title": "Sysctl",
+          "url": "https://fr.wikipedia.org/wiki/Sysctl",
+          "score": 0.872,
+          "engines": [
+            "wikipedia"
+          ],
+          "snippet": "partagée, le nombre de threads que le système d'exploitation utilisera en tant que client NFS, ou encore le nombre maximum de processus sur le système; ou"
+        },
+        {
+          "rank": 12,
+          "title": "Service Control Manager",
+          "url": "https://fr.wikipedia.org/wiki/Service_Control_Manager",
+          "score": 0.87,
+          "engines": [
+            "wikipedia"
+          ],
+          "snippet": "service) est créé et sert de canal de communication entre le GDS et le processus de service. Le processus de service se connecte au canal en appelant la fonction"
+        },
+        {
+          "rank": 13,
+          "title": "David Hume",
+          "url": "https://fr.wikipedia.org/wiki/David_Hume",
+          "score": 0.87,
+          "engines": [
+            "wikipedia"
+          ],
+          "snippet": "son propre fonctionnement. Seulement, cette unification est un processus constant, processus déjà présent en germe dans le fonctionnement effectif de l'esprit"
+        },
+        {
+          "rank": 14,
+          "title": "Optimisation des performances des architectures multi-cœurs",
+          "url": "https://fr.wikipedia.org/wiki/Optimisation_des_performances_des_architectures_multi-cœurs",
+          "score": 0.855,
+          "engines": [
+            "wikipedia"
+          ],
+          "snippet": "Plutôt que de se concentrer sur l'amélioration des performances sur un seul thread, les architectures multi-cœurs permettent d'avoir plusieurs cœurs indépendants"
+        },
+        {
+          "rank": 15,
+          "title": "Go (langage)",
+          "url": "https://fr.wikipedia.org/wiki/Go_(langage)",
+          "score": 0.847,
+          "engines": [
+            "wikipedia"
+          ],
+          "snippet": "pas forcément dans un nouveau thread, mais il est aussi possible qu'un groupe de goroutines soit multiplexé sur un groupe de threads. Pour appeler une"
+        },
+        {
+          "rank": 16,
+          "title": "Anthropic",
+          "url": "https://fr.wikipedia.org/wiki/Anthropic",
+          "score": 0.844,
+          "engines": [
+            "wikipedia"
+          ],
+          "snippet": "Today, 12 mars 2026 (consulté le 4 avril 2026). « Transformer Circuits Thread », transformer-circuits.pub (consulté le 9 février 2023). (en) Lucas Ropek"
+        },
+        {
+          "rank": 17,
+          "title": "Micronoyau L4",
+          "url": "https://fr.wikipedia.org/wiki/Micronoyau_L4",
+          "score": 0.838,
+          "engines": [
+            "wikipedia"
+          ],
+          "snippet": "communiquer entre des threads possédant des espaces d’adressage différents, la méthode classique consiste à faire transmettre les messages entre threads via le"
+        },
+        {
+          "rank": 18,
+          "title": "Système de gestion de base de données",
+          "url": "https://fr.wikipedia.org/wiki/Système_de_gestion_de_base_de_données",
+          "score": 0.82,
+          "engines": [
+            "wikipedia"
+          ],
+          "snippet": "ensuite un thread en vue de traiter la requête. Un programme contrôle l'ensemble des threads et décide lesquels sont exécutés immédiatement et lesquels"
+        },
+        {
+          "rank": 19,
+          "title": "Bibliothèque standard du C",
+          "url": "https://fr.wikipedia.org/wiki/Bibliothèque_standard_du_C",
+          "score": 0.792,
+          "engines": [
+            "wikipedia"
+          ],
+          "snippet": "(introduit par C99). <threads.h> Implémente la gestion de threads comme un standard de la libc (introduit par C11) <time.h> Pour convertir entre différents formats"
+        },
+        {
+          "rank": 20,
+          "title": "Raspberry Pi",
+          "url": "https://fr.wikipedia.org/wiki/Raspberry_Pi",
+          "score": 0.786,
+          "engines": [
+            "wikipedia"
+          ],
+          "snippet": "du bloc HDMI, du bloc de gestion du processeur ARM (un coprocesseur, en réalité) et de ThreadX) et sans le compilateur C (alors que le VPU utilise une"
+        }
+      ],
+      "pool": []
+    },
+    {
+      "query": "comment annuler un commit git déjà poussé",
+      "ms": 552,
+      "failed": null,
+      "notes": [
+        "DuckDuckGo is resting: DuckDuckGo answered a challenge page (captcha or rate limit)",
+        "Mojeek is resting: Mojeek answered a challenge page (captcha or rate limit)"
+      ],
+      "hits": [
+        {
+          "rank": 1,
+          "title": "How to commit the last un-commit action in git",
+          "url": "https://stackoverflow.com/questions/55985539/how-to-commit-the-last-un-commit-action-in-git",
+          "score": 1.0,
+          "engines": [
+            "stackexchange"
+          ],
+          "snippet": "A Stack Overflow question, not answered yet, score 1; tags: git."
+        },
+        {
+          "rank": 2,
+          "title": "GIT un-rollback a commit",
+          "url": "https://stackoverflow.com/questions/15260407/git-un-rollback-a-commit",
+          "score": 0.986,
+          "engines": [
+            "stackexchange"
+          ],
+          "snippet": "A Stack Overflow question, answered, score 3; tags: git."
+        },
+        {
+          "rank": 3,
+          "title": "Révélations d'Edward Snowden",
+          "url": "https://fr.wikipedia.org/wiki/Révélations_d'Edward_Snowden",
+          "score": 0.93,
+          "engines": [
+            "wikipedia"
+          ],
+          "snippet": "plateformes, en particulier les GAFAM, s'est détériorée et celles-ci ont poussé à l'utilisation du chiffrement pour rassurer leurs clients. Le volume de"
+        },
+        {
+          "rank": 4,
+          "title": "Liste des films les moins appréciés par la critique",
+          "url": "https://fr.wikipedia.org/wiki/Liste_des_films_les_moins_appréciés_par_la_critique",
+          "score": 0.824,
+          "engines": [
+            "wikipedia"
+          ],
+          "snippet": "financière de Franchise Pictures ont poussé à l'annulation des plans. On a reproché un script pauvre, un jeu amateur, un usage abusif de plans débullés, des"
+        },
+        {
+          "rank": 5,
+          "title": "larousse.frhttps://www.larousse.fr › dictionnaires › francais › comment",
+          "url": "https://www.larousse.fr/dictionnaires/francais/comment/17478",
+          "score": 0.61,
+          "engines": [
+            "bing"
+          ],
+          "snippet": "D&#233;finitions : comment - Dictionnaire de fran&#231;ais LarousseCirconstances dans lesquelles quelque chose se fait ou s'est fait : Savoir le pourquoi et le comment d'une chose. &nbsp;"
+        },
+        {
+          "rank": 6,
+          "title": "lerobert.comhttps://dictionnaire.lerobert.com › definition › comment",
+          "url": "https://dictionnaire.lerobert.com/definition/comment",
+          "score": 0.6,
+          "engines": [
+            "bing"
+          ],
+          "snippet": "comment - D&#233;finitions, synonymes, prononciation, exemples | Dico en ...D&#233;finition, exemples et prononciation de comment : De quelle mani&#232;re ; par quel moyen.…"
+        },
+        {
+          "rank": 7,
+          "title": "commentcamarche.nethttps://www.commentcamarche.net",
+          "url": "https://www.commentcamarche.net/",
+          "score": 0.591,
+          "engines": [
+            "bing"
+          ],
+          "snippet": "CCM - Comment &#199;a Marche - Communaut&#233; informatiqueGratuit et accessible &#224; tous, ce site de communaut&#233; permet de se d&#233;panner, se faire aider et se former &#224; l\\\\'informatique et aux …"
+        },
+        {
+          "rank": 8,
+          "title": "wiktionary.orghttps://fr.wiktionary.org › wiki › comment",
+          "url": "https://fr.wiktionary.org/wiki/comment",
+          "score": 0.582,
+          "engines": [
+            "bing"
+          ],
+          "snippet": "comment — Wiktionnaire, le dictionnaire libreLe comment fait la meilleure partie des choses ; et l'air qu'on leur donne, dore, accommode et adoucit les plus f&#226;cheuses. — …"
+        },
+        {
+          "rank": 9,
+          "title": "lalanguefrancaise.comhttps://www.lalanguefrancaise.com › dictionnaire › definition › comment",
+          "url": "https://www.lalanguefrancaise.com/dictionnaire/definition/comment",
+          "score": 0.573,
+          "engines": [
+            "bing"
+          ],
+          "snippet": "D&#233;finition de comment | Dictionnaire fran&#231;ais - La langue fran&#231;aise14 f&#233;vr. 2024&nbsp;&#0183;&#32;D&#233;finition de comment : dictionnaire, &#233;tymologie, phon&#233;tique, citations litt&#233;raires, synonymes et antonymes de &#171; …"
+        },
+        {
+          "rank": 10,
+          "title": "le-dictionnaire.comhttps://www.le-dictionnaire.com › definition › comment",
+          "url": "https://www.le-dictionnaire.com/definition/comment",
+          "score": 0.564,
+          "engines": [
+            "bing"
+          ],
+          "snippet": "COMMENT : D&#233;finition, Signification et Synonymes | Le DictionnaireCette page rassemble une d&#233;finition claire du mot comment, ses principaux sens en fran&#231;ais moderne et, lorsque c’est pertinent, des …"
+        },
+        {
+          "rank": 11,
+          "title": "laculturegenerale.comhttps://www.laculturegenerale.com › comment-definition-usage-traductions...",
+          "url": "https://www.laculturegenerale.com/comment-definition-usage-traductions-synonymes-exemples/",
+          "score": 0.556,
+          "engines": [
+            "bing"
+          ],
+          "snippet": "&#171; Comment &#187; : d&#233;finition, usage, traductions et synonymes11 sept. 2025&nbsp;&#0183;&#32;Le mot comment constitue un adverbe interrogatif fondamental de la langue fran&#231;aise. Il permet d’interroger sur la …"
+        },
+        {
+          "rank": 12,
+          "title": "wordreference.comhttps://www.wordreference.com › enfr › comment",
+          "url": "https://www.wordreference.com/enfr/comment",
+          "score": 0.548,
+          "engines": [
+            "bing"
+          ],
+          "snippet": "comment - English-French Dictionary WordReference.comDans les listes : Social media terms, Reporting verbs in English, Vocabulaire , Suite... Synonymes : remark, statement, something to …"
+        },
+        {
+          "rank": 13,
+          "title": "cambridge.orghttps://dictionary.cambridge.org › dictionary › english › comment",
+          "url": "https://dictionary.cambridge.org/dictionary/english/comment",
+          "score": 0.54,
+          "engines": [
+            "bing"
+          ],
+          "snippet": "COMMENT | English meaning - Cambridge DictionaryCOMMENT definition: 1. something that you say or write that expresses your opinion: 2. used to say that you do not…. Learn more."
+        },
+        {
+          "rank": 14,
+          "title": "wordreference.comhttps://www.wordreference.com › fren › comment",
+          "url": "https://www.wordreference.com/fren/comment",
+          "score": 0.532,
+          "engines": [
+            "bing"
+          ],
+          "snippet": "comment - traduction - Dictionnaire Fran&#231;ais-Anglais …comment - traduction fran&#231;ais-anglais. Forums pour discuter de comment, voir ses formes compos&#233;es, des exemples et poser vos …"
+        }
+      ],
+      "pool": []
+    },
+    {
+      "query": "meilleure façon d'apprendre le rust quand on connaît python",
+      "ms": 515,
+      "failed": null,
+      "notes": [
+        "DuckDuckGo is resting: DuckDuckGo answered a challenge page (captcha or rate limit)",
+        "Mojeek is resting: Mojeek answered a challenge page (captcha or rate limit)"
+      ],
+      "hits": [
+        {
+          "rank": 1,
+          "title": "francaisfacile.comhttps://www.francaisfacile.com › myexam",
+          "url": "https://www.francaisfacile.com/cgi2/myexam/voir2.php?id=6915",
+          "score": 1.0,
+          "engines": [
+            "bing"
+          ],
+          "snippet": "Mieux / meilleur (s)/ meilleure (s): lequel choisir ?Fin de l'exercice de fran&#231;ais &quot;Mieux / meilleur (s)/ meilleure (s): lequel choisir ?&quot; Un exercice de fran&#231;ais gratuit pour apprendre le … &nbsp;"
+        },
+        {
+          "rank": 2,
+          "title": "lefigaro.frhttps://forum.lefigaro.fr › forum",
+          "url": "https://forum.lefigaro.fr/forum/affich-223-meilleur-ou-meilleure",
+          "score": 0.984,
+          "engines": [
+            "bing"
+          ],
+          "snippet": "Meilleur ou meilleure [R&#233;solu] - Le Figaro&quot;C'est la meilleure de toutes les joueuses d'&#233;checs.&quot; &quot;Meilleur que lui, il n’y a pas.&quot; &quot;Meilleure qu'elle, je cherche encore !&quot; Bref, au …"
+        },
+        {
+          "rank": 3,
+          "title": "lerobert.comhttps://dictionnaire.lerobert.com › definition › meilleure",
+          "url": "https://dictionnaire.lerobert.com/definition/meilleure",
+          "score": 0.939,
+          "engines": [
+            "bing"
+          ],
+          "snippet": "meilleure - D&#233;finitions, synonymes, prononciation, exemples | Dico en ...19 ao&#251;t 2021&nbsp;&#0183;&#32;Deux types de techniques sont exploit&#233;es : celles qui tendent &#224; une meilleure transparence et celles qui visent &#224; …"
+        },
+        {
+          "rank": 4,
+          "title": "wiktionary.orghttps://fr.wiktionary.org › wiki › meilleure",
+          "url": "https://fr.wiktionary.org/wiki/meilleure",
+          "score": 0.932,
+          "engines": [
+            "bing"
+          ],
+          "snippet": "meilleure — Wiktionnaire, le dictionnaire libreNom commun modifier le wikicode ... meilleure \\mɛ.jœʁ\\ f&#233;minin (pour un homme, on dit : meilleur) Celle qui est la mieux plac&#233;e, la …"
+        },
+        {
+          "rank": 5,
+          "title": "synonymo.frhttps://www.synonymo.fr › synonyme › meilleure",
+          "url": "https://www.synonymo.fr/synonyme/meilleure",
+          "score": 0.92,
+          "engines": [
+            "bing"
+          ],
+          "snippet": "Meilleure, tous les synonymesSynonymes de meilleure &#233;lite am&#233;lior&#233;e au mieux bon bonifi&#233;e cr&#232;me excellent fleur fleuron grand gratin mieux premi&#232;re premier …"
+        },
+        {
+          "rank": 6,
+          "title": "fnac.comhttps://leclaireur.fnac.com › selection",
+          "url": "https://leclaireur.fnac.com/selection/cp70722-les-100-meilleures-series-de-tous-les-temps-le-classement-ultime/",
+          "score": 0.86,
+          "engines": [
+            "bing"
+          ],
+          "snippet": "Les 100 meilleures s&#233;ries de tous les temps : le top ultime24 nov. 2026&nbsp;&#0183;&#32;La meilleure s&#233;rie de l’histoire ? La s&#233;rie am&#233;ricaine Les Soprano. Suivie de tr&#232;s pr&#232;s par The Wire et Breaking Bad. …"
+        },
+        {
+          "rank": 7,
+          "title": "lerobert.comhttps://dictionnaire.lerobert.com › definition › meilleur",
+          "url": "https://dictionnaire.lerobert.com/definition/meilleur",
+          "score": 0.839,
+          "engines": [
+            "bing"
+          ],
+          "snippet": "meilleur - D&#233;finitions, synonymes, prononciation, exemples | Dico en ...(+ de ou adjectif possessif) C'est la meilleure de toutes. Je vous envoie mes meilleurs vœux. (avec un nom + que + subjonctif) C'est …"
+        },
+        {
+          "rank": 8,
+          "title": "larousse.frhttps://www.larousse.fr › dictionnaires › francais › meilleur",
+          "url": "https://www.larousse.fr/dictionnaires/francais/meilleur/50246",
+          "score": 0.824,
+          "engines": [
+            "bing"
+          ],
+          "snippet": "D&#233;finitions : meilleur - Dictionnaire de fran&#231;ais LarousseAvec l'article le, la, les, les possessifs et les d&#233;monstratifs, forme le superlatif relatif de sup&#233;riorit&#233; de bon : Il a eu la meilleure part. …"
+        },
+        {
+          "rank": 9,
+          "title": "meilleursagents.comhttps://www.meilleursagents.com",
+          "url": "https://www.meilleursagents.com/",
+          "score": 0.819,
+          "engines": [
+            "bing"
+          ],
+          "snippet": "Meilleurs Agents : N&#176;1 des prix immobiliers et estimation en ligneObtenez gratuitement une estimation en ligne du prix de votre bien immobilier, puis engagez les meilleures agences immobili&#232;res …"
+        },
+        {
+          "rank": 10,
+          "title": "Passing Python Object Into Rust",
+          "url": "https://stackoverflow.com/questions/60354879/passing-python-object-into-rust",
+          "score": 0.812,
+          "engines": [
+            "stackexchange"
+          ],
+          "snippet": "A Stack Overflow question, answered, score 3; tags: python, rust, pyo3."
+        },
+        {
+          "rank": 11,
+          "title": "Exposing Python class to Rust",
+          "url": "https://stackoverflow.com/questions/73349279/exposing-python-class-to-rust",
+          "score": 0.781,
+          "engines": [
+            "stackexchange"
+          ],
+          "snippet": "A Stack Overflow question, answered, score 0; tags: python, rust, ffi."
+        },
+        {
+          "rank": 12,
+          "title": "meilleurtest.frhttps://meilleurtest.fr",
+          "url": "https://meilleurtest.fr/",
+          "score": 0.449,
+          "engines": [
+            "bing"
+          ],
+          "snippet": "Meilleurtest | Plus de 5 000 comparatifs ind&#233;pendantsComparatifs ind&#233;pendants de produits et services : plus de 5 000 classements et guides d'achat. Aucune marque ne paie pour y figurer."
+        }
+      ],
+      "pool": []
+    },
+    {
+      "query": "quelles sont les causes de l'inflation",
+      "ms": 515,
+      "failed": null,
+      "notes": [
+        "Bing answered with pages about another subject than the query; its results were left out",
+        "DuckDuckGo is resting: DuckDuckGo answered a challenge page (captcha or rate limit)",
+        "Mojeek is resting: Mojeek answered a challenge page (captcha or rate limit)"
+      ],
+      "hits": [
+        {
+          "rank": 1,
+          "title": "Isabella Weber",
+          "url": "https://fr.wikipedia.org/wiki/Isabella_Weber",
+          "score": 1.0,
+          "engines": [
+            "wikipedia"
+          ],
+          "snippet": "décrit les causes de l'inflation post Covid comme provenant essentiellement de la capacité des firmes ayant un fort pouvoir de marché à augmenter les prix"
+        },
+        {
+          "rank": 2,
+          "title": "Inflation législative",
+          "url": "https://fr.wikipedia.org/wiki/Inflation_législative",
+          "score": 0.989,
+          "engines": [
+            "wikipedia"
+          ],
+          "snippet": "l'adoption de mesures qui ne sont pas nécessaires à la transposition des directives) est également une des causes de l'inflation normative. Les lois autorisant"
+        },
+        {
+          "rank": 3,
+          "title": "Inflation",
+          "url": "https://fr.wikipedia.org/wiki/Inflation",
+          "score": 0.986,
+          "engines": [
+            "wikipedia"
+          ],
+          "snippet": "et en les liant à la section « Notes et références ». En pratique : Quelles sources sont attendues ? Comment ajouter mes sources ? L'inflation est la"
+        },
+        {
+          "rank": 4,
+          "title": "Théorie quantitative de la monnaie",
+          "url": "https://fr.wikipedia.org/wiki/Théorie_quantitative_de_la_monnaie",
+          "score": 0.984,
+          "engines": [
+            "wikipedia"
+          ],
+          "snippet": "la théorie quantitative de la monnaie est partiellement vérifiée, elle fait l'objet de débats sur les causes de l'inflation et sur l'actualité du lien"
+        },
+        {
+          "rank": 5,
+          "title": "Inflation par les coûts",
+          "url": "https://fr.wikipedia.org/wiki/Inflation_par_les_coûts",
+          "score": 0.945,
+          "engines": [
+            "wikipedia"
+          ],
+          "snippet": "L'inflation par les coûts est l'inflation causée par la hausse des coûts de production, c'est-à-dire la plupart du temps par une augmentation du coût"
+        },
+        {
+          "rank": 6,
+          "title": "Hyperinflation",
+          "url": "https://fr.wikipedia.org/wiki/Hyperinflation",
+          "score": 0.917,
+          "engines": [
+            "wikipedia"
+          ],
+          "snippet": "d'autres facteurs) les salaires étant indexés à l'inflation, ils augmentent fortement, entraînant un cercle vicieux. Au Zimbabwe, l'inflation était aussi due"
+        },
+        {
+          "rank": 7,
+          "title": "Inflation par la demande",
+          "url": "https://fr.wikipedia.org/wiki/Inflation_par_la_demande",
+          "score": 0.909,
+          "engines": [
+            "wikipedia"
+          ],
+          "snippet": "L'inflation par la demande est l'inflation qui est causée lorsque la demande (ou la demande agrégée) excède l'offre (ou l'offre agrégée). Ce phénomène"
+        },
+        {
+          "rank": 8,
+          "title": "Hausse de l'inflation en 2021-2023",
+          "url": "https://fr.wikipedia.org/wiki/Hausse_de_l'inflation_en_2021-2023",
+          "score": 0.894,
+          "engines": [
+            "wikipedia"
+          ],
+          "snippet": "L'augmentation de l'inflation en 2021-2023 est un phénomène historique et macroéconomique de moyen terme durant lequel l'inflation a augmenté de manière généralisée"
+        },
+        {
+          "rank": 9,
+          "title": "Liste des plus gros succès du box-office mondial",
+          "url": "https://fr.wikipedia.org/wiki/Liste_des_plus_gros_succès_du_box-office_mondial",
+          "score": 0.89,
+          "engines": [
+            "wikipedia"
+          ],
+          "snippet": "à l'inflation ; en 1980 le prix du billet avait augmenté et atteint 2,69 $, soit une diminution jusqu'à 5,50 $ de 2004. De plus, le taux d'inflation n'étant"
+        },
+        {
+          "rank": 10,
+          "title": "Monnaie romaine",
+          "url": "https://fr.wikipedia.org/wiki/Monnaie_romaine",
+          "score": 0.87,
+          "engines": [
+            "wikipedia"
+          ],
+          "snippet": "de bronze. Au IVe siècle, la réforme de Dioclétien qui tente de revaloriser les monnaies d'argent et de bronze ne parvient pas à contenir l'inflation"
+        },
+        {
+          "rank": 11,
+          "title": "Réduflation",
+          "url": "https://fr.wikipedia.org/wiki/Réduflation",
+          "score": 0.857,
+          "engines": [
+            "wikipedia"
+          ],
+          "snippet": "tablette de chocolat basique passerait de 250 à 220 grammes, sans baisse du prix. En 2022, à cause de l'inflation liée à la hausse des coûts de production"
+        },
+        {
+          "rank": 12,
+          "title": "Tournant de la rigueur",
+          "url": "https://fr.wikipedia.org/wiki/Tournant_de_la_rigueur",
+          "score": 0.857,
+          "engines": [
+            "wikipedia"
+          ],
+          "snippet": "Volcker causé par l'inflation provenant du second choc pétrolier de fin 1979, quand les soubresauts du dollar, qui subit des baisses brutales au cours de sa"
+        },
+        {
+          "rank": 13,
+          "title": "Guaraní (monnaie)",
+          "url": "https://fr.wikipedia.org/wiki/Guaraní_(monnaie)",
+          "score": 0.846,
+          "engines": [
+            "wikipedia"
+          ],
+          "snippet": "Paraguay. Le guaraní est divisé en 100 céntimos, mais à cause de l'inflation, les céntimos ne sont plus utilisés. Une loi créant le guaraní fut votée le"
+        },
+        {
+          "rank": 14,
+          "title": "Ère de grande unification",
+          "url": "https://fr.wikipedia.org/wiki/Ère_de_grande_unification",
+          "score": 0.845,
+          "engines": [
+            "wikipedia"
+          ],
+          "snippet": "physique qui régnait à cette époque, et qui pourraient avoir été la cause de l'inflation de la période suivante. Grande unification Baryogénèse Défaut topologique"
+        },
+        {
+          "rank": 15,
+          "title": "Mun coréen",
+          "url": "https://fr.wikipedia.org/wiki/Mun_coréen",
+          "score": 0.842,
+          "engines": [
+            "wikipedia"
+          ],
+          "snippet": "en caractères chinois. Les valeurs les plus communes étaient de 1, 2, 5 et, à partir de 1866, de 100 muns, à cause de l'inflation. 100 muns faisaient 1"
+        },
+        {
+          "rank": 16,
+          "title": "Arkéa Park",
+          "url": "https://fr.wikipedia.org/wiki/Arkéa_Park",
+          "score": 0.831,
+          "engines": [
+            "wikipedia"
+          ],
+          "snippet": "Stade brestois 29, annoncent un surcoût de 20 millions d'euros dans la construction du stade à cause de l'inflation, et sollicitent l'aide des pouvoirs publics"
+        },
+        {
+          "rank": 17,
+          "title": "Myron Selznick",
+          "url": "https://fr.wikipedia.org/wiki/Myron_Selznick",
+          "score": 0.83,
+          "engines": [
+            "wikipedia"
+          ],
+          "snippet": "agence d’acteurs de Los Angeles. Elle devint si influente qu’elle fut bannie par la 20th Century Fox, accusée de causer une inflation des salaires des"
+        },
+        {
+          "rank": 18,
+          "title": "Point d'indice salarial en France",
+          "url": "https://fr.wikipedia.org/wiki/Point_d'indice_salarial_en_France",
+          "score": 0.83,
+          "engines": [
+            "wikipedia"
+          ],
+          "snippet": "nombre de points de son échelon. Pour tenir compte de l'inflation, la valeur du point d'indice est normalement revalorisée tous les ans, lors de négociations"
+        },
+        {
+          "rank": 19,
+          "title": "Neutralité de la monnaie",
+          "url": "https://fr.wikipedia.org/wiki/Neutralité_de_la_monnaie",
+          "score": 0.802,
+          "engines": [
+            "wikipedia"
+          ],
+          "snippet": "niveau des prix (causer une inflation ou une déflation), mais elle ne peut stimuler la production, la consommation, etc. La neutralité de la monnaie est"
+        },
+        {
+          "rank": 20,
+          "title": "Monnaies de la dynastie Yuan",
+          "url": "https://fr.wikipedia.org/wiki/Monnaies_de_la_dynastie_Yuan",
+          "score": 0.801,
+          "engines": [
+            "wikipedia"
+          ],
+          "snippet": "émis par les Jin car il avait été fortement dévalué, à cause de l'inflation due aux guerres entre les Jin et les Mongols. Après la conquête de la dynastie"
+        }
+      ],
+      "pool": []
+    },
+    {
+      "query": "how do vaccines train the immune system",
+      "ms": 370,
+      "failed": null,
+      "notes": [
+        "Bing answered with pages about another subject than the query; its results were left out",
+        "DuckDuckGo is resting: DuckDuckGo answered a challenge page (captcha or rate limit)",
+        "Mojeek is resting: Mojeek answered a challenge page (captcha or rate limit)",
+        "Stack Overflow and Hacker News were not asked: the question names no code and no news"
+      ],
+      "hits": [
+        {
+          "rank": 1,
+          "title": "Vaccine",
+          "url": "https://en.wikipedia.org/wiki/Vaccine",
+          "score": 1.0,
+          "engines": [
+            "wikipedia"
+          ],
+          "snippet": "consensus that vaccines are a very safe and effective way to fight and eradicate infectious diseases. The immune system recognizes vaccine agents as foreign"
+        },
+        {
+          "rank": 2,
+          "title": "Anti-vaccine activism",
+          "url": "https://en.wikipedia.org/wiki/Anti-vaccine_activism",
+          "score": 0.978,
+          "engines": [
+            "wikipedia"
+          ],
+          "snippet": "microbiological paradigm that explains how the immune system and vaccines work. Vaccine hesitancy and anti-vaccine activism exist within a broader context"
+        },
+        {
+          "rank": 3,
+          "title": "Medicine",
+          "url": "https://en.wikipedia.org/wiki/Medicine",
+          "score": 0.936,
+          "engines": [
+            "wikipedia"
+          ],
+          "snippet": "the study of the immune system, which includes the innate and adaptive immune system in humans, for example. Lifestyle medicine is the study of the chronic"
+        },
+        {
+          "rank": 4,
+          "title": "Immunological memory",
+          "url": "https://en.wikipedia.org/wiki/Immunological_memory",
+          "score": 0.935,
+          "engines": [
+            "wikipedia"
+          ],
+          "snippet": "Immunological memory is the ability of the immune system to quickly and specifically recognize an antigen that the body has previously encountered and"
+        },
+        {
+          "rank": 5,
+          "title": "Pfizer–BioNTech COVID-19 vaccine",
+          "url": "https://en.wikipedia.org/wiki/Pfizer–BioNTech_COVID-19_vaccine",
+          "score": 0.921,
+          "engines": [
+            "wikipedia"
+          ],
+          "snippet": "their vaccination. The report states that the vaccines were able to generate an immune response in those individuals, though it does also note that this"
+        },
+        {
+          "rank": 6,
+          "title": "Vernon Coleman",
+          "url": "https://en.wikipedia.org/wiki/Vernon_Coleman",
+          "score": 0.92,
+          "engines": [
+            "wikipedia"
+          ],
+          "snippet": "Doak, Sam (9 December 2022). \"False: Vaccines damage children's immune systems\". Logically. Archived from the original on 19 December 2022. Retrieved"
+        },
+        {
+          "rank": 7,
+          "title": "Non-specific effect of vaccines",
+          "url": "https://en.wikipedia.org/wiki/Non-specific_effect_of_vaccines",
+          "score": 0.913,
+          "engines": [
+            "wikipedia"
+          ],
+          "snippet": "evidence that vaccines have potent nonspecific effects. Ongoing research suggests that non-specific effects of vaccines may depend on the vaccine, the vaccination"
+        },
+        {
+          "rank": 8,
+          "title": "Smallpox",
+          "url": "https://en.wikipedia.org/wiki/Smallpox",
+          "score": 0.907,
+          "engines": [
+            "wikipedia"
+          ],
+          "snippet": "on the Horizon\". Archived from the original on 11 December 2008. Retrieved 3 January 2008. How Poxviruses Such As Smallpox Evade The Immune System, ScienceDaily"
+        },
+        {
+          "rank": 9,
+          "title": "Operation Warp Speed",
+          "url": "https://en.wikipedia.org/wiki/Operation_Warp_Speed",
+          "score": 0.898,
+          "engines": [
+            "wikipedia"
+          ],
+          "snippet": "the immune system to recognize and destroy the virus... [T]he body becomes the factory.\" (p. 49.) The success of the Covid-19 vaccines \"recast the importance"
+        },
+        {
+          "rank": 10,
+          "title": "Allergy",
+          "url": "https://en.wikipedia.org/wiki/Allergy",
+          "score": 0.876,
+          "engines": [
+            "wikipedia"
+          ],
+          "snippet": "An allergy is an exaggerated immune response where the body mistakenly identifies an ordinarily harmless allergen as a threat. Allergic reactions give"
+        },
+        {
+          "rank": 11,
+          "title": "Deployment of COVID-19 vaccines",
+          "url": "https://en.wikipedia.org/wiki/Deployment_of_COVID-19_vaccines",
+          "score": 0.866,
+          "engines": [
+            "wikipedia"
+          ],
+          "snippet": "mRNA vaccine to reach full two dose immunity. The use of the different vaccines in a two-shot regimen is not widespread; there is no data on the efficacy"
+        },
+        {
+          "rank": 12,
+          "title": "HPV vaccine",
+          "url": "https://en.wikipedia.org/wiki/HPV_vaccine",
+          "score": 0.862,
+          "engines": [
+            "wikipedia"
+          ],
+          "snippet": "Human papillomavirus (HPV) vaccines are vaccines that prevent infection by certain types of human papillomavirus. They first became available in 2006"
+        },
+        {
+          "rank": 13,
+          "title": "Vaccination policy",
+          "url": "https://en.wikipedia.org/wiki/Vaccination_policy",
+          "score": 0.85,
+          "engines": [
+            "wikipedia"
+          ],
+          "snippet": "provides certain obligatory vaccines, named Category 1 vaccines, for free to all children up to 14 years of age. Initially, the vaccines consisted of Bacillus"
+        },
+        {
+          "rank": 14,
+          "title": "Mathematical modelling of infectious diseases",
+          "url": "https://en.wikipedia.org/wiki/Mathematical_modelling_of_infectious_diseases",
+          "score": 0.849,
+          "engines": [
+            "wikipedia"
+          ],
+          "snippet": "experience the disease relatively later in life than would occur in the absence of vaccine. If a vaccination program causes the proportion of immune individuals"
+        },
+        {
+          "rank": 15,
+          "title": "Malaria",
+          "url": "https://en.wikipedia.org/wiki/Malaria",
+          "score": 0.84,
+          "engines": [
+            "wikipedia"
+          ],
+          "snippet": "vaccines aim to block infection completely by incapacitating the sporozoite before it reaches the liver. Erythrocytic vaccines (blood-stage vaccines)"
+        },
+        {
+          "rank": 16,
+          "title": "HPV vaccination in Japan",
+          "url": "https://en.wikipedia.org/wiki/HPV_vaccination_in_Japan",
+          "score": 0.825,
+          "engines": [
+            "wikipedia"
+          ],
+          "snippet": "Papillomavirus (HPV) Vaccines\". National Institutes of Health (NIH). 25 May 2021. Retrieved 1 September 2024. Papillomavirus Vaccines at the U.S. National Library"
+        },
+        {
+          "rank": 17,
+          "title": "Peter A. McCullough",
+          "url": "https://en.wikipedia.org/wiki/Peter_A._McCullough",
+          "score": 0.824,
+          "engines": [
+            "wikipedia"
+          ],
+          "snippet": "about COVID-19 and COVID-19 vaccines, including that people under 50 years of age and survivors do not need the vaccine and that there is no evidence"
+        },
+        {
+          "rank": 18,
+          "title": "BA.2.86",
+          "url": "https://en.wikipedia.org/wiki/BA.2.86",
+          "score": 0.82,
+          "engines": [
+            "wikipedia"
+          ],
+          "snippet": "COVID-19 vaccines to target new LP.8.1 variant\". European Medicines Agency (EMA) (Press release). 16 May 2025. Retrieved 16 May 2025. \"COVID-19 Vaccines (2025-2026"
+        },
+        {
+          "rank": 19,
+          "title": "Polio eradication",
+          "url": "https://en.wikipedia.org/wiki/Polio_eradication",
+          "score": 0.797,
+          "engines": [
+            "wikipedia"
+          ],
+          "snippet": "the use of injectable vaccines. These vaccines are more expensive and more difficult to deliver, and they lack the ability to induce contact immunity"
+        },
+        {
+          "rank": 20,
+          "title": "COVID-19 vaccination in the United States",
+          "url": "https://en.wikipedia.org/wiki/COVID-19_vaccination_in_the_United_States",
+          "score": 0.795,
+          "engines": [
+            "wikipedia"
+          ],
+          "snippet": "excluded. On June 18, the CDC recommended vaccines for children as young as 6 months, with a rollout of these vaccines beginning the week after. On May 27"
+        }
+      ],
+      "pool": []
+    },
+    {
+      "query": "what makes sourdough bread rise",
+      "ms": 316,
+      "failed": null,
+      "notes": [
+        "Bing answered with pages about another subject than the query; its results were left out",
+        "DuckDuckGo is resting: DuckDuckGo answered a challenge page (captcha or rate limit)",
+        "Mojeek is resting: Mojeek answered a challenge page (captcha or rate limit)",
+        "Stack Overflow and Hacker News were not asked: the question names no code and no news"
+      ],
+      "hits": [
+        {
+          "rank": 1,
+          "title": "Japanese milk bread",
+          "url": "https://en.wikipedia.org/wiki/Japanese_milk_bread",
+          "score": 1.0,
+          "engines": [
+            "wikipedia"
+          ],
+          "snippet": "Hariharan, Annie (6 June 2021). \"Shokupan is the anti-sourdough: the rise of Japanese milk bread\". The Guardian. ISSN 0261-3077. Retrieved 30 July 2023"
+        },
+        {
+          "rank": 2,
+          "title": "Chorleywood bread process",
+          "url": "https://en.wikipedia.org/wiki/Chorleywood_bread_process",
+          "score": 0.999,
+          "engines": [
+            "wikipedia"
+          ],
+          "snippet": "Retrieved 25 July 2024. Griggs, Barbara (12 August 2014). \"The rise and rise of sourdough bread\". The Guardian. Retrieved 14 January 2025. Lawrence, Felicity"
+        },
+        {
+          "rank": 3,
+          "title": "Dough",
+          "url": "https://en.wikipedia.org/wiki/Dough",
+          "score": 0.985,
+          "engines": [
+            "wikipedia"
+          ],
+          "snippet": "of what makes dough, though most doughs have viscoelastic properties. Yeast-leavened doughs are used to make various types of bread, including bread rolls"
+        },
+        {
+          "rank": 4,
+          "title": "Rye bread",
+          "url": "https://en.wikipedia.org/wiki/Rye_bread",
+          "score": 0.973,
+          "engines": [
+            "wikipedia"
+          ],
+          "snippet": "using a sourdough starter and rye meal; it will not rise as high as wheat bread but will be moister with a substantially longer shelf life. Such bread is often"
+        },
+        {
+          "rank": 5,
+          "title": "Sourdough",
+          "url": "https://en.wikipedia.org/wiki/Sourdough",
+          "score": 0.968,
+          "engines": [
+            "wikipedia"
+          ],
+          "snippet": "Sourdough is a leavening agent containing naturally occurring yeast and lactobacillus bacteria. The term is used to describe bread baked with sourdough"
+        },
+        {
+          "rank": 6,
+          "title": "History of bread in California",
+          "url": "https://en.wikipedia.org/wiki/History_of_bread_in_California",
+          "score": 0.966,
+          "engines": [
+            "wikipedia"
+          ],
+          "snippet": "of sourdough bread in San Francisco. It includes the rise of artisan bakeries in the 1980s, which strongly influenced what has been called the \"Bread Revolution\""
+        },
+        {
+          "rank": 7,
+          "title": "Bread in Spain",
+          "url": "https://en.wikipedia.org/wiki/Bread_in_Spain",
+          "score": 0.95,
+          "engines": [
+            "wikipedia"
+          ],
+          "snippet": "estimates there are 315 Spanish breads. The most popular, barra (baguette-shaped bread), makes up 75% of bread consumption. Bread serves historical, cultural"
+        },
+        {
+          "rank": 8,
+          "title": "Passover",
+          "url": "https://en.wikipedia.org/wiki/Passover",
+          "score": 0.927,
+          "engines": [
+            "wikipedia"
+          ],
+          "snippet": "with such haste that there was no time to allow baked bread to rise; thus flat, unleavened bread, matzah, is a reminder of the rapid departure of the Exodus"
+        },
+        {
+          "rank": 9,
+          "title": "Portuguese sweet bread",
+          "url": "https://en.wikipedia.org/wiki/Portuguese_sweet_bread",
+          "score": 0.926,
+          "engines": [
+            "wikipedia"
+          ],
+          "snippet": "The dough takes 3 to 4 hours to rise, giving the name \"rotten cake\". Bolo Lêvedo (lit. 'yeast cake') is a sweet sourdough muffin found in the Azores. It"
+        },
+        {
+          "rank": 10,
+          "title": "Baker's yeast",
+          "url": "https://en.wikipedia.org/wiki/Baker's_yeast",
+          "score": 0.922,
+          "engines": [
+            "wikipedia"
+          ],
+          "snippet": "yeast commonly used in baking bread and other bakery products, serving as a leavening agent which causes the bread to rise (expand and become lighter and"
+        },
+        {
+          "rank": 11,
+          "title": "History of bread",
+          "url": "https://en.wikipedia.org/wiki/History_of_bread",
+          "score": 0.907,
+          "engines": [
+            "wikipedia"
+          ],
+          "snippet": "sourdough in the UK grew to the point that in 1993, regulations were drawn up to define what could be sold as sourdough bread. In Germany, sourdough continued"
+        },
+        {
+          "rank": 12,
+          "title": "Biscuit (bread)",
+          "url": "https://en.wikipedia.org/wiki/Biscuit_(bread)",
+          "score": 0.9,
+          "engines": [
+            "wikipedia"
+          ],
+          "snippet": "heated in the oven causing the biscuit to rise. In eating, the advantage of the biscuit over a slice of bread was that it was harder, and hence kept its"
+        },
+        {
+          "rank": 13,
+          "title": "Kvass",
+          "url": "https://en.wikipedia.org/wiki/Kvass",
+          "score": 0.856,
+          "engines": [
+            "wikipedia"
+          ],
+          "snippet": "porridge or pieces of malt bread with water in a wooden cask and fermented it for one or two days with a previous batch, a sourdough starter, spontaneously"
+        },
+        {
+          "rank": 14,
+          "title": "Flour",
+          "url": "https://en.wikipedia.org/wiki/Flour",
+          "score": 0.855,
+          "engines": [
+            "wikipedia"
+          ],
+          "snippet": "bake the traditional sourdough breads of Germany, Austria, Switzerland, Russia, Czech Republic, Poland and Scandinavia. Most rye breads use a mix of rye and"
+        },
+        {
+          "rank": 15,
+          "title": "Pancake",
+          "url": "https://en.wikipedia.org/wiki/Pancake",
+          "score": 0.855,
+          "engines": [
+            "wikipedia"
+          ],
+          "snippet": "carry a pot of sourdough to make pancakes and bread, as it could last indefinitely, needing only flour and water to replenish it. Sourdough pancakes are"
+        },
+        {
+          "rank": 16,
+          "title": "Injera",
+          "url": "https://en.wikipedia.org/wiki/Injera",
+          "score": 0.831,
+          "engines": [
+            "wikipedia"
+          ],
+          "snippet": "staple. Injera is central to the dining process in Amhara society, like bread or rice is elsewhere in parts of the world, and is usually stored in a mesob"
+        },
+        {
+          "rank": 17,
+          "title": "Czech cuisine",
+          "url": "https://en.wikipedia.org/wiki/Czech_cuisine",
+          "score": 0.821,
+          "engines": [
+            "wikipedia"
+          ],
+          "snippet": "soup made from rye sourdough, mushrooms, caraway and fried onion. Bread dumplings (knedlíky) which are steamed and sliced like bread, are one of the mainstays"
+        },
+        {
+          "rank": 18,
+          "title": "Thanksgiving dinner",
+          "url": "https://en.wikipedia.org/wiki/Thanksgiving_dinner",
+          "score": 0.818,
+          "engines": [
+            "wikipedia"
+          ],
+          "snippet": "dressing from cornbread, while those elsewhere may opt for wheat, rye, or sourdough bread as the base. The addition of ingredients such as oysters, apples, chestnuts"
+        },
+        {
+          "rank": 19,
+          "title": "Panettone",
+          "url": "https://en.wikipedia.org/wiki/Panettone",
+          "score": 0.816,
+          "engines": [
+            "wikipedia"
+          ],
+          "snippet": "Panettone is an Italian sweet bread and fruitcake that is associated with the city of Milan, Lombardy. It is usually prepared for Christmas and New Year"
+        },
+        {
+          "rank": 20,
+          "title": "Bread and Puppet Theater",
+          "url": "https://en.wikipedia.org/wiki/Bread_and_Puppet_Theater",
+          "score": 0.804,
+          "engines": [
+            "wikipedia"
+          ],
+          "snippet": "The Bread and Puppet Theater (often known simply as Bread & Puppet) is a politically radical puppet theater, active since the 1960s, based in Glover,"
+        }
+      ],
+      "pool": []
+    },
+    {
+      "query": "how do I choose between postgres and sqlite",
+      "ms": 871,
+      "failed": null,
+      "notes": [
+        "Bing answered with pages about another subject than the query; its results were left out",
+        "Wikipedia answered with pages about another subject than the query; its results were left out",
+        "DuckDuckGo is resting: DuckDuckGo answered a challenge page (captcha or rate limit)",
+        "Mojeek is resting: Mojeek answered a challenge page (captcha or rate limit)"
+      ],
+      "hits": [
+        {
+          "rank": 1,
+          "title": "Comparing CLOB, BLOB values in Oracle, Postgres and SQLite",
+          "url": "https://stackoverflow.com/questions/43740319/comparing-clob-blob-values-in-oracle-postgres-and-sqlite",
+          "score": 1.0,
+          "engines": [
+            "stackexchange"
+          ],
+          "snippet": "A Stack Overflow question, answered, score 1; tags: database, postgresql, sqlite, blob, clob."
+        },
+        {
+          "rank": 2,
+          "title": "Sorting order behaviour between Postgres and Mysql",
+          "url": "https://stackoverflow.com/questions/24434053/sorting-order-behaviour-between-postgres-and-mysql",
+          "score": 0.958,
+          "engines": [
+            "stackexchange"
+          ],
+          "snippet": "A Stack Overflow question, answered, score 1; tags: mysql, postgresql."
+        },
+        {
+          "rank": 3,
+          "title": "Show HN: Visual DB – Web front end for your database (update)",
+          "url": "https://visualdb.com",
+          "score": 0.299,
+          "engines": [
+            "hackernews"
+          ],
+          "snippet": "On Hacker News: 3 points, 1 comments."
+        },
+        {
+          "rank": 4,
+          "title": "Column Type and Value change in seeder between Postgres and SQLite",
+          "url": "https://stackoverflow.com/questions/75834289/column-type-and-value-change-in-seeder-between-postgres-and-sqlite",
+          "score": 0.952,
+          "engines": [
+            "stackexchange"
+          ],
+          "snippet": "A Stack Overflow question, not answered yet, score 1; tags: postgresql, sqlite, knex.js, adonis.js."
+        },
+        {
+          "rank": 5,
+          "title": "How can I choose between Client or Pool for node-postgres",
+          "url": "https://stackoverflow.com/questions/48751505/how-can-i-choose-between-client-or-pool-for-node-postgres",
+          "score": 0.938,
+          "engines": [
+            "stackexchange"
+          ],
+          "snippet": "A Stack Overflow question, answered, score 131; tags: node.js, node-postgres."
+        },
+        {
+          "rank": 6,
+          "title": "how do I choose between JComponent.revalidate and Container.validate",
+          "url": "https://stackoverflow.com/questions/7817571/how-do-i-choose-between-jcomponent-revalidate-and-container-validate",
+          "score": 0.911,
+          "engines": [
+            "stackexchange"
+          ],
+          "snippet": "A Stack Overflow question, answered, score 1; tags: java, swing, layout."
+        },
+        {
+          "rank": 7,
+          "title": "relationship between rdb and sqlite?",
+          "url": "https://stackoverflow.com/questions/3837501/relationship-between-rdb-and-sqlite",
+          "score": 0.906,
+          "engines": [
+            "stackexchange"
+          ],
+          "snippet": "A Stack Overflow question, answered, score 0; tags: iphone, sqlite, ipad."
+        },
+        {
+          "rank": 8,
+          "title": "How do I choose between JavaScript dependency frameworks?",
+          "url": "https://stackoverflow.com/questions/26851546/how-do-i-choose-between-javascript-dependency-frameworks",
+          "score": 0.905,
+          "engines": [
+            "stackexchange"
+          ],
+          "snippet": "A Stack Overflow question, answered, score 3; tags: javascript, npm, yeoman, bower, package-managers."
+        },
+        {
+          "rank": 9,
+          "title": "How to sync data between mysql and sqlite?",
+          "url": "https://stackoverflow.com/questions/40700428/how-to-sync-data-between-mysql-and-sqlite",
+          "score": 0.884,
+          "engines": [
+            "stackexchange"
+          ],
+          "snippet": "A Stack Overflow question, answered, score 0; tags: android, mysql, database, sqlite, android-asynctask."
+        },
+        {
+          "rank": 10,
+          "title": "Return value diff between Postgres and MySql for booleans",
+          "url": "https://stackoverflow.com/questions/6342656/return-value-diff-between-postgres-and-mysql-for-booleans",
+          "score": 0.877,
+          "engines": [
+            "stackexchange"
+          ],
+          "snippet": "A Stack Overflow question, not answered yet, score 2; tags: mysql, ruby-on-rails-3, postgresql."
+        },
+        {
+          "rank": 11,
+          "title": "How do I choose between pickers",
+          "url": "https://stackoverflow.com/questions/63332717/how-do-i-choose-between-pickers",
+          "score": 0.871,
+          "engines": [
+            "stackexchange"
+          ],
+          "snippet": "A Stack Overflow question, answered, score 0; tags: ios, swift."
+        },
+        {
+          "rank": 12,
+          "title": "How do I choose between Tesseract and OpenCV?",
+          "url": "https://stackoverflow.com/questions/11489824/how-do-i-choose-between-tesseract-and-opencv",
+          "score": 0.87,
+          "engines": [
+            "stackexchange"
+          ],
+          "snippet": "A Stack Overflow question, answered, score 103; tags: python, opencv, computer-vision, ocr, tesseract."
+        },
+        {
+          "rank": 13,
+          "title": "Delphi 7 and SQLite",
+          "url": "https://stackoverflow.com/questions/60263038/delphi-7-and-sqlite",
+          "score": 0.863,
+          "engines": [
+            "stackexchange"
+          ],
+          "snippet": "A Stack Overflow question, not answered yet, score 0; tags: sqlite, delphi-7, dbexpress."
+        },
+        {
+          "rank": 14,
+          "title": "How do I allow the user to choose between 2 options?",
+          "url": "https://stackoverflow.com/questions/43996764/how-do-i-allow-the-user-to-choose-between-2-options",
+          "score": 0.862,
+          "engines": [
+            "stackexchange"
+          ],
+          "snippet": "A Stack Overflow question, not answered yet, score -4; tags: python, python-2.7."
+        },
+        {
+          "rank": 15,
+          "title": "What do you think of Postgres and Firebird Databases?",
+          "url": "https://stackoverflow.com/questions/1331946/what-do-you-think-of-postgres-and-firebird-databases",
+          "score": 0.856,
+          "engines": [
+            "stackexchange"
+          ],
+          "snippet": "A Stack Overflow question, answered, score 8; tags: asp.net, database, postgresql, firebird."
+        },
+        {
+          "rank": 16,
+          "title": "How do I choose between two appenders based on a condition and define in log4j.properties?",
+          "url": "https://stackoverflow.com/questions/62700188/how-do-i-choose-between-two-appenders-based-on-a-condition-and-define-in-log4j-p",
+          "score": 0.854,
+          "engines": [
+            "stackexchange"
+          ],
+          "snippet": "A Stack Overflow question, not answered yet, score 1; tags: java, log4j."
+        },
+        {
+          "rank": 17,
+          "title": "For constructors, how do I choose between variadic-templates vs std::initializer_list?",
+          "url": "https://stackoverflow.com/questions/14914200/for-constructors-how-do-i-choose-between-variadic-templates-vs-stdinitializer",
+          "score": 0.854,
+          "engines": [
+            "stackexchange"
+          ],
+          "snippet": "A Stack Overflow question, answered, score 11; tags: c++, templates, c++11, variadic-templates, initializer-list."
+        },
+        {
+          "rank": 18,
+          "title": "Choose between muliple transaction managers at runtime",
+          "url": "https://stackoverflow.com/questions/22893160/choose-between-muliple-transaction-managers-at-runtime",
+          "score": 0.845,
+          "engines": [
+            "stackexchange"
+          ],
+          "snippet": "A Stack Overflow question, answered, score 1; tags: spring, runtime, transactionmanager."
+        },
+        {
+          "rank": 19,
+          "title": "How do I choose between two applications to be opened? (Automator)",
+          "url": "https://stackoverflow.com/questions/17455629/how-do-i-choose-between-two-applications-to-be-opened-automator",
+          "score": 0.845,
+          "engines": [
+            "stackexchange"
+          ],
+          "snippet": "A Stack Overflow question, answered, score 0; tags: macos, automator."
+        },
+        {
+          "rank": 20,
+          "title": "How do I choose a particular version of a FontAwesome icon?",
+          "url": "https://stackoverflow.com/questions/68157940/how-do-i-choose-a-particular-version-of-a-fontawesome-icon",
+          "score": 0.837,
+          "engines": [
+            "stackexchange"
+          ],
+          "snippet": "A Stack Overflow question, answered, score 0; tags: html, css, fonts, icons, font-awesome."
+        }
+      ],
+      "pool": []
+    },
+    {
+      "query": "what is the cap theorem in plain words",
+      "ms": 505,
+      "failed": null,
+      "notes": [
+        "DuckDuckGo is resting: DuckDuckGo answered a challenge page (captcha or rate limit)",
+        "Mojeek is resting: Mojeek answered a challenge page (captcha or rate limit)",
+        "Stack Overflow and Hacker News were not asked: the question names no code and no news"
+      ],
+      "hits": [
+        {
+          "rank": 1,
+          "title": "google.comhttps://translate.google.com",
+          "url": "https://translate.google.com/",
+          "score": 1.0,
+          "engines": [
+            "bing"
+          ],
+          "snippet": "Google TranslateGoogle's service, offered free of charge, instantly translates words, phrases, and web pages between English and over 100 other …Read more &nbsp;"
+        },
+        {
+          "rank": 2,
+          "title": "India",
+          "url": "https://en.wikipedia.org/wiki/India",
+          "score": 0.773,
+          "engines": [
+            "wikipedia"
+          ],
+          "snippet": "other languages were gradually superseded in India's northern plains. Across the central stretch of these plains, rapid urbanisation took place, and after"
+        },
+        {
+          "rank": 3,
+          "title": "Glossary of artificial intelligence",
+          "url": "https://en.wikipedia.org/wiki/Glossary_of_artificial_intelligence",
+          "score": 0.744,
+          "engines": [
+            "wikipedia"
+          ],
+          "snippet": "the goal. It is used in automated theorem provers, inference engines, proof assistants, and other artificial intelligence applications. bag-of-words model"
+        },
+        {
+          "rank": 4,
+          "title": "google.comhttps://translate.google.com › about",
+          "url": "https://translate.google.com/about/",
+          "score": 0.504,
+          "engines": [
+            "bing"
+          ],
+          "snippet": "Google Translate - A Personal Interpreter on Your Phone or ComputerLearn how to translate text, speech, images, documents, websites, and more with Google Translate."
+        }
+      ],
+      "pool": []
+    }
+  ]
+}

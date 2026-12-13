@@ -1,0 +1,46 @@
+[package]
+name = "seshat-web-search"
+description = "Web search for the Seshat agent library: web_search, its providers and a meta-search that needs no key."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[dependencies]
+seshat-core-types.workspace = true
+seshat-core-human.workspace = true
+seshat-agent-tools.workspace = true
+seshat-tools-process.workspace = true
+seshat-core-egress.workspace = true
+# What search shares with `web_fetch`: the mark on what others wrote, the words and the relevance of a query.
+seshat-web-fetch.workspace = true
+reqwest.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+schemars.workspace = true
+# The keyless engines' result pages, read with CSS selectors.
+tl.workspace = true
+# The HTTP Basic login of a SearXNG instance deployed behind one.
+base64.workspace = true
+# Stack Exchange compresses every answer, asked or not.
+flate2.workspace = true
+# The keyless sources asked at once (`join_all`).
+futures-util = { workspace = true, features = ["std"] }
+tokio = { workspace = true, features = ["time", "rt"] }
+
+# Feature `semantic`: the vectors of the question and of the results.
+seshat-model-embed = { workspace = true, optional = true }
+
+[features]
+# Search results put in order of meaning too, by an embedder the host chose (`SemanticRerank`).
+semantic = ["dep:seshat-model-embed"]
+
+[dev-dependencies]
+# The `semantic` mode of the `real_qrels` example asks a local Ollama for vectors.
+seshat-model-local = { workspace = true, features = ["ollama"] }
+tokio = { workspace = true, features = ["rt", "macros", "net", "io-util", "test-util"] }
+
+[lints]
+workspace = true

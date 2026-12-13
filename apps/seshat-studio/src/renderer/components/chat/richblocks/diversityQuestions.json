@@ -1,0 +1,14 @@
+[
+  { "id": "layers", "prompt": "Describe the architecture of an operating system for AI agents: shell, assistant, apps, SDK, core daemon and host system." },
+  { "id": "generations", "prompt": "Give me the five generations of a product that grows from an agentic workspace into a full desktop environment." },
+  { "id": "options", "prompt": "Suggest four kinds of workspace for a team of developers, scientists, data people and business staff, and what each contains." },
+  { "id": "workflow", "prompt": "I started a three-step research workflow: the search is done, the analysis is running, the report is not started. Show where it stands." },
+  { "id": "decision", "prompt": "Explain how an agent should test an app: run, look for bugs, fix and retest, or report if there are none." },
+  { "id": "dashboard", "prompt": "Show an example admin overview for a company of 250 people: staff, managed devices, active agents, apps, automations and monthly AI cost." },
+  { "id": "links", "prompt": "Which open source projects should I study to build a computer-use agent? Give the links." },
+  { "id": "comparison", "prompt": "Compare SQLite, DuckDB and PostgreSQL for a local desktop app." },
+  { "id": "steps", "prompt": "How do I install a local runtime, add a provider key and send a first message?" },
+  { "id": "trend", "prompt": "Show monthly sales for the last six months, with the trend and the best month." },
+  { "id": "function", "prompt": "Explain the derivative of x^3 - 3x + 1 and let me explore it." },
+  { "id": "plain", "prompt": "In two sentences, what is a goroutine?" }
+]

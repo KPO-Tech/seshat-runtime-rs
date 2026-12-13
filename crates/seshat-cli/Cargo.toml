@@ -1,0 +1,79 @@
+[package]
+name = "seshat-cli"
+description = "seshat-rs, a command-line agent built on the Seshat agent library."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[[bin]]
+name = "seshat-rs"
+path = "src/main.rs"
+
+[dependencies]
+seshat-core-types.workspace = true
+seshat-model-api = { workspace = true, features = ["openai", "anthropic", "codex"] }
+seshat-agent-tools.workspace = true
+seshat-tools-calc.workspace = true
+seshat-tools-files = { workspace = true, features = ["pdf", "search"] }
+seshat-tools-process.workspace = true
+seshat-tools-work.workspace = true
+seshat-tools-documents = { workspace = true, features = ["render"] }
+seshat-agent-loop.workspace = true
+seshat-core-human.workspace = true
+seshat-host.workspace = true
+seshat-serve.workspace = true
+seshat-model-catalog.workspace = true
+# 10.3: conversations kept in SQLite.
+seshat-agent-store = { workspace = true, features = ["sqlite"] }
+# 11.5: long-term memory, when the file turns it on.
+seshat-agent-memory.workspace = true
+# 10.4: what the configuration file turns on.
+seshat-core-egress.workspace = true
+# 13.4b: `--provider ollama`.
+seshat-model-local = { workspace = true, features = ["ollama"] }
+seshat-agent-mcp = { workspace = true, features = ["stdio", "http"] }
+seshat-agent-skills.workspace = true
+seshat-agent-sandbox.workspace = true
+serde.workspace = true
+toml.workspace = true
+# 11.1: web_fetch and web_search.
+# `pdf`: web_fetch reads a PDF as read_file does (14.8d1); `browser`: pages that need JavaScript (14.8d2).
+seshat-web-fetch = { workspace = true, features = ["pdf"] }
+seshat-web-search.workspace = true
+seshat-web-browser.workspace = true
+serde_json.workspace = true
+futures-util.workspace = true
+# 19.2: `seshat-rs tui`, the terminal client.
+seshat-tui = { workspace = true, optional = true }
+# The binary owns its runtime; `signal` for Ctrl-C.
+tokio = { workspace = true, features = ["rt", "rt-multi-thread", "signal", "macros"] }
+
+# The keys a person types, kept in the system's credential store instead of a file (the keyring project's own crates, no `unsafe` of
+# ours): Windows' Credential Manager, the desktop's keyring over the Secret Service on Linux.
+[target.'cfg(any(windows, target_os = "linux"))'.dependencies]
+keyring-core = "1"
+# 23.6c: those keys are sealed first (ChaCha20-Poly1305), since commands can read the store. Already built for TLS.
+ring = "0.17"
+
+[target.'cfg(windows)'.dependencies]
+windows-native-keyring-store = "1"
+
+[target.'cfg(target_os = "linux")'.dependencies]
+# `crypto-rust`: the session's encryption in pure Rust, so no OpenSSL is linked.
+zbus-secret-service-keyring-store = { version = "1", features = ["crypto-rust"] }
+
+[features]
+default = ["tui"]
+# `seshat-rs tui`: the terminal client. Leave it out for a build that is not run in a terminal.
+tui = ["dep:seshat-tui"]
+
+[dev-dependencies]
+tempfile.workspace = true
+# A local server plays the sign-in service.
+tokio = { workspace = true, features = ["net", "io-util"] }
+
+[lints]
+workspace = true

@@ -1,0 +1,44 @@
+# The sandbox sidecar (ADR 0010): copied from the Go repository's `rust/sandboxd` at 5fc69d8a, its workspace's
+# settings written here unchanged. Not a member of this repository's workspace: it is a security boundary with its
+# own `unsafe` rule and its own toolchain pin (see `rust-toolchain.toml`).
+[package]
+name = "seshat-sandboxd"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.89"
+license = "Apache-2.0"
+repository = "https://github.com/KPO-Tech/seshat-runtime-rs"
+description = "Execution sandbox sidecar for the Seshat runtime (stdio, single session)"
+publish = false
+
+[[bin]]
+name = "seshat-sandboxd"
+path = "src/main.rs"
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+base64 = "0.22"
+
+# Only the Unix tree kill needs it; Windows uses a job object. Bindings for `kill(2)`: signalling a process group is
+# a syscall the standard library does not wrap, and the `kill(1)` command line reads `-1234` as a signal name or as a
+# process group depending on the value. No C toolchain, no bindgen: the crate is declarations only.
+[target.'cfg(unix)'.dependencies]
+libc = "0.2"
+
+# ADR 0015: the Linux backend. `landlock` is the kernel's filesystem sandbox with the ABI negotiation done for us;
+# `seccompiler` builds the filter that refuses network sockets. Their `unsafe` is theirs, not this crate's.
+[target.'cfg(target_os = "linux")'.dependencies]
+landlock = "0.4"
+seccompiler = "0.5"
+
+[lints.rust]
+# Denied by default and exception by exception: each `#[allow(unsafe_code)]` carries the safety argument for the
+# one call it covers. A blanket allow would defeat the point.
+unsafe_code = "deny"
+unused_must_use = "deny"
+
+[lints.clippy]
+all = "deny"
+
+[workspace]

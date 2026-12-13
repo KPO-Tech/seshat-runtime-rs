@@ -1,0 +1,14 @@
+# Tests may unwrap, expect and print: a failing test should fail loudly. Library code may not (see Cargo.toml lints).
+allow-unwrap-in-tests = true
+allow-expect-in-tests = true
+allow-panic-in-tests = true
+allow-print-in-tests = true
+allow-dbg-in-tests = true
+
+# 9.4: every outbound HTTP request goes through `seshat_core_egress::EgressClient`, which checks the egress policy. A
+# `reqwest` client built anywhere else would skip it.
+disallowed-methods = [
+    { path = "reqwest::Client::new", reason = "use seshat_core_egress::EgressClient: it checks the egress policy" },
+    { path = "reqwest::Client::builder", reason = "use seshat_core_egress::EgressClient: it checks the egress policy" },
+    { path = "reqwest::ClientBuilder::build", reason = "use seshat_core_egress::EgressClient: it checks the egress policy" },
+]

@@ -1,0 +1,3 @@
+
+
+More components exist for architecture drawings, charts and plots, forms, and site sketches; they are described when the request is about one of them. Before you send: if your answer holds a Markdown table, a list of steps in order, key figures or numbers to follow, write it as the block, not as Markdown. When one would clearly help and was not asked for, offer it as a Choice whose @Ask names it, as in Show it as a chart.

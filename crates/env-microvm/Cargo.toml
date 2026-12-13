@@ -1,0 +1,27 @@
+[package]
+name = "seshat-env-microvm"
+description = "The micro-VM place: environments that run a session's commands inside a micro virtual machine (Microsandbox)."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[dependencies]
+seshat-env-api.workspace = true
+seshat-tools-process.workspace = true
+seshat-core-types.workspace = true
+seshat-model-download.workspace = true
+futures-util = { workspace = true, features = ["std"] }
+tokio = { workspace = true, features = ["rt", "time", "sync", "fs", "process"] }
+tokio-util.workspace = true
+thiserror.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true
+seshat-core-egress.workspace = true
+tokio = { workspace = true, features = ["rt", "macros"] }
+
+[lints]
+workspace = true

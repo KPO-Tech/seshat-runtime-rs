@@ -1,0 +1,15 @@
+/target
+# The sandbox sidecar builds apart (outside the workspace) into its own folder.
+/sidecars/*/target/
+**/*.rs.bk
+*.pdb
+.env
+.env.*
+/tmp
+# What the Makefile writes (data of make dev-web / studio-dev, process ids).
+/.cache/
+.DS_Store
+# Local secrets and notes for real tests (.env files with keys): never committed.
+/private/
+.freebuff/
+/apps/seshat-studio/.playwright-mcp/

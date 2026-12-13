@@ -1,0 +1,224 @@
+{
+  "plugins": {
+    "mcpInstallDialog": {
+      "installedButItDidNot": "Installé, mais il n'a pas démarré",
+      "itStaysInTheList": "Il reste dans la liste pour que vous puissiez le corriger depuis Créer > MCP personnalisé, ou le supprimer.",
+      "connectsTo": "Se connecte à",
+      "starts": "Démarre",
+      "yourAgentsSendTheirRequests": "Vos agents envoient leurs requêtes à cette adresse lorsqu'ils l'utilisent.",
+      "aProgramOfTheInternet": "Un programme d'internet, téléchargé la première fois qu'il démarre et exécuté sur cette machine avec vos autorisations.",
+      "readAboutIt": "En savoir plus",
+      "close": "Fermer",
+      "cancel": "Annuler",
+      "installing": "Installation...",
+      "install": "Installer",
+      "installName": "Installer {{name}}",
+      "needs": "Nécessite"
+    },
+    "panels": {
+      "localConnectorPanel": {
+        "needsAttention": "À vérifier",
+        "removing": "Suppression...",
+        "disconnect": "Déconnecter",
+        "toolsYourAgentsCanUse": "Outils pour vos agents",
+        "pasteANewOneTo": "Collez-en une pour la remplacer",
+        "connecting": "Connexion...",
+        "replace": "Remplacer",
+        "connect": "Connecter",
+        "createOne": "En créer une",
+        "howItWorks": "Comment ça marche",
+        "connectedTools_one": "Connecté, {{count}} outil",
+        "connectedTools_other": "Connecté, {{count}} outils",
+        "pasteYour": "Collez votre {{what}}",
+        "staysHere": "Elle reste sur cet ordinateur, chiffrée, et n'est envoyée qu'à {{name}}.",
+        "confirmDisconnect": "Déconnecter {{name}} ? La clé est oubliée et ses outils quittent vos agents."
+      }
+    },
+    "pluginCard": {
+      "needsAttention": "À vérifier",
+      "connected": "Connecté",
+      "connect": "Connecter"
+    },
+    "pluginDetailModal": {
+      "close": "Fermer"
+    },
+    "pluginsPage": {
+      "disconnect": "Déconnecter",
+      "configure": "Configurer",
+      "remove": "Retirer",
+      "install": "Installer",
+      "all": "Tous",
+      "mcpServers": "Serveurs MCP",
+      "viewAll": "Tout voir",
+      "plugins": "Plugins",
+      "connectSeshatosToYourTools": "Connectez Seshat Studio à vos outils et à vos services. Étendez ses capacités et automatisez vos flux de travail.",
+      "exploreMarketplace": "Explorer la boutique",
+      "create": "Créer",
+      "searchPluginsByNameDescription": "Rechercher des plugins par nom, description ou catégorie...",
+      "sortBy": "Trier par",
+      "name": "Nom",
+      "status": "État",
+      "layout": "Disposition",
+      "loading": "Chargement...",
+      "noPluginsMatchYourSearch": "Aucun plugin trouvé.",
+      "extraToolsYourAgentsCan": "Des outils supplémentaires que vos agents peuvent appeler via le Model Context Protocol (MCP).",
+      "noMcpServersYet": "Aucun serveur MCP",
+      "addAnMcpServerTo": "Ajoutez un serveur MCP pour donner à vos agents l'accès à des outils et à des services externes.",
+      "createMcpServer": "Créer un serveur MCP",
+      "copyCommand": "Copier la commande",
+      "copyAddress": "Copier l'adresse",
+      "createCustom": "MCP personnalisé",
+      "createJson": "Importer un MCP en JSON",
+      "createUrl": "Ajouter un MCP par URL",
+      "confirmRemove": "Retirer {{name}} ? Ses outils quittent vos agents.",
+      "menuConfigure": "Configurer",
+      "menuInstall": "Installer",
+      "getCredential": "Obtenir : {{what}}",
+      "keyWord": "clé",
+      "openDocs": "Ouvrir la documentation",
+      "copyName": "Copier le nom",
+      "mcpServerFallback": "Serveur MCP",
+      "turnOff": "Désactiver",
+      "turnOn": "Activer",
+      "openSource": "Ouvrir la source",
+      "readDocs": "Lire la documentation",
+      "pluginsSection": "Plugins",
+      "pluginsSectionDescription": "Les outils que vos agents utilisent pour travailler avec vos services."
+    },
+    "pluginTile": {
+      "install": "Installer",
+      "configure": "Configurer",
+      "moreAboutThisPlugin": "En savoir plus sur ce plugin",
+      "installed": "Installé",
+      "notInstalled": "Non installé"
+    },
+    "mcpCatalog": {
+      "context7": {
+        "description": "De la documentation à jour et des exemples de code pour les bibliothèques et les frameworks que vous utilisez, récupérés quand l'agent en a besoin."
+      },
+      "playwright": {
+        "description": "Pilote un vrai navigateur : ouvrir des pages, cliquer, remplir des formulaires, faire des captures d'écran et tester une application web, à partir de la structure de la page plutôt que d'images."
+      },
+      "chromedevtools": {
+        "description": "Permet à l'agent de déboguer et de mesurer une page web dans Chrome : réseau, console, traces de performance et ce que la page fait réellement."
+      },
+      "sequentialthinking": {
+        "description": "Un outil pour réfléchir à un problème difficile par étapes, revoir les étapes précédentes et essayer une autre voie avant de répondre."
+      },
+      "dbhub": {
+        "description": "Lit le schéma et exécute des requêtes sur votre base de données : PostgreSQL, MySQL, MariaDB, SQL Server ou SQLite, via une seule chaîne de connexion."
+      },
+      "figma": {
+        "description": "Donne à l'agent la mise en page et les styles d'un fichier ou d'un cadre Figma, pour qu'il puisse construire l'interface à partir de la maquette."
+      },
+      "firecrawl": {
+        "description": "Parcourt des sites web et en tire un texte propre, y compris les pages qui ont besoin de JavaScript, et en extrait des données structurées."
+      },
+      "huggingface": {
+        "description": "Recherche des modèles, des jeux de données, des Spaces et des articles sur le Hugging Face Hub, et lit leur documentation."
+      },
+      "context7Key": "Clé d'API (facultative, relève les limites)",
+      "dbhubDsn": "Chaîne de connexion",
+      "figmaKey": "Jeton d'accès Figma",
+      "firecrawlKey": "Clé d'API Firecrawl",
+      "huggingfaceToken": "Jeton d'accès (facultatif, pour vos dépôts privés)"
+    },
+    "connectorGroups": {
+      "messagingLabel": "Messagerie et e-mail",
+      "messagingDescription": "Outils pour envoyer et lire messages et e-mails.",
+      "filesLabel": "Fichiers et connaissances",
+      "filesDescription": "Outils pour lire, chercher et ranger fichiers et connaissances.",
+      "productivityLabel": "Gestion du travail",
+      "productivityDescription": "Des outils pour gérer les dépôts, les tickets, la documentation et la collaboration.",
+      "crmLabel": "CRM et support",
+      "crmDescription": "Outils pour clients, affaires et support.",
+      "paymentsLabel": "Paiements et livraison",
+      "paymentsDescription": "Des outils pour gérer les clients, les paiements et les abonnements.",
+      "defaultDescription": "Outils pour vos agents."
+    },
+    "github": {
+      "loading": "Chargement...",
+      "tryAgain": "Réessayer",
+      "whatItDoes": "Connectez votre compte GitHub pour travailler avec vos dépôts, issues et pull requests dans Seshat. Votre navigateur s'ouvre pour autoriser Seshat Studio : rien à créer ni à copier au préalable.",
+      "connect": "Connecter GitHub",
+      "opening": "Ouverture...",
+      "typeTheCode": "Saisissez ou collez ce code sur GitHub, puis autorisez Seshat Studio.",
+      "copyCode": "Copier le code",
+      "copied": "Code copié",
+      "copyFailed": "Le code n'a pas pu être copié : sélectionnez-le et copiez-le.",
+      "browserFailed": "Votre navigateur n'a pas pu être ouvert. Allez sur {{url}}",
+      "waiting_one": "En attente de GitHub. Le code est valable encore {{count}} minute.",
+      "waiting_other": "En attente de GitHub. Le code est valable encore {{count}} minutes.",
+      "openGithub": "Ouvrir GitHub",
+      "cancel": "Annuler",
+      "connectedBrowser": "Connecté en tant que @{{login}}",
+      "connectedToken": "Connecté en tant que @{{login}}, avec un token",
+      "disconnect": "Déconnecter",
+      "disconnecting": "Déconnexion...",
+      "disconnectAccount": "Déconnecter le compte",
+      "disconnectFailed": "Le compte GitHub n'a pas pu être déconnecté.",
+      "confirmDisconnect": "Déconnecter votre compte GitHub ? Seshat l'oublie sur cet ordinateur. L'autorisation reste sur GitHub jusqu'à ce que vous la révoquiez là-bas.",
+      "keptHere": "La connexion reste sur cet ordinateur et n'est envoyée qu'à GitHub.",
+      "manageOnGithub": "La gérer sur GitHub",
+      "useTokenInstead": "Utiliser plutôt un token (facultatif)",
+      "tokenLabel": "Token d'accès personnel",
+      "useToken": "Utiliser ce token",
+      "checking": "Vérification...",
+      "tokenNote": "Utile seulement là où Seshat Studio ne peut pas être installé. Il reste sur cet ordinateur.",
+      "createToken": "En créer un",
+      "failures": {
+        "signIn": "La connexion n'a pas abouti.",
+        "tokenRefused": "GitHub a refusé le token.",
+        "network": "GitHub est injoignable.",
+        "blocked": "Les règles réseau n'autorisent pas l'accès à GitHub.",
+        "rateLimited": "GitHub demande d'attendre avant de réessayer.",
+        "storage": "La connexion n'a pas pu être conservée sur cet ordinateur.",
+        "other": "GitHub n'a pas pu être connecté."
+      },
+      "access": {
+        "title": "Accès aux dépôts",
+        "refresh": "Actualiser",
+        "reading": "Lecture de vos installations...",
+        "none": "Seshat Studio n'est encore installé sur aucun de vos comptes. Installez-le sur GitHub pour choisir les comptes et les dépôts avec lesquels il peut travailler.",
+        "install": "Installer sur GitHub",
+        "addAccount": "Ajouter un compte ou une organisation",
+        "manage": "Gérer",
+        "manageNamed": "Ajouter ou retirer des dépôts pour {{account}}",
+        "organization": "Organisation",
+        "personal": "Compte personnel",
+        "all": "Tous les dépôts",
+        "count_one": "{{count}} dépôt",
+        "count_other": "{{count}} dépôts",
+        "moreThan_one": "Plus de {{count}} dépôt",
+        "moreThan_other": "Plus de {{count}} dépôts",
+        "suspended": "Suspendu sur GitHub",
+        "unreadable": "GitHub n'a pas voulu lister ses dépôts",
+        "showRepositories": "Voir les dépôts",
+        "private": "Privé",
+        "watching": "En attente de GitHub : vos changements apparaissent ici d'eux-mêmes.",
+        "updated": "Vos accès ont été actualisés.",
+        "organizationNote": "Dans une organisation dont vous n'êtes pas propriétaire, GitHub envoie votre demande à un propriétaire : l'organisation apparaît ici après son accord.",
+        "projects": "Vos projets",
+        "reachable": "Accessible",
+        "notReachable": "Sans accès",
+        "give": "Donner accès",
+        "withToken": "Connecté avec un token : Seshat atteint les dépôts que ce token autorise."
+      },
+      "agent": {
+        "allow": "Laisser l'agent lire votre GitHub",
+        "readOnly": "Lecture seule : dépôts, issues et pull requests, avec le compte ci-dessus, via le serveur de GitHub. Il ne peut rien modifier. Ce qu'il lit est envoyé à votre modèle, comme un fichier qu'il ouvre.",
+        "off": "Désactivé : l'agent n'a aucun outil GitHub. Votre compte reste connecté.",
+        "starting": "Démarrage des outils GitHub de l'agent...",
+        "failed": "Les outils GitHub de l'agent n'ont pas démarré.",
+        "tools_one": "{{count}} outil disponible pour votre agent",
+        "tools_other": "{{count}} outils disponibles pour votre agent",
+        "unusedKey": "Une clé saisie auparavant est toujours conservée, et n'est plus utilisée.",
+        "forgetKey": "L'oublier",
+        "confirmForgetKey": "Oublier la clé saisie auparavant ? Votre compte connecté n'est pas modifié.",
+        "oldKey": "Les outils GitHub de l'agent utilisent une clé saisie auparavant. Connectez GitHub ci-dessus pour la remplacer.",
+        "removeKey": "Retirer la clé",
+        "confirmRemoveKey": "Retirer la clé ? L'agent perd ses outils GitHub jusqu'à ce que vous connectiez GitHub."
+      }
+    }
+  }
+}

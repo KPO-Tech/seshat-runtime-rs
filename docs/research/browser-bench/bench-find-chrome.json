@@ -1,0 +1,29 @@
+{
+  "backend": "a browser the engine starts",
+  "latency": {},
+  "observation_size": [],
+  "scenarios": {
+    "identify_30_of_90_buttons": {
+      "calls_per_run": 121.0,
+      "notes": [
+        "right=30 wrong=0 unreachable=0 ",
+        "right=30 wrong=0 unreachable=0 ",
+        "right=30 wrong=0 unreachable=0 "
+      ],
+      "observation_tokens_est_per_run": 130676,
+      "runs": 3,
+      "succeeded": 3
+    },
+    "identify_30_of_90_by_search": {
+      "calls_per_run": 121.0,
+      "notes": [
+        "right=30 wrong=0 unreachable=0 ",
+        "right=30 wrong=0 unreachable=0 ",
+        "right=30 wrong=0 unreachable=0 "
+      ],
+      "observation_tokens_est_per_run": 52133,
+      "runs": 3,
+      "succeeded": 3
+    }
+  }
+}

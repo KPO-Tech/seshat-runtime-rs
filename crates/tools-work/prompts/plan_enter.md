@@ -1,0 +1,1 @@
+Switches to plan mode, a read-only mode, to design an approach without changing anything. Use it when the user asks for plan mode or asks you to design or investigate without touching files. To put a plan in front of the user for approval you do not need plan mode: call `submit_plan` directly. A large or unambiguous task is not a reason on its own.

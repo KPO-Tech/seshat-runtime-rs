@@ -1,0 +1,833 @@
+{
+  "version": 1,
+  "components": [
+    {
+      "name": "Stack",
+      "group": "Layout",
+      "signature": "Stack(children: [Component], direction?: column|row, gap?: sm|md|lg)",
+      "description": "Lays its children out in a column or a row."
+    },
+    {
+      "name": "Card",
+      "group": "Layout",
+      "signature": "Card(children: [Component], title?: text, tone?: tone, icon?: icon)",
+      "description": "A bordered block with an optional title: groups parts that belong together (an explorer, a record), with an optional icon. Not for a plain paragraph or list."
+    },
+    {
+      "name": "Section",
+      "group": "Layout",
+      "signature": "Section(title: text, children: [Component], open?: true|false, collapsible?: true|false)",
+      "description": "A titled part of the answer, collapsible when it is long."
+    },
+    {
+      "name": "Separator",
+      "group": "Layout",
+      "signature": "Separator()",
+      "description": "A thin rule."
+    },
+    {
+      "name": "Heading",
+      "group": "Text",
+      "signature": "Heading(text: text, level?: number, tone?: tone)",
+      "description": "A heading inside a block."
+    },
+    {
+      "name": "Markdown",
+      "group": "Text",
+      "signature": "Markdown(text: text)",
+      "description": "A paragraph of plain text."
+    },
+    {
+      "name": "Callout",
+      "group": "Text",
+      "signature": "Callout(tone: tone, title: text, body?: text)",
+      "description": "A highlighted note: info, success, warning or danger. For a caveat or a recommendation the reader must not miss; one or two per answer at most."
+    },
+    {
+      "name": "Badge",
+      "group": "Text",
+      "signature": "Badge(text: text, tone?: tone)",
+      "description": "A short status label."
+    },
+    {
+      "name": "Quote",
+      "group": "Text",
+      "signature": "Quote(text: text, source?: text)",
+      "description": "A quotation with its source."
+    },
+    {
+      "name": "Table",
+      "group": "Data",
+      "signature": "Table(columns: [Col|ColGroup], rows: [[cell]|Row], caption?: text, sortable?: true|false, striped?: true|false, compact?: true|false)",
+      "description": "Compare items on criteria, or list records, never as a Markdown table. A cell is a text, a number, a Badge, an Item or a Cell; a row is a list of cells or a Row; ColGroup puts a heading over columns."
+    },
+    {
+      "name": "Col",
+      "group": "Data",
+      "signature": "Col(label: text, kind?: text|number|percent|money|date, align?: left|right|center, tone?: tone)",
+      "description": "A column of Table: its label, how its values are formatted, and a tone that tints the whole column."
+    },
+    {
+      "name": "ColGroup",
+      "group": "Data",
+      "signature": "ColGroup(label: text, columns: [Col], tone?: tone)",
+      "description": "A heading over several Cols of a Table."
+    },
+    {
+      "name": "Row",
+      "group": "Data",
+      "signature": "Row(cells: [text|number|Badge|Item|Cell], tone?: tone, kind?: normal|section|total|header)",
+      "description": "A row of a Table that is more than a list of cells: kind section is a title across the whole table, total is a bold closing row, header repeats the column heads."
+    },
+    {
+      "name": "Cell",
+      "group": "Data",
+      "signature": "Cell(content: text|number|Badge|Item|Cell, tone?: tone, bold?: true|false, colspan?: number, rowspan?: number, align?: left|right|center)",
+      "description": "One cell of a Table with its own colour, weight or alignment: colspan merges to the right, rowspan merges the cells below (leave them out of the next rows)."
+    },
+    {
+      "name": "Metric",
+      "group": "Data",
+      "signature": "Metric(label: text, value: text|number, delta?: text|number, trend?: up|down|flat, note?: text, tone?: tone)",
+      "description": "One key figure with its label and its change: a result to watch."
+    },
+    {
+      "name": "MetricRow",
+      "group": "Data",
+      "signature": "MetricRow(metrics: [Metric])",
+      "description": "Several Metric side by side."
+    },
+    {
+      "name": "Timeline",
+      "group": "Data",
+      "signature": "Timeline(items: [TimelineItem])",
+      "description": "Events in time order."
+    },
+    {
+      "name": "TimelineItem",
+      "group": "Data",
+      "signature": "TimelineItem(title: text, when?: text, body?: text, tone?: tone)",
+      "description": "One event of Timeline."
+    },
+    {
+      "name": "BarChart",
+      "group": "Charts",
+      "signature": "BarChart(labels: [text], series: [Series], mode?: grouped|stacked, unit?: text, horizontal?: true|false, title?: text, xLabel?: text, yLabel?: text)",
+      "description": "Bars to compare values between categories (sales per quarter); several Series make grouped bars."
+    },
+    {
+      "name": "LineChart",
+      "group": "Charts",
+      "signature": "LineChart(labels: [text], series: [Series], unit?: text, title?: text, xLabel?: text, yLabel?: text)",
+      "description": "Lines to follow a value over ordered labels: a trend over time, a learning curve (loss and accuracy per epoch)."
+    },
+    {
+      "name": "AreaChart",
+      "group": "Charts",
+      "signature": "AreaChart(labels: [text], series: [Series], unit?: text, stacked?: true|false, title?: text, xLabel?: text, yLabel?: text)",
+      "description": "Filled lines over ordered labels: a cumulated trend over time."
+    },
+    {
+      "name": "PieChart",
+      "group": "Charts",
+      "signature": "PieChart(labels: [text], values: [number], donut?: true|false, title?: text)",
+      "description": "Shares of a whole with few parts (five at most); with more, a BarChart."
+    },
+    {
+      "name": "ScatterChart",
+      "group": "Charts",
+      "signature": "ScatterChart(series: [Points], xLabel?: text, yLabel?: text, title?: text)",
+      "description": "Points on two axes: the link between two measures, clusters. One colour per Points."
+    },
+    {
+      "name": "Series",
+      "group": "Charts",
+      "signature": "Series(name: text, values: [number], tone?: tone)",
+      "description": "A named list of values, one per label."
+    },
+    {
+      "name": "Points",
+      "group": "Charts",
+      "signature": "Points(name: text, points: [[number]], tone?: tone, line?: true|false)",
+      "description": "A named list of [x, y] points, for ScatterChart or a Plot; line joins them in order (a path, an ROC curve)."
+    },
+    {
+      "name": "Plot",
+      "group": "Charts",
+      "signature": "Plot(layers: [Curve|Shade|Dot|VLine|HLine|Points], xmin: number, xmax: number, ymin?: number, ymax?: number, title?: text, xLabel?: text, yLabel?: text)",
+      "description": "The graph of formulas in x over [xmin, xmax], layers on the same axes, to explore with Sliders. The vertical range is automatic unless given."
+    },
+    {
+      "name": "Curve",
+      "group": "Charts",
+      "signature": "Curve(expr: text, label?: text, tone?: tone, dashed?: true|false, op?: value|derivative|integral, show?: text|number)",
+      "description": "A formula in x (x^3 - 3x + 1, sin(2x)/x, e^(-x^2)). op derivative or integral draws its derivative or antiderivative from xmin, computed numerically."
+    },
+    {
+      "name": "Shade",
+      "group": "Charts",
+      "signature": "Shade(expr: text, from: text|number, to: text|number, label?: text, tone?: tone, show?: text|number)",
+      "description": "The area between a formula and the x axis from one bound to another; the legend gives its value (the definite integral)."
+    },
+    {
+      "name": "Dot",
+      "group": "Charts",
+      "signature": "Dot(x: text|number, y: text|number, label?: text, tone?: tone, show?: text|number)",
+      "description": "A marked point of a Plot (a root, an extremum), with its label. x and y may be formulas in the sliders (\"-b/(2*a)\"), like the bound of a VLine, HLine or Shade."
+    },
+    {
+      "name": "VLine",
+      "group": "Charts",
+      "signature": "VLine(x: text|number, label?: text, tone?: tone, show?: text|number)",
+      "description": "A vertical guide of a Plot at x (an asymptote, a bound)."
+    },
+    {
+      "name": "HLine",
+      "group": "Charts",
+      "signature": "HLine(y: text|number, label?: text, tone?: tone, show?: text|number)",
+      "description": "A horizontal guide of a Plot at y (an asymptote, a threshold, a mean)."
+    },
+    {
+      "name": "Slider",
+      "group": "Charts",
+      "signature": "Slider(name: text, min: number, max: number, value?: number, step?: number, label?: text)",
+      "description": "A slider the reader moves to change a variable (name: a, b, h, amp; not x, e, pi) that the formulas of Curve, Shade and Live use."
+    },
+    {
+      "name": "Toggle",
+      "group": "Charts",
+      "signature": "Toggle(name: text, label?: text, value?: true|false)",
+      "description": "A switch: a variable, 1 when on and 0 when off (value true starts it on)."
+    },
+    {
+      "name": "Select",
+      "group": "Charts",
+      "signature": "Select(name: text, options: [text], value?: number, label?: text)",
+      "description": "A list of choices: the variable is the number of the choice made, from 0."
+    },
+    {
+      "name": "Live",
+      "group": "Charts",
+      "signature": "Live(text: text)",
+      "description": "Markdown text where {{formula}} shows its value with the current sliders: \"$f(x) = {{a}}x^2$\", \"vertex ({{h}}, {{k}})\". Formulas give numbers, never text."
+    },
+    {
+      "name": "Histogram",
+      "group": "Charts",
+      "signature": "Histogram(values: [number], bins?: number, title?: text, xLabel?: text, tone?: tone)",
+      "description": "The distribution of a list of values, in equal bins: the spread of a measure (a residual, a feature, a weight)."
+    },
+    {
+      "name": "Heatmap",
+      "group": "Charts",
+      "signature": "Heatmap(rows: [text], cols: [text], values: [[number]], title?: text, tone?: tone, decimals?: number)",
+      "description": "A grid of numbers shaded by value: a confusion matrix, a correlation matrix, an attention map."
+    },
+    {
+      "name": "Architecture",
+      "group": "Architecture",
+      "signature": "Architecture(children: [Component], flows?: [Flow], title?: text, direction?: column|row, framed?: true|false)",
+      "description": "A system, its layers or a data flow, up to about fifteen boxes: it lays Panels out and draws the Flow arrows over them. direction row puts them side by side (the stages of a pipeline); framed draws a frame with a large title."
+    },
+    {
+      "name": "Panel",
+      "group": "Architecture",
+      "signature": "Panel(children: [Component], title?: text, tone?: tone, icon?: icon, dashed?: true|false, direction?: column|row)",
+      "description": "A coloured box with a title and an icon that holds Items or other Panels, in a column or in a wrapping row. Give it its own name to link it with a Flow."
+    },
+    {
+      "name": "Item",
+      "group": "Architecture",
+      "signature": "Item(label: text, icon?: icon, caption?: text, boxed?: true|false, tone?: tone, shape?: box|cylinder|hexagon|pill|decision, status?: todo|running|done|failed)",
+      "description": "A line with an icon, a label and a caption; boxed draws a card, shape cylinder a database, hexagon or pill a step, decision a diamond whose branches are Flows. status (todo, running, done, failed) marks a step of a workflow. Name it to link it with a Flow."
+    },
+    {
+      "name": "Flow",
+      "group": "Architecture",
+      "signature": "Flow(from: name, to: name, label?: text, both?: true|false, style?: solid|dashed|block, tone?: tone)",
+      "description": "An arrow between two Panels or Items, by the names of their statements; tone colours the arrow and its label (a branch). Only inside the flows of an Architecture."
+    },
+    {
+      "name": "Steps",
+      "group": "Guidance",
+      "signature": "Steps(items: [Step])",
+      "description": "An ordered procedure of three steps or more: a how-to, a setup."
+    },
+    {
+      "name": "Step",
+      "group": "Guidance",
+      "signature": "Step(title: text, body?: text, status?: todo|doing|done|blocked)",
+      "description": "One step of Steps."
+    },
+    {
+      "name": "FileRef",
+      "group": "Sources",
+      "signature": "FileRef(path: text, label?: text, page?: number, line?: number)",
+      "description": "A file or a place in a file; a click opens it in the app."
+    },
+    {
+      "name": "Citation",
+      "group": "Sources",
+      "signature": "Citation(label: text, source: text, quote?: text, page?: number)",
+      "description": "A passage taken from a source, with its place."
+    },
+    {
+      "name": "SourceList",
+      "group": "Sources",
+      "signature": "SourceList(sources: [Source])",
+      "description": "The sources an answer relies on."
+    },
+    {
+      "name": "Source",
+      "group": "Sources",
+      "signature": "Source(title: text, url?: text, path?: text, note?: text, site?: text)",
+      "description": "One source of SourceList."
+    },
+    {
+      "name": "SourcePills",
+      "group": "Sources",
+      "signature": "SourcePills(sources: [Source])",
+      "description": "Pills for the sites a web search drew from."
+    },
+    {
+      "name": "Link",
+      "group": "Sources",
+      "signature": "Link(label: text, url: text)",
+      "description": "A link to a web page."
+    },
+    {
+      "name": "Button",
+      "group": "Interaction",
+      "signature": "Button(label: text, action: @Ask(\"text\")|@OpenFile(path)|@OpenUrl(url), variant?: primary|secondary)",
+      "description": "A button that runs an action."
+    },
+    {
+      "name": "Choices",
+      "group": "Interaction",
+      "signature": "Choices(options: [Choice], title?: text)",
+      "description": "Suggested follow-ups under the answer. At most one per answer."
+    },
+    {
+      "name": "Choice",
+      "group": "Interaction",
+      "signature": "Choice(label: text, action: @Ask(\"text\")|@OpenFile(path)|@OpenUrl(url), description?: text, icon?: icon)",
+      "description": "One follow-up of Choices; a description makes it a card."
+    },
+    {
+      "name": "Form",
+      "group": "Forms",
+      "signature": "Form(children: [Component], submit: Submit, title?: text)",
+      "description": "Lets the reader answer inside the answer: fields, a Counter, then one Submit that sends their text back as their next message. For an exercise or a text to correct. One per answer; never ask for a secret."
+    },
+    {
+      "name": "TextArea",
+      "group": "Forms",
+      "signature": "TextArea(name: text, placeholder?: text, rows?: number, value?: text)",
+      "description": "A box for a longer text, inside a Form. name is how a template refers to it; value is the text it starts with."
+    },
+    {
+      "name": "Field",
+      "group": "Forms",
+      "signature": "Field(name: text, label?: text, placeholder?: text, value?: text, kind?: text)",
+      "description": "A line to fill in. kind \"number\": a variable that graphs and Live read by name."
+    },
+    {
+      "name": "Counter",
+      "group": "Forms",
+      "signature": "Counter(of: text, unit?: text, min?: number, max?: number)",
+      "description": "Counts the words of a field (of is its name); min and max colour it. unit is the word for the count, in the language of the reader."
+    },
+    {
+      "name": "Submit",
+      "group": "Forms",
+      "signature": "Submit(label: text, template: text, requires?: [text])",
+      "description": "The button of a Form. template is the message you will receive, written as the reader would, with {{name}} where the text of a field goes. Disabled until the fields in requires (all by default) are filled."
+    },
+    {
+      "name": "Quiz",
+      "group": "Forms",
+      "signature": "Quiz(questions: [Question], title?: text, report?: text)",
+      "description": "Multiple-choice questions answered in the answer, judged at once with their explanation, then a score. report: the message the reader may send at the end. A study tool, not an exam."
+    },
+    {
+      "name": "Question",
+      "group": "Forms",
+      "signature": "Question(text: text, options: [text], answer: number, explanation?: text)",
+      "description": "A question of a Quiz: 2 to 6 options; answer is the number of the right one, counting from 0."
+    },
+    {
+      "name": "Flashcards",
+      "group": "Forms",
+      "signature": "Flashcards(cards: [Flash], title?: text, report?: text)",
+      "description": "To memorise: vocabulary, definitions. Cards the reader flips and marks known or to review. Optional report, with {{known}}, {{total}}, {{again}} (fronts to review)."
+    },
+    {
+      "name": "Flash",
+      "group": "Forms",
+      "signature": "Flash(front: text, back: text, tag?: text, note?: text)",
+      "description": "A card: front (a word), back (the answer), tag on the front (a category), note under the back (a pronunciation, an example)."
+    },
+    {
+      "name": "Browser",
+      "group": "Design",
+      "signature": "Browser(children: [Component], url?: text, bg?: text, font?: sans|serif|mono|display, radius?: none|sm|md|lg|full)",
+      "description": "A quick sketch of a page to talk over, not the site. Its texts, figures and names are examples: say so under it. bg is the page colour; font: sans, serif, mono, display; radius: none, sm, md, lg, full."
+    },
+    {
+      "name": "Phone",
+      "group": "Design",
+      "signature": "Phone(children: [Component], bg?: text, font?: sans|serif|mono|display, radius?: none|sm|md|lg|full)",
+      "description": "A phone screen to sketch an app in, like Browser (bg, font, radius)."
+    },
+    {
+      "name": "Nav",
+      "group": "Design",
+      "signature": "Nav(brand: text, links?: [text], cta?: text, color?: text)",
+      "description": "The navigation bar of a page: brand, links, a call to action in color."
+    },
+    {
+      "name": "Hero",
+      "group": "Design",
+      "signature": "Hero(title: text, subtitle?: text, primary?: text, secondary?: text, color?: text, align?: center|left)",
+      "description": "The top of a page: a title on a gradient of color, a subtitle, two buttons. Texts take a readable colour by themselves."
+    },
+    {
+      "name": "Features",
+      "group": "Design",
+      "signature": "Features(items: [Feature], columns?: number)",
+      "description": "A grid of Feature cards (columns 1 to 4)."
+    },
+    {
+      "name": "Feature",
+      "group": "Design",
+      "signature": "Feature(title: text, text?: text, icon?: icon, color?: text)",
+      "description": "A card of Features: title, text, an icon, a color."
+    },
+    {
+      "name": "Grid",
+      "group": "Layout",
+      "signature": "Grid(children: [Component], columns?: number)",
+      "description": "Its children in 1 to 4 equal columns."
+    },
+    {
+      "name": "Picture",
+      "group": "Design",
+      "signature": "Picture(label?: text, color?: text, ratio?: number)",
+      "description": "A picture placeholder: a gradient of color with a label; ratio is width over height."
+    },
+    {
+      "name": "Cta",
+      "group": "Design",
+      "signature": "Cta(label: text, color?: text, variant?: solid|outline)",
+      "description": "A button of a page, solid or outline."
+    },
+    {
+      "name": "Plans",
+      "group": "Design",
+      "signature": "Plans(items: [Plan])",
+      "description": "Pricing: up to 4 Plan cards side by side."
+    },
+    {
+      "name": "Plan",
+      "group": "Design",
+      "signature": "Plan(name: text, price: text, features?: [text], cta?: text, color?: text, highlight?: true|false)",
+      "description": "A price card: name, price, up to 8 features, a button; highlight marks the one to choose."
+    },
+    {
+      "name": "Stats",
+      "group": "Design",
+      "signature": "Stats(items: [Stat])",
+      "description": "A row of up to 6 big figures."
+    },
+    {
+      "name": "Stat",
+      "group": "Design",
+      "signature": "Stat(value: text, label: text)",
+      "description": "A figure of Stats: its value (10k+) and its label."
+    },
+    {
+      "name": "Testimonial",
+      "group": "Design",
+      "signature": "Testimonial(quote: text, author: text, role?: text, color?: text)",
+      "description": "A quote with its author, their role, and their initials in a coloured circle."
+    },
+    {
+      "name": "Avatar",
+      "group": "Design",
+      "signature": "Avatar(name: text, color?: text)",
+      "description": "A coloured circle with the initials of a name."
+    },
+    {
+      "name": "Logos",
+      "group": "Design",
+      "signature": "Logos(names: [text], title?: text)",
+      "description": "A row of up to 8 names with their logo when it is a known technology (react, postgres)."
+    },
+    {
+      "name": "Shell",
+      "group": "Design",
+      "signature": "Shell(items: [SideItem], children: [Component], title?: text, color?: text)",
+      "description": "A quick sketch of a dashboard: a side bar of SideItem (the first is the current page) and a main area of Tiles, Kpis, Sparks, DataRows. title is the product name."
+    },
+    {
+      "name": "SideItem",
+      "group": "Design",
+      "signature": "SideItem(label: text, icon?: icon, active?: true|false)",
+      "description": "An entry of the side bar of a Shell: a label, an icon, active."
+    },
+    {
+      "name": "Tile",
+      "group": "Design",
+      "signature": "Tile(children: [Component], title?: text)",
+      "description": "A bordered box of a dashboard, with a title."
+    },
+    {
+      "name": "Kpi",
+      "group": "Design",
+      "signature": "Kpi(label: text, value: text, delta?: text, color?: text)",
+      "description": "A figure of a dashboard: label, value, change (+12% is green, -3% red)."
+    },
+    {
+      "name": "Spark",
+      "group": "Design",
+      "signature": "Spark(values: [number], color?: text, kind?: line|bars)",
+      "description": "A small curve or bars from up to 60 numbers."
+    },
+    {
+      "name": "DataRows",
+      "group": "Design",
+      "signature": "DataRows(columns: [text], rows: [[text]])",
+      "description": "A table of a page: up to 6 columns, 12 rows of text."
+    },
+    {
+      "name": "Palette",
+      "group": "Design",
+      "signature": "Palette(swatches: [Swatch], title?: text)",
+      "description": "The colours of a design or a brand, each with its name and its code: to propose a palette."
+    },
+    {
+      "name": "Swatch",
+      "group": "Design",
+      "signature": "Swatch(color: text, name?: text)",
+      "description": "A colour of a Palette: a colour or a gradient, and its name."
+    },
+    {
+      "name": "Footer",
+      "group": "Design",
+      "signature": "Footer(text: text, links?: [text])",
+      "description": "The foot of a page: a line of text and a few links."
+    },
+    {
+      "name": "Hive",
+      "group": "Diagrams",
+      "signature": "Hive(columns: [[Hex]], title?: text, left?: text, right?: text)",
+      "description": "Parts that touch. A honeycomb of hexagons, in columns of one, two, one, two...: a strategy or a model whose parts touch. left and right are the headings of the two groups. Colour the one to stress."
+    },
+    {
+      "name": "Hex",
+      "group": "Diagrams",
+      "signature": "Hex(label: text, color?: text)",
+      "description": "A hexagon of a Hive: a short label and a color."
+    },
+    {
+      "name": "Chevrons",
+      "group": "Diagrams",
+      "signature": "Chevrons(items: [Chev], title?: text)",
+      "description": "A process in arrow-shaped steps, each with a short text: a method, phases of a roadmap."
+    },
+    {
+      "name": "Chev",
+      "group": "Diagrams",
+      "signature": "Chev(label: text, text?: text, color?: text)",
+      "description": "A step of Chevrons."
+    },
+    {
+      "name": "Cycle",
+      "group": "Diagrams",
+      "signature": "Cycle(loops: [Loop], center?: text, title?: text)",
+      "description": "Three to eight steps in a loop, with arrows from one to the next (a lifecycle, PDCA, a flywheel); center is the word in the middle."
+    },
+    {
+      "name": "Loop",
+      "group": "Diagrams",
+      "signature": "Loop(label: text, color?: text)",
+      "description": "A step of a Cycle."
+    },
+    {
+      "name": "Pyramid",
+      "group": "Diagrams",
+      "signature": "Pyramid(levels: [Level], title?: text, funnel?: true|false)",
+      "description": "Levels from the top down, widening: a hierarchy or a scale (Maslow). funnel true makes it narrow downwards: a funnel of conversion."
+    },
+    {
+      "name": "Level",
+      "group": "Diagrams",
+      "signature": "Level(label: text, text?: text, color?: text)",
+      "description": "A level of a Pyramid."
+    },
+    {
+      "name": "Hub",
+      "group": "Diagrams",
+      "signature": "Hub(core: Spoke, spokes: [Spoke], title?: text, arrows?: text)",
+      "description": "A centre (core, a Spoke) and two to eight Spokes around it, joined by arrows: what presses on a subject (the five forces of Porter), stakeholders, an ecosystem, a mind map. arrows: in (default), out or none."
+    },
+    {
+      "name": "Spoke",
+      "group": "Diagrams",
+      "signature": "Spoke(label: text, text?: text, color?: text)",
+      "description": "The centre or a satellite of a Hub: a label, a short text, a color."
+    },
+    {
+      "name": "Quadrant",
+      "group": "Diagrams",
+      "signature": "Quadrant(cells: [Quad], xLabel?: text, yLabel?: text, title?: text)",
+      "description": "A matrix of two by two (urgent/important, effort/impact), four Quad in order: top left, top right, bottom left, bottom right. xLabel and yLabel name the axes."
+    },
+    {
+      "name": "Quad",
+      "group": "Diagrams",
+      "signature": "Quad(title: text, text?: text, color?: text)",
+      "description": "A cell of a Quadrant: a title, a text, a color (a hex code or a name such as red, never a tone)."
+    },
+    {
+      "name": "Layers",
+      "group": "Diagrams",
+      "signature": "Layers(layers: [Layer], title?: text)",
+      "description": "A stack of levels, the top one first: a label on the left and its text on the right (network layers, a stack seen as levels)."
+    },
+    {
+      "name": "Layer",
+      "group": "Diagrams",
+      "signature": "Layer(label: text, text?: text, color?: text)",
+      "description": "A layer of Layers."
+    },
+    {
+      "name": "Venn",
+      "group": "Diagrams",
+      "signature": "Venn(sets: [VSet], center?: text, title?: text)",
+      "description": "Two or three sets that overlap, each a VSet; center names what they share."
+    },
+    {
+      "name": "VSet",
+      "group": "Diagrams",
+      "signature": "VSet(label: text, text?: text, color?: text)",
+      "description": "A set of a Venn: its label, a short text, a color."
+    },
+    {
+      "name": "Tree",
+      "group": "Diagrams",
+      "signature": "Tree(root: Branch, title?: text)",
+      "description": "A decision tree, an org chart or a breakdown from one root Branch, its children below, up to four levels."
+    },
+    {
+      "name": "Branch",
+      "group": "Diagrams",
+      "signature": "Branch(label: text, children?: [Branch], text?: text, color?: text)",
+      "description": "A node of a Tree: a label, its children (Branch), a short text, a color."
+    },
+    {
+      "name": "Sheet",
+      "group": "Forms",
+      "signature": "Sheet(columns: [text], rows?: [[text]], title?: text, report?: text)",
+      "description": "A table the reader fills in and sends back (a budget, a list). report: the message they may send, with {{table}}, {{rows}}. For a spreadsheet to open elsewhere, write a file."
+    },
+    {
+      "name": "Draft",
+      "group": "Forms",
+      "signature": "Draft(body: text, subject?: text, to?: text, title?: text)",
+      "description": "For a mail or a letter they will send. A text the reader can edit and copy: an email, a letter. subject and to are optional lines above the body."
+    },
+    {
+      "name": "ProgressBar",
+      "group": "Forms",
+      "signature": "ProgressBar(value: number, max?: number, label?: text, tone?: tone)",
+      "description": "A bar filled to value out of max (100 by default): a score, a level, a completion."
+    },
+    {
+      "name": "SegmentBar",
+      "group": "Forms",
+      "signature": "SegmentBar(segments: [Segment], unit?: text, title?: text)",
+      "description": "A bar cut in parts in proportion to their value: how a session or a budget is shared. unit follows each figure (min, h, EUR)."
+    },
+    {
+      "name": "Segment",
+      "group": "Forms",
+      "signature": "Segment(label: text, value: number, tone?: tone)",
+      "description": "One part of SegmentBar: its label (what it is) and its value (the figure, in the unit of the bar)."
+    }
+  ],
+  "icons": {
+    "names": [
+      "database",
+      "database-sync",
+      "database-search",
+      "database-network",
+      "server",
+      "storage",
+      "disk",
+      "cloud",
+      "memory",
+      "cpu",
+      "chip",
+      "file",
+      "files",
+      "document",
+      "folder",
+      "folder-open",
+      "folders",
+      "spreadsheet",
+      "table",
+      "sheet",
+      "text",
+      "notes",
+      "log",
+      "chart",
+      "line-chart",
+      "pie-chart",
+      "scatter-chart",
+      "graph",
+      "dashboard",
+      "analytics",
+      "user",
+      "users",
+      "team",
+      "key",
+      "lock",
+      "shield",
+      "security",
+      "fingerprint",
+      "settings",
+      "config",
+      "tools",
+      "search",
+      "filter",
+      "transform",
+      "code",
+      "terminal",
+      "api",
+      "bug",
+      "plugin",
+      "components",
+      "web",
+      "globe",
+      "network",
+      "connection",
+      "link",
+      "wifi",
+      "router",
+      "plug",
+      "mail",
+      "message",
+      "chat",
+      "inbox",
+      "send",
+      "bell",
+      "calendar",
+      "schedule",
+      "clock",
+      "timer",
+      "alarm",
+      "hourglass",
+      "refresh",
+      "sync",
+      "upload",
+      "download",
+      "export",
+      "backup",
+      "loading",
+      "monitor",
+      "desktop",
+      "phone",
+      "browser",
+      "layout",
+      "app",
+      "application",
+      "menu",
+      "ai",
+      "agent",
+      "brain",
+      "model",
+      "workflow",
+      "pipeline",
+      "layers",
+      "box",
+      "package",
+      "cube",
+      "tree",
+      "rocket",
+      "bolt",
+      "fire",
+      "eye",
+      "edit",
+      "delete",
+      "add",
+      "check",
+      "home",
+      "image",
+      "video",
+      "music",
+      "play",
+      "wallet",
+      "shop",
+      "book",
+      "library",
+      "map",
+      "compass",
+      "star",
+      "heart",
+      "flag"
+    ],
+    "brands": [
+      "sqlite",
+      "duckdb",
+      "postgresql",
+      "postgres",
+      "mysql",
+      "mariadb",
+      "redis",
+      "mongodb",
+      "clickhouse",
+      "snowflake",
+      "elasticsearch",
+      "kafka",
+      "rabbitmq",
+      "airflow"
+    ]
+  },
+  "tones": [
+    "neutral",
+    "info",
+    "success",
+    "warning",
+    "danger",
+    "blue",
+    "violet",
+    "green",
+    "orange",
+    "red",
+    "teal",
+    "yellow"
+  ],
+  "examples": [
+    "root = Stack([title, kpis, table, note])\ntitle = Heading(\"Terminal agents compared\", 2)\nkpis = MetricRow([m1, m2])\nm1 = Metric(\"Tools compared\", 5)\nm2 = Metric(\"With a native sandbox\", 3, \"+1\", \"up\")\ntable = Table([Col(\"Tool\"), Col(\"Sandbox\"), Col(\"Memory\")], rows)\nrows = [[\"Claude Code\", Badge(\"yes\", \"success\"), \"CLAUDE.md\"], [\"Aider\", Badge(\"no\", \"danger\"), \"chat history\"]]\nnote = Callout(\"warning\", \"Not documented\", \"OpenCode does not document its internal database schema.\")",
+    "root = Steps([s1, s2, s3])\ns1 = Step(\"Install the runtime\", \"Run the installer, then restart the terminal.\", \"done\")\ns2 = Step(\"Add a provider key\", \"Open Settings, then Providers.\", \"doing\")\ns3 = Step(\"Send a first message\")",
+    "root = Card([summary, plan], \"Migration status\", \"info\")\nsummary = MetricRow([Metric(\"Tables moved\", 14, \"+3\", \"up\", \"this week\"), Metric(\"Left\", 6)])\nplan = Section(\"Next\", [Steps([Step(\"Move the audit tables\", null, \"doing\"), Step(\"Switch the reads\", null, \"todo\")])])",
+    "root = Architecture([clients, runtime, storage], [f1, f2, f3], \"Local app\")\nclients = Panel([ui, docs], \"Inputs\", \"violet\", \"monitor\", false, \"row\")\nui = Item(\"Desktop UI\", \"monitor\", \"React\", true)\ndocs = Item(\"Documents\", \"files\", \"PDF, DOCX\", true)\nruntime = Panel([api, jobs, agents], \"Runtime\", \"orange\", \"si:go\", false, \"row\")\napi = Item(\"HTTP API\", \"api\", \"Commands, streaming\", true)\njobs = Item(\"Jobs\", \"workflow\", \"Indexing\", true)\nagents = Item(\"Agents\", \"ai\", \"LLM, tools\", true)\nstorage = Panel([sql, olap], \"Storage\", \"blue\", \"database\", true, \"row\")\nsql = Item(\"SQLite\", \"si:sqlite\", \"Transactions\", true)\nolap = Item(\"DuckDB\", \"si:duckdb\", \"Analytics\", true)\nf1 = Flow(\"ui\", \"api\", null, true)\nf2 = Flow(\"docs\", \"jobs\", \"ingest\")\nf3 = Flow(\"api\", \"sql\")",
+    "root = Table([Col(\"Tool\"), install, writes], rows, \"Three engines compared\", false, true)\ninstall = ColGroup(\"Install\", [Col(\"Size (MB)\", \"number\"), Col(\"Setup\")])\nwrites = ColGroup(\"Writes\", [Col(\"Concurrent\"), Col(\"Mode\")], \"violet\")\nrows = [Row([\"Embedded\"], \"blue\", \"section\"), [\"SQLite\", 1, \"None\", Cell(\"one writer\", \"warning\"), \"WAL\"], [\"DuckDB\", 30, \"None\", Cell(\"one writer\", \"warning\"), \"Columnar\"], Row([\"Server\"], \"blue\", \"section\"), [\"PostgreSQL\", 300, \"Installer\", Cell(\"many writers\", \"success\", true), \"MVCC\"], Row([\"Smallest\", \"SQLite\"], null, \"total\")]",
+    "root = Stack([intro, plot, curve])\nintro = Heading(\"f(x) = x^3 - 3x + 1 and its derivative\", 3)\nplot = Plot([f, slope, extremum1, extremum2, axis], -3, 3, null, null, \"f and f'\", \"x\", \"y\")\nf = Curve(\"x^3 - 3x + 1\", \"f(x)\", \"blue\")\nslope = Curve(\"3x^2 - 3\", \"f'(x)\", \"orange\", true)\nextremum1 = Dot(-1, 3, \"local maximum (-1, 3)\", \"red\")\nextremum2 = Dot(1, -1, \"local minimum (1, -1)\", \"red\")\naxis = HLine(0)\ncurve = Plot([Curve(\"x^3 - 3x + 1\", \"f(x)\"), Shade(\"x^3 - 3x + 1\", -2, 2, \"area under f\")], -3, 3, null, null, \"Integral from -2 to 2\")",
+    "root = Stack([loss, matrix, errors])\nloss = LineChart([\"1\", \"2\", \"3\", \"4\", \"5\"], [Series(\"train\", [0.92, 0.55, 0.38, 0.29, 0.24]), Series(\"validation\", [0.95, 0.63, 0.47, 0.42, 0.41])], null, \"Loss per epoch\", \"epoch\", \"loss\")\nmatrix = Heatmap([\"cat\", \"dog\", \"bird\"], [\"cat\", \"dog\", \"bird\"], [[48, 2, 0], [5, 41, 4], [1, 3, 46]], \"Confusion matrix\", \"blue\", 0)\nerrors = Histogram([-0.4, -0.2, -0.1, 0, 0.05, 0.1, 0.15, 0.3, 0.45, 0.9], 5, \"Residuals\", \"error\")",
+    "root = Card([intro, graph, a, b, c, d, eq], \"Sine wave explorer\")\nintro = Markdown(\"Move the sliders to see how each parameter changes the sine wave.\")\ngraph = Plot([Curve(\"a*sin(b*x + c) + d\", \"a sin(bx + c) + d\", \"blue\"), Curve(\"cos(x)\", \"cos(x)\", \"green\", true), HLine(0)], -10, 10, -4, 4, null, \"x\", \"y\")\na = Slider(\"a\", -3, 3, 1, 0.1, \"Amplitude (a)\")\nb = Slider(\"b\", 0.2, 4, 1, 0.1, \"Frequency (b)\")\nc = Slider(\"c\", -3.14, 3.14, 0, 0.1, \"Phase (c)\")\nd = Slider(\"d\", -3, 3, 0, 0.1, \"Vertical shift (d)\")\neq = Live(\"Current equation: $f(x) = {{a}}\\\\sin({{b}}x + {{c}}) + {{d}}$, period {{2*pi/b}}\")",
+    "root = Stack([quiz, cards])\nquiz = Quiz([Question(\"Which keyword starts a goroutine?\", [\"go\", \"async\"], 0, \"go f() runs f concurrently.\"), Question(\"A write to a nil map...\", [\"creates the key\", \"panics\"], 1)], \"Go basics\", \"Quiz: {{score}}/{{total}}. Missed:\\n{{missed}}\\nExplain.\")\ncards = Flashcards([Flash(\"goroutine\", \"A light thread.\"), Flash(\"channel\", \"A typed pipe.\")], \"Vocabulary\", \"{{known}}/{{total}} known. Review: {{again}}.\")",
+    "root = Stack([site, colours])\nsite = Browser([nav, hero, feats, plans, foot], \"https://seshat.app\", \"#ffffff\", \"sans\", \"md\")\nnav = Nav(\"Seshat\", [\"Product\", \"Pricing\"], \"Download\", \"orange\")\nhero = Hero(\"Your agents, on your machine\", \"Chat, projects and tools that stay local.\", \"Get started\", \"See the docs\", \"#f97316 > #ec4899\")\nfeats = Features([Feature(\"Local first\", \"Your files stay here.\", \"lock\", \"orange\"), Feature(\"Any model\", \"Bring your own.\", \"ai\", \"blue\")], 2)\nplans = Plans([Plan(\"Free\", \"0\", [\"Local chat\"], \"Start\", \"slate\"), Plan(\"Team\", \"12 EUR\", [\"Shared knowledge\"], \"Try it\", \"orange\", true)])\nfoot = Footer(\"2026 Seshat\", [\"Privacy\", \"Terms\"])\ncolours = Palette([Swatch(\"orange\", \"Orange\"), Swatch(\"#f97316 > #ec4899\", \"Sunset\"), Swatch(\"hsl(221, 83%, 53%)\", \"Blue\")], \"Colours\")",
+    "root = Browser([app], \"https://app.seshat.dev\", \"#ffffff\")\napp = Shell([SideItem(\"Overview\", \"dashboard\"), SideItem(\"Projects\", \"folder\")], [row, trend], \"Seshat\", \"#f97316\")\nrow = Grid([Kpi(\"Projects\", \"24\", \"+12%\", \"orange\"), Kpi(\"Open bugs\", \"7\", \"-3%\", \"red\")], 2)\ntrend = Tile([Spark([4, 6, 5, 8, 11, 14], \"orange\"), DataRows([\"Project\", \"Status\"], [[\"Website\", \"On track\"], [\"Docs\", \"Done\"]])], \"Activity\")",
+    "root = Stack([plan, exercise])\nplan = SegmentBar([Segment(\"Discover 2 words\", 2, \"blue\"), Segment(\"Write 100 to 150 words\", 8, \"green\"), Segment(\"Correct and rewrite\", 5, \"orange\")], \"min\", \"A session of 15 minutes\")\nexercise = Form([topic, essay, count], send, \"Day 1: argue\")\ntopic = Markdown(\"**Subject:** is discipline more important than motivation? Write 100 to 150 words: your opinion, two arguments, a conclusion.\")\nessay = TextArea(\"essay\", \"In my opinion, discipline plays an essential part because...\", 7)\ncount = Counter(\"essay\", \"words\", 100, 150)\nsend = Submit(\"Correct my text\", \"Here is my text of the day. Correct it like a teacher: a mark out of 20, the mistakes explained, then ask me to rewrite the weak passages.\\n\\n{{essay}}\")",
+    "root = Stack([score, advice, mail])\nscore = Card([bar, grades], \"Mark of the day: 11.5 / 20\", \"orange\")\nbar = ProgressBar(11.5, 20)\ngrades = Table([Col(\"Criterion\"), Col(\"Mark\", \"text\", \"right\")], [[\"Ideas\", \"4/5\"], [\"Organisation\", \"2/5\"], [\"Grammar and spelling\", \"2.5/5\"], [\"Vocabulary and style\", \"3/5\"]])\nadvice = Callout(\"info\", \"To work on\", \"The construction of sentences and the agreement of words.\")\nmail = Draft(\"Dear Sir or Madam,\\n\\nI am writing to give notice that I will leave the flat on 31 December.\\n\\nYours faithfully\", \"Notice of departure\", \"agency@example.com\")",
+    "root = Hive([[a], [b, c], [d], [e, f], [g]], \"The role of architecture\", \"Strategy\", \"Operating model\")\na = Hex(\"Vision\", \"#1e3a8a\")\nb = Hex(\"Outcomes\", \"#1e3a8a\")\nc = Hex(\"Value\", \"#1e3a8a\")\nd = Hex(\"Capabilities\", \"#1e3a8a\")\ne = Hex(\"Ecosystem\", \"#1e3a8a\")\nf = Hex(\"Architecture\", \"#f97316\")\ng = Hex(\"Delivery\", \"#1e3a8a\")",
+    "root = Stack([intro, line])\nintro = Heading(\"Generations of the product\", 3)\nline = Timeline([TimelineItem(\"Agentic workspace\", \"Generation 1\", \"An app with an assistant, agents and shared services.\", \"blue\"), TimelineItem(\"Agentic desktop\", \"Generation 2\", \"A full-screen desktop that controls the PC.\", \"violet\"), TimelineItem(\"Desktop environment\", \"Generation 3\", \"A real Linux desktop, in place of GNOME or KDE.\", \"orange\"), TimelineItem(\"Enterprise\", \"Generation 4\", \"A secure Linux distribution that companies can manage.\", \"green\")])",
+    "root = Grid([dev, science, data, business], 2)\ndev = Card([Markdown(\"Development and QA agents.\"), Badge(\"VS Code, terminal, GitHub\", \"info\")], \"Software engineering\", \"green\", \"code\")\nscience = Card([Markdown(\"Documents, papers and scientific agents.\"), Badge(\"Knowledge, notebooks\", \"info\")], \"Scientific research\", \"blue\", \"book\")\ndata = Card([Markdown(\"Datasets, models and experiments.\"), Badge(\"Code, files, monitor\", \"info\")], \"Data science\", \"violet\", \"chart\")\nbusiness = Card([Markdown(\"Reports, finance and management tasks.\"), Badge(\"Studio, spreadsheets\", \"info\")], \"Business\", \"orange\", \"shop\")",
+    "root = Architecture([search, analyse, report], [Flow(\"search\", \"analyse\"), Flow(\"analyse\", \"report\")], \"Research workflow\")\nsearch = Item(\"Literature search\", \"search\", \"Papers and reports\", true, \"green\", null, \"done\")\nanalyse = Item(\"Scientific analysis\", \"brain\", \"Compare the methods\", true, \"blue\", null, \"running\")\nreport = Item(\"Report\", \"document\", \"Write the synthesis\", true, \"neutral\", null, \"todo\")",
+    "root = Architecture([run, bugs, branches], [Flow(\"run\", \"bugs\"), Flow(\"bugs\", \"fix\", \"Yes\", false, null, \"orange\"), Flow(\"bugs\", \"ok\", \"No\", false, null, \"green\")], \"Test loop\")\nrun = Item(\"Run the tests\", \"play\", null, true)\nbugs = Item(\"Bugs found?\", null, null, false, \"orange\", \"decision\")\nbranches = Panel([fix, ok], null, null, null, false, \"row\")\nfix = Item(\"Fix the code\", \"tools\", \"Then test again\", true, \"orange\")\nok = Item(\"Test report\", \"document\", \"Application validated\", true, \"green\")",
+    "root = Architecture([top, middle, base], [Flow(\"top\", \"middle\", null, true), Flow(\"middle\", \"base\", null, true)], \"Platform layers\", \"column\", true)\ntop = Panel([shell, assistant], \"Experience\", \"orange\", \"monitor\", false, \"row\")\nshell = Item(\"Shell\", \"layout\", \"Desktop, dock, windows\", true)\nassistant = Item(\"Assistant\", \"ai\", \"Voice, text, orchestration\", true)\nmiddle = Panel([apps, partner], \"Applications\", \"violet\", \"app\", false, \"row\")\napps = Item(\"Native apps\", \"components\", \"SDK\", true)\npartner = Item(\"Partner apps\", \"plugin\", \"SDK and API\", true)\nbase = Panel([daemon, bridge], \"Core\", \"blue\", \"database\", false, \"row\")\ndaemon = Item(\"Daemon\", \"cpu\", \"Identity, memory, permissions\", true)\nbridge = Item(\"System bridge\", \"terminal\", \"Files, processes, accessibility\", true)",
+    "root = Stack([intro, sources])\nintro = Heading(\"Open source projects to study\", 3)\nsources = SourceList([Source(\"OSWorld\", \"https://os-world.github.io\", null, \"Benchmark of agents on real computer tasks: a base for your own test scenarios.\", \"os-world.github.io\"), Source(\"Agent-S\", \"https://github.com/simular-ai/Agent-S\", null, \"Agents that use graphical interfaces: planning and understanding screens.\", \"github.com\"), Source(\"Enigo\", \"https://github.com/enigo-rs/enigo\", null, \"Rust library that simulates mouse and keyboard input.\", \"github.com\")])"
+  ]
+}

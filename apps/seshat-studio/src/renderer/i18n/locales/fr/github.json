@@ -1,0 +1,157 @@
+{
+  "loading": "Chargement…",
+  "retry": "Réessayer",
+  "refresh": "Actualiser",
+  "maximize": "Plein écran",
+  "restore": "Restaurer",
+  "close": "Fermer",
+  "back": "Retour",
+  "previous": "Précédent",
+  "next": "Suivant",
+  "page": "Page {{page}}",
+  "private": "Privé",
+  "openOnGitHub": "Ouvrir sur GitHub",
+  "truncated": "Il y en a plus que ce qui est montré ici : voyez-le sur GitHub.",
+  "someone": "Quelqu'un",
+  "noDescription": "Pas de description.",
+  "noText": "Pas de texte.",
+  "connect": "Connectez votre compte GitHub pour suivre les pull requests, les issues et les fichiers de ce projet.",
+  "noProject": "Cette conversation n'est dans aucun projet. Ouvrez-la depuis un projet dont le dossier a un dépôt distant GitHub.",
+  "giveAccess": "Donner l'accès sur GitHub",
+  "problem": {
+    "not_a_git_repository": "Le dossier du projet n'est pas un dépôt git.",
+    "no_remote": "Le projet n'a aucun dépôt distant sur github.com.",
+    "several_remotes": "Le projet a plusieurs dépôts distants GitHub et aucun ne s'appelle origin.",
+    "not_accessible": "GitHub ne montre pas ce dépôt à ce compte."
+  },
+  "tabs": {
+    "source": "Source",
+    "history": "Historique",
+    "pulls": "Pull requests",
+    "issues": "Issues",
+    "actions": "Actions",
+    "releases": "Releases"
+  },
+  "state": {
+    "open": "Ouverte",
+    "draft": "Brouillon",
+    "closed": "Fermée",
+    "merged": "Fusionnée"
+  },
+  "filter": {
+    "open": "Ouvertes",
+    "closed": "Fermées",
+    "merged": "Fusionnées",
+    "all": "Toutes"
+  },
+  "search": {
+    "label": "Rechercher",
+    "placeholder": "Rechercher : mots, label:bug, author:nom…"
+  },
+  "source": {
+    "branch": "Branche",
+    "binary": "Ce fichier n'est pas du texte.",
+    "tooBig": "Ce fichier est trop gros pour être montré ici.",
+    "searchPartial": "Le dépôt est trop grand pour une recherche complète : il manque des fichiers.",
+    "files": "Fichiers",
+    "chooseFile": "Choisissez un fichier à lire",
+    "showTree": "Afficher l'arborescence",
+    "hideTree": "Masquer l'arborescence",
+    "resizeTree": "Glisser pour redimensionner l'arborescence"
+  },
+  "pulls": {
+    "none": "Aucune pull request ici.",
+    "conversation": "Conversation",
+    "commits": "Commits ({{count}})",
+    "files": "Fichiers ({{count}})",
+    "checks": "Vérifications",
+    "reviewers": "Relecture demandée à {{names}}"
+  },
+  "issues": {
+    "none": "Aucune issue ici.",
+    "assignees": "Assignée à {{names}}"
+  },
+  "review": {
+    "APPROVED": "a approuvé ces changements",
+    "CHANGES_REQUESTED": "demande des changements",
+    "COMMENTED": "a relu",
+    "DISMISSED": "relecture écartée"
+  },
+  "mergeable": {
+    "clean": "Prête à fusionner",
+    "dirty": "En conflit avec sa branche de base",
+    "blocked": "Bloquée : il manque une relecture ou une vérification",
+    "behind": "En retard sur sa branche de base",
+    "unstable": "Des vérifications échouent"
+  },
+  "files": {
+    "none": "Aucun fichier modifié.",
+    "noPatch": "GitHub ne donne pas de diff pour ce fichier (binaire, trop gros, ou seulement renommé).",
+    "unified": "Unifié",
+    "split": "Côte à côte",
+    "summary_one": "{{count}} fichier, +{{added}} −{{removed}}",
+    "summary_other": "{{count}} fichiers, +{{added}} −{{removed}}",
+    "status": {
+      "added": "ajouté",
+      "removed": "supprimé",
+      "renamed": "renommé",
+      "copied": "copié"
+    }
+  },
+  "history": {
+    "none": "Aucun commit ici.",
+    "compareWith": "Comparer avec",
+    "noComparison": "Aucune comparaison",
+    "compared": "{{head}} a {{ahead}} commit(s) d'avance sur {{base}} et {{behind}} de retard.",
+    "nothingNew": "Rien de nouveau."
+  },
+  "checks": {
+    "state": {
+      "passing": "Réussie",
+      "failing": "Échouée",
+      "pending": "En cours",
+      "neutral": "Ignorée"
+    },
+    "summary": {
+      "passing": "Toutes les vérifications ont réussi.",
+      "failing": "Des vérifications ont échoué.",
+      "pending": "Des vérifications sont en cours.",
+      "none": "Aucune vérification sur le dernier commit.",
+      "unknown": "Certaines vérifications n'ont pas pu être lues."
+    },
+    "otherAppsMissing": "Le jeton de ce compte ne peut pas lire les « check runs » : ceux d'autres applications peuvent manquer."
+  },
+  "actions": {
+    "none": "Aucune exécution.",
+    "showLog": "Journal",
+    "hideLog": "Masquer le journal",
+    "errors_one": "{{count}} erreur",
+    "errors_other": "{{count}} erreurs",
+    "logEnd": "Seule la fin du journal est montrée.",
+    "neverStarted": "Ce job n'a pas démarré.",
+    "notesUnread": "La note de GitHub à son sujet n'a pas pu être lue."
+  },
+  "releases": {
+    "none": "Aucune release.",
+    "draft": "Brouillon",
+    "prerelease": "Préversion",
+    "downloads_one": "{{count}} téléchargement",
+    "downloads_other": "{{count}} téléchargements"
+  },
+  "pick": {
+    "search": "Chercher une branche…",
+    "none": "Aucun résultat.",
+    "truncated": "Seules les {{count}} premières branches sont listées.",
+    "default": "par défaut",
+    "project": "du projet"
+  },
+  "lines": {
+    "counting": "Comptage des lignes…",
+    "unread": "Lignes : non comptées",
+    "tooBig": "Trop volumineux pour compter",
+    "atLeast": "au moins",
+    "unit_one": "ligne de code",
+    "unit_other": "lignes de code",
+    "detail": "{{files}} fichiers. Lignes vides et commentaires comptés ; documents, données, dépendances et fichiers compilés exclus."
+  }
+}

@@ -1,0 +1,140 @@
+{
+  "name": "seshat-studio",
+  "version": "0.0.1",
+  "private": true,
+  "license": "Apache-2.0",
+  "description": "Seshat Studio: the chat and code app of Seshat, a React page in an Electron window, over the Rust host (seshat-rs serve) run beside it.",
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "start": "vite build && electron .",
+    "build": "vite build",
+    "typecheck": "tsc --noEmit -p .",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "ui-catalog": "node scripts/ui-catalog.mjs",
+    "web": "vite",
+    "dist": "electron-builder",
+    "pack": "electron-builder --dir",
+    "test:shell": "node --test electron/desktop-env.test.mjs electron/cdp-relay.test.mjs electron/browser.test.mjs electron/host.test.mjs electron/titlebar.test.mjs"
+  },
+  "dependencies": {
+    "@icon-park/react": "^1.4.2",
+    "@iconify-json/logos": "^1.2.19",
+    "@seshat/connector-catalog": "file:./shared/connector-catalog",
+    "@tailwindcss/vite": "^4.3.3",
+    "@tanstack/react-virtual": "^3.14.13",
+    "@vitejs/plugin-react": "^4.5.0",
+    "@xterm/addon-fit": "^0.11.0",
+    "@xterm/xterm": "^6.0.0",
+    "@xyflow/react": "^13.0.3",
+    "chart.js": "^4.6.1",
+    "docx-preview": "^0.4.0",
+    "exceljs": "^4.4.0",
+    "i18next": "^26.7.1",
+    "ignore": "^7.0.5",
+    "jszip": "^3.10.2",
+    "katex": "^0.19.1",
+    "mermaid": "^11.17.2",
+    "node-pty": "^1.1.0",
+    "pdfjs-dist": "^6.4.299",
+    "pptx-preview": "^1.0.7",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-i18next": "^17.1.12",
+    "react-markdown": "^10.1.0",
+    "react-router": "^8.4.0",
+    "react-syntax-highlighter": "^16.1.1",
+    "rehype-raw": "^7.0.0",
+    "rehype-sanitize": "^6.0.0",
+    "remark-gfm": "^4.0.1",
+    "remark-math": "^6.0.0",
+    "simple-icons": "^16.36.0",
+    "tailwindcss": "^4.3.3",
+    "ws": "^8.23.0",
+    "zustand": "^5.0.3"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0",
+    "@types/react-syntax-highlighter": "^15.5.13",
+    "electron": "^45.5.0",
+    "electron-builder": "^26.18.0",
+    "typescript": "^5.9.3",
+    "vite": "^6.4.1",
+    "vitest": "^5.1.1"
+  },
+  "overrides": {
+    "exceljs": {
+      "uuid": "^11.1.1"
+    },
+    "pptx-preview": {
+      "uuid": "^11.1.1",
+      "echarts": "^6.1.0"
+    },
+    "katex": "^0.19.1"
+  },
+  "main": "electron/main.mjs",
+  "build": {
+    "appId": "dev.seshat.studio",
+    "productName": "Seshat Studio",
+    "copyright": "Copyright 2026 Stéphane Kpoviessi",
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "files": [
+      "electron/**",
+      "dist/**",
+      "package.json",
+      "node_modules/node-pty/**",
+      "node_modules/ws/**",
+      "node_modules/ignore/**"
+    ],
+    "asarUnpack": [
+      "node_modules/node-pty/**"
+    ],
+    "extraResources": [
+      {
+        "from": "host",
+        "to": "host"
+      }
+    ],
+    "win": {
+      "target": [
+        "nsis"
+      ],
+      "icon": "build/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true
+    },
+    "linux": {
+      "target": [
+        "deb",
+        "rpm",
+        "AppImage"
+      ],
+      "category": "Development",
+      "icon": "build",
+      "synopsis": "Chat and code with AI agents, on your machine."
+    },
+    "mac": {
+      "target": [
+        "dmg"
+      ],
+      "icon": "build/icon.icns",
+      "category": "public.app-category.developer-tools"
+    },
+    "deb": {
+      "recommends": [
+        "git",
+        "gnome-keyring | kwalletmanager"
+      ]
+    },
+    "npmRebuild": false
+  },
+  "author": "Stéphane Kpoviessi"
+}

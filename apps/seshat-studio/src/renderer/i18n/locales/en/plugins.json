@@ -1,0 +1,224 @@
+{
+  "plugins": {
+    "mcpInstallDialog": {
+      "installedButItDidNot": "Installed, but it did not start",
+      "itStaysInTheList": "It stays in the list so that you can fix it from Create > Custom MCP, or remove it.",
+      "connectsTo": "Connects to",
+      "starts": "Starts",
+      "yourAgentsSendTheirRequests": "Your agents send their requests to this address when they use it.",
+      "aProgramOfTheInternet": "A program of the internet, downloaded the first time it starts and run on this machine with your permissions.",
+      "readAboutIt": "Read about it",
+      "close": "Close",
+      "cancel": "Cancel",
+      "installing": "Installing...",
+      "install": "Install",
+      "installName": "Install {{name}}",
+      "needs": "Needs"
+    },
+    "panels": {
+      "localConnectorPanel": {
+        "needsAttention": "Needs attention",
+        "removing": "Removing...",
+        "disconnect": "Disconnect",
+        "toolsYourAgentsCanUse": "Tools your agents can use",
+        "pasteANewOneTo": "Paste a new one to replace it",
+        "connecting": "Connecting...",
+        "replace": "Replace",
+        "connect": "Connect",
+        "createOne": "Create one",
+        "howItWorks": "How it works",
+        "connectedTools_one": "Connected, {{count}} tool",
+        "connectedTools_other": "Connected, {{count}} tools",
+        "pasteYour": "Paste your {{what}}",
+        "staysHere": "It stays on this computer, encrypted, and is only sent to {{name}}.",
+        "confirmDisconnect": "Disconnect {{name}}? The key is forgotten and its tools leave your agents."
+      }
+    },
+    "pluginCard": {
+      "needsAttention": "Needs attention",
+      "connected": "Connected",
+      "connect": "Connect"
+    },
+    "pluginDetailModal": {
+      "close": "Close"
+    },
+    "pluginsPage": {
+      "disconnect": "Disconnect",
+      "configure": "Configure",
+      "remove": "Remove",
+      "install": "Install",
+      "all": "All",
+      "mcpServers": "MCP servers",
+      "viewAll": "View all",
+      "plugins": "Plugins",
+      "connectSeshatosToYourTools": "Connect Seshat Studio to your tools and services. Extend its capabilities and automate your workflows.",
+      "exploreMarketplace": "Explore marketplace",
+      "create": "Create",
+      "searchPluginsByNameDescription": "Search plugins by name, description or category...",
+      "sortBy": "Sort by",
+      "name": "Name",
+      "status": "Status",
+      "layout": "Layout",
+      "loading": "Loading...",
+      "noPluginsMatchYourSearch": "No plugins match your search.",
+      "extraToolsYourAgentsCan": "Extra tools your agents can call via the Model Context Protocol (MCP).",
+      "noMcpServersYet": "No MCP servers yet",
+      "addAnMcpServerTo": "Add an MCP server to give your agents access to external tools and services.",
+      "createMcpServer": "Create MCP server",
+      "copyCommand": "Copy the command",
+      "copyAddress": "Copy the address",
+      "createCustom": "Custom MCP",
+      "createJson": "Import MCP by JSON",
+      "createUrl": "Add MCP by URL",
+      "confirmRemove": "Remove {{name}}? Its tools leave your agents.",
+      "menuConfigure": "Configure",
+      "menuInstall": "Install",
+      "getCredential": "Get a {{what}}",
+      "keyWord": "key",
+      "openDocs": "Open the documentation",
+      "copyName": "Copy the name",
+      "mcpServerFallback": "MCP server",
+      "turnOff": "Turn off",
+      "turnOn": "Turn on",
+      "openSource": "Open the source",
+      "readDocs": "Read the documentation",
+      "pluginsSection": "Plugins",
+      "pluginsSectionDescription": "Tools your agents use to work with your services."
+    },
+    "pluginTile": {
+      "install": "Install",
+      "configure": "Configure",
+      "moreAboutThisPlugin": "More about this plugin",
+      "installed": "Installed",
+      "notInstalled": "Not installed"
+    },
+    "mcpCatalog": {
+      "context7": {
+        "description": "Up-to-date documentation and code examples for the libraries and frameworks you use, fetched when the agent needs them."
+      },
+      "playwright": {
+        "description": "Drives a real browser: open pages, click, fill forms, take screenshots and test a web app, from the page structure rather than pictures."
+      },
+      "chromedevtools": {
+        "description": "Lets the agent debug and measure a web page in Chrome: network, console, performance traces and what the page really does."
+      },
+      "sequentialthinking": {
+        "description": "A tool to think a hard problem through in steps, revise earlier steps and try another path before answering."
+      },
+      "dbhub": {
+        "description": "Reads the schema and runs queries on your database: PostgreSQL, MySQL, MariaDB, SQL Server or SQLite, through one connection string."
+      },
+      "figma": {
+        "description": "Gives the agent the layout and styles of a Figma file or frame, so that it can build the interface from the design."
+      },
+      "firecrawl": {
+        "description": "Scrapes and crawls websites into clean text, including pages that need JavaScript, and extracts structured data from them."
+      },
+      "huggingface": {
+        "description": "Searches models, datasets, Spaces and papers on the Hugging Face Hub, and reads their documentation."
+      },
+      "context7Key": "API key (optional, raises the limits)",
+      "dbhubDsn": "Connection string",
+      "figmaKey": "Figma access token",
+      "firecrawlKey": "Firecrawl API key",
+      "huggingfaceToken": "Access token (optional, for your private repositories)"
+    },
+    "connectorGroups": {
+      "messagingLabel": "Messaging & email",
+      "messagingDescription": "Tools to send and read messages and email.",
+      "filesLabel": "Files & knowledge",
+      "filesDescription": "Tools to read, search and organize files and knowledge.",
+      "productivityLabel": "Work management",
+      "productivityDescription": "Tools to manage repositories, issues, documentation and collaboration.",
+      "crmLabel": "CRM & support",
+      "crmDescription": "Tools to manage customers, deals and support.",
+      "paymentsLabel": "Payments & delivery",
+      "paymentsDescription": "Tools to manage customers, payments and subscriptions.",
+      "defaultDescription": "Tools your agents can use."
+    },
+    "github": {
+      "loading": "Loading...",
+      "tryAgain": "Try again",
+      "whatItDoes": "Connect your GitHub account to work with your repositories, issues and pull requests in Seshat. Your browser opens to authorize Seshat Studio: there is nothing to create or copy beforehand.",
+      "connect": "Connect GitHub",
+      "opening": "Opening...",
+      "typeTheCode": "Type or paste this code on GitHub, then authorize Seshat Studio.",
+      "copyCode": "Copy the code",
+      "copied": "Code copied",
+      "copyFailed": "The code could not be copied: select it and copy it.",
+      "browserFailed": "Your browser could not be opened. Go to {{url}}",
+      "waiting_one": "Waiting for GitHub. The code works for {{count}} more minute.",
+      "waiting_other": "Waiting for GitHub. The code works for {{count}} more minutes.",
+      "openGithub": "Open GitHub",
+      "cancel": "Cancel",
+      "connectedBrowser": "Connected as @{{login}}",
+      "connectedToken": "Connected as @{{login}}, with a token",
+      "disconnect": "Disconnect",
+      "disconnecting": "Disconnecting...",
+      "disconnectAccount": "Disconnect the account",
+      "disconnectFailed": "The GitHub account could not be disconnected.",
+      "confirmDisconnect": "Disconnect your GitHub account? Seshat forgets it on this computer. The authorization stays on GitHub until you revoke it there.",
+      "keptHere": "The connection stays on this computer and is only sent to GitHub.",
+      "manageOnGithub": "Manage it on GitHub",
+      "useTokenInstead": "Use a token instead (optional)",
+      "tokenLabel": "Personal access token",
+      "useToken": "Use this token",
+      "checking": "Checking...",
+      "tokenNote": "Only needed where Seshat Studio cannot be installed. It stays on this computer.",
+      "createToken": "Create one",
+      "failures": {
+        "signIn": "The sign-in did not finish.",
+        "tokenRefused": "GitHub refused the token.",
+        "network": "GitHub could not be reached.",
+        "blocked": "The network rules do not allow reaching GitHub.",
+        "rateLimited": "GitHub asks to wait before trying again.",
+        "storage": "The connection could not be kept on this computer.",
+        "other": "GitHub could not be connected."
+      },
+      "access": {
+        "title": "Repository access",
+        "refresh": "Refresh",
+        "reading": "Reading your installations...",
+        "none": "Seshat Studio is not installed on any of your accounts yet. Install it on GitHub to choose the accounts and repositories it can work with.",
+        "install": "Install on GitHub",
+        "addAccount": "Add an account or organization",
+        "manage": "Manage",
+        "manageNamed": "Add or remove repositories for {{account}}",
+        "organization": "Organization",
+        "personal": "Personal account",
+        "all": "All repositories",
+        "count_one": "{{count}} repository",
+        "count_other": "{{count}} repositories",
+        "moreThan_one": "More than {{count}} repository",
+        "moreThan_other": "More than {{count}} repositories",
+        "suspended": "Suspended on GitHub",
+        "unreadable": "GitHub would not list its repositories",
+        "showRepositories": "Show the repositories",
+        "private": "Private",
+        "watching": "Waiting for GitHub: your changes appear here by themselves.",
+        "updated": "Your access was updated.",
+        "organizationNote": "In an organization you do not own, GitHub sends your request to an owner: the organization appears here once they approve it.",
+        "projects": "Your projects",
+        "reachable": "Accessible",
+        "notReachable": "No access",
+        "give": "Give access",
+        "withToken": "Connected with a token: Seshat reaches the repositories that token allows."
+      },
+      "agent": {
+        "allow": "Let the agent read your GitHub",
+        "readOnly": "Read only: repositories, issues and pull requests, with the account above, through GitHub's own server. It cannot change anything. What it reads goes to your model, like a file it opens.",
+        "off": "Off: the agent has no GitHub tools. Your account stays connected.",
+        "starting": "Starting the agent's GitHub tools...",
+        "failed": "The agent's GitHub tools did not start.",
+        "tools_one": "{{count}} tool available to your agent",
+        "tools_other": "{{count}} tools available to your agent",
+        "unusedKey": "A key typed earlier is still kept, and no longer used.",
+        "forgetKey": "Forget it",
+        "confirmForgetKey": "Forget the key typed earlier? Your connected account is not changed.",
+        "oldKey": "The agent's GitHub tools use a key typed earlier. Connect GitHub above to replace it.",
+        "removeKey": "Remove the key",
+        "confirmRemoveKey": "Remove the key? The agent loses its GitHub tools until you connect GitHub."
+      }
+    }
+  }
+}

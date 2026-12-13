@@ -1,0 +1,51 @@
+{
+  "backend": "a browser the engine starts",
+  "latency": {},
+  "observation_size": [],
+  "scenarios": {
+    "identify_30_of_90_buttons": {
+      "calls_per_run": 121.0,
+      "notes": [
+        "right=30 wrong=0 unreachable=0  tokens_by_tool=click:1329,extract:46821,navigate:1320,open:44,snapshot:81163",
+        "right=30 wrong=0 unreachable=0  tokens_by_tool=click:1329,extract:46822,navigate:1320,open:44,snapshot:81163",
+        "right=30 wrong=0 unreachable=0  tokens_by_tool=click:1330,extract:46822,navigate:1320,open:44,snapshot:81163"
+      ],
+      "observation_tokens_est_per_run": 130676,
+      "runs": 3,
+      "succeeded": 3
+    },
+    "identify_30_of_90_by_search": {
+      "calls_per_run": 121.0,
+      "notes": [
+        "right=30 wrong=0 unreachable=0  tokens_by_tool=click:1319,extract:46821,navigate:1320,open:44,snapshot:2665",
+        "right=30 wrong=0 unreachable=0  tokens_by_tool=click:1319,extract:46822,navigate:1320,open:44,snapshot:2621",
+        "right=30 wrong=0 unreachable=0  tokens_by_tool=click:1319,extract:46822,navigate:1320,open:44,snapshot:2602"
+      ],
+      "observation_tokens_est_per_run": 52133,
+      "runs": 3,
+      "succeeded": 3
+    },
+    "identify_30_of_90_by_search_and_reading_changes": {
+      "calls_per_run": 152.0,
+      "notes": [
+        "right=30 wrong=0 unreachable=0  tokens_by_tool=click:1319,navigate:1320,open:44,snapshot:10610",
+        "right=30 wrong=0 unreachable=0  tokens_by_tool=click:1319,navigate:1320,open:44,snapshot:10566",
+        "right=30 wrong=0 unreachable=0  tokens_by_tool=click:1319,navigate:1320,open:44,snapshot:10548"
+      ],
+      "observation_tokens_est_per_run": 13257,
+      "runs": 3,
+      "succeeded": 3
+    },
+    "identify_30_of_90_keeping_ids_and_reading_changes": {
+      "calls_per_run": 122.0,
+      "notes": [
+        "right=30 wrong=0 unreachable=0  tokens_by_tool=click:1329,navigate:1320,open:44,snapshot:7943",
+        "right=30 wrong=0 unreachable=0  tokens_by_tool=click:1329,navigate:1320,open:44,snapshot:7944",
+        "right=30 wrong=0 unreachable=0  tokens_by_tool=click:1330,navigate:1320,open:44,snapshot:7944"
+      ],
+      "observation_tokens_est_per_run": 10636,
+      "runs": 3,
+      "succeeded": 3
+    }
+  }
+}

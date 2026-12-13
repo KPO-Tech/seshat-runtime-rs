@@ -1,0 +1,21 @@
+[package]
+name = "seshat-env-confined"
+description = "The two places that exist today, as environments: the host itself and the confined place of phase 23 (the sandbox sidecar)."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[dependencies]
+seshat-env-api.workspace = true
+seshat-agent-sandbox.workspace = true
+seshat-tools-process.workspace = true
+tokio-util.workspace = true
+
+[dev-dependencies]
+tokio = { workspace = true, features = ["rt", "macros"] }
+
+[lints]
+workspace = true

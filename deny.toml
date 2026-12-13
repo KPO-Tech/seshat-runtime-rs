@@ -1,0 +1,43 @@
+# cargo-deny: the licences the dependencies may have, so that none enters the tree unseen (docs/licensing.md).
+# Run it on each of the three Cargo trees:
+#   cargo deny check licenses
+#   cargo deny --manifest-path sidecars/seshat-sandboxd/Cargo.toml check licenses
+# An expression with `OR` passes when one of its choices is allowed, so a dual licence such as `MIT OR GPL-2.0-only` is
+# taken under the permissive one.
+
+[graph]
+# The platforms the app is built for; a dependency only another platform needs is not counted.
+targets = [
+    "x86_64-unknown-linux-gnu",
+    "aarch64-unknown-linux-gnu",
+    "x86_64-pc-windows-msvc",
+    "x86_64-apple-darwin",
+    "aarch64-apple-darwin",
+]
+
+[licenses]
+confidence-threshold = 0.9
+allow = [
+    "MIT",
+    "MIT-0",
+    "Apache-2.0",
+    "Apache-2.0 WITH LLVM-exception",
+    "BSD-2-Clause",
+    "BSD-3-Clause",
+    "ISC",
+    "Zlib",
+    "0BSD",
+    "Unlicense",
+    "CC0-1.0",
+    "Unicode-3.0",
+    "BSL-1.0",
+    "NCSA",
+    # File-level copyleft: the files of these crates stay under it, ours do not. Used unmodified.
+    "MPL-2.0",
+    # A licence for data, not code: the Mozilla root certificates of `webpki-roots`, the floor of HTTPS when the
+    # system's store cannot be read (Cargo.toml). Permissive; a binary release carries its text.
+    "CDLA-Permissive-2.0",
+]
+
+[bans]
+multiple-versions = "allow"

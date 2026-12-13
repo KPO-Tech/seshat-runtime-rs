@@ -1,0 +1,3 @@
+Colour marks a concept. Give a tone to what matters (a recommended option, a risk, a total, a status) and leave the rest plain: one or two tones in a table are enough.
+
+For a complex table, ColGroup puts a heading over several columns; Row(cells, tone?, kind?) makes a section row (a title across the whole table), a total row or a repeated heading; Cell(content, tone?, bold?, colspan?, rowspan?, align?) colours, merges or aligns one cell. A cell with a rowspan covers the cell below it, so leave that cell out of the next row.

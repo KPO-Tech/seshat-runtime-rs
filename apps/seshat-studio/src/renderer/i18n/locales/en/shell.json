@@ -1,0 +1,934 @@
+{
+  "layout": {
+    "confirmAction": {
+      "cancel": "Cancel",
+      "confirm": "Confirm"
+    },
+    "backendStatus": {
+      "restarting": "The local service stopped. Starting it again…",
+      "ready": "The local service is back.",
+      "failed": "The local service could not start again. Restart Seshat Studio.",
+      "dismiss": "Hide"
+    },
+    "imageLightbox": {
+      "download": "Download",
+      "close": "Close",
+      "zoomOut": "Zoom out",
+      "zoomIn": "Zoom in"
+    },
+    "notificationBell": {
+      "notifications": "Notifications",
+      "markAllAsRead": "Mark all as read",
+      "clear": "Clear",
+      "nothingYetWhatFinishesIn": "Nothing yet. What finishes in the background, and what goes wrong, is kept here.",
+      "unread": "Unread",
+      "remove": "Remove",
+      "unreadCount": "Notifications, {{unread}} unread"
+    },
+    "rightPanelHost": {
+      "dragToResize": "Drag to resize",
+      "backToTheDocument": "Back to the document",
+      "thePassagesThisDocumentWas": "The passages this document was indexed as",
+      "document": "Document",
+      "index": "Index",
+      "restore": "Restore",
+      "maximize": "Maximize",
+      "empty": {
+        "markdown": {
+          "title": "Markdown preview",
+          "description": "Markdown opens here when a note or document is opened."
+        },
+        "pdf": {
+          "title": "PDF preview",
+          "description": "This PDF couldn't be opened."
+        },
+        "docx": {
+          "title": "Document preview",
+          "description": "This document couldn't be opened."
+        },
+        "xlsx": {
+          "title": "Spreadsheet preview",
+          "description": "This spreadsheet couldn't be opened."
+        },
+        "pptx": {
+          "title": "Presentation preview",
+          "description": "This presentation couldn't be opened."
+        },
+        "artifact": {
+          "title": "Artifact preview",
+          "description": "This artifact couldn't be opened."
+        }
+      }
+    },
+    "searchModal": {
+      "searchConversations": "Search conversations",
+      "searchConversations2": "Search conversations...",
+      "searching": "Searching...",
+      "couldNotSearchConversations": "Could not search conversations",
+      "tryAgain": "Try again",
+      "noConversationsFound": "No conversations found",
+      "upDown": "up/down",
+      "navigate": "navigate",
+      "enter": "Enter",
+      "open": "open",
+      "esc": "Esc",
+      "close": "close"
+    },
+    "sessionHistoryModal": {
+      "conversationHistory": "Conversation history",
+      "closeHistory": "Close history",
+      "cancel": "Cancel",
+      "deleting": "Deleting...",
+      "delete": "Delete",
+      "clear": "Clear",
+      "noConversationsFound": "No conversations found",
+      "noConversationsYet": "No conversations yet",
+      "filter": "Filter {{scope}} conversations...",
+      "confirmDelete": "Delete {{count}}? This cannot be undone.",
+      "select": "Select {{title}}"
+    },
+    "shell": {
+      "toggleSidebar": "Toggle sidebar"
+    },
+    "sidebar": {
+      "recentSessions": {
+        "tasks": "Tasks",
+        "history": "History",
+        "running": "Running",
+        "chatOptions": "Chat options",
+        "rename": "Rename",
+        "exportAsMarkdown": "Export as Markdown",
+        "copied": "Copied",
+        "copyAsMarkdown": "Copy as Markdown",
+        "delete": "Delete",
+        "noRecentChats": "No recent chats"
+      },
+      "sidebar": {
+        "home": "Home",
+        "newTask": "New task",
+        "search": "Search",
+        "skills": "Skills",
+        "plugins": "Plugins",
+        "teams": "Teams",
+        "workflows": "Workflows",
+        "automation": "Scheduled tasks",
+        "projects": "Projects",
+        "store": "Store",
+        "resizeSidebar": "Resize the tasks panel",
+        "keepTasks": "Keep the tasks open",
+        "collapseTasks": "Fold the tasks panel"
+      },
+      "sidebarFooterMenu": {
+        "seshatMenu": "Seshat menu",
+        "seshatos": "Seshat Studio",
+        "settings": "Settings",
+        "generativeUi": "Generative UI",
+        "whatSNew": "What's new",
+        "admin": "Admin",
+        "signOut": "Sign out"
+      },
+      "taskProgress": {
+        "cancel": "Cancel",
+        "dismiss": "Dismiss",
+        "tasks": "Tasks",
+        "cancelTask": "Cancel {{title}}",
+        "running_one": "{{count}} task running",
+        "running_other": "{{count}} tasks running"
+      }
+    },
+    "titlebar": {
+      "language": "Language",
+      "navigation": "Navigation",
+      "home": "Home",
+      "back": "Back",
+      "forward": "Forward",
+      "minimize": "Minimize",
+      "maximizeOrRestore": "Maximize or restore",
+      "close": "Close"
+    },
+    "titlebarSessionControls": {
+      "session": "Session",
+      "browser": "Browser",
+      "terminal": "Terminal",
+      "github": "GitHub",
+      "smart": "Smart",
+      "autonomous": "Autonomous",
+      "fullAccess": "Full access",
+      "fullAccessOff": "Full access (turn on in Settings)",
+      "files": "Files"
+    },
+    "updateBanner": {
+      "restarting": "Restarting…",
+      "restartAndInstall": "Restart and install",
+      "later": "Later",
+      "ready": "Seshat Studio {{version}} is ready. Restart to install it."
+    },
+    "errorBoundary": {
+      "somethingWentWrong": "Something went wrong",
+      "tryAgain": "Try again"
+    }
+  },
+  "setup": {
+    "componentCard": {
+      "alreadyInstalled": "Already installed",
+      "notInThisVersion": "Not in this version",
+      "skippedForNowYouCan": "Skipped for now. You can add it later in Config.",
+      "installed": "Installed",
+      "recommended": "Recommended"
+    },
+    "installProgress": {
+      "done": "Done",
+      "failed": "Failed",
+      "downloading": "Downloading",
+      "waiting": "Waiting",
+      "almostDone": "Almost done",
+      "skipped": "Skipped",
+      "ready": "Ready",
+      "notInstalled": "Not installed",
+      "bytesOf": "{{received}} of {{total}}",
+      "timeLeft": "About {{time}} left",
+      "tryAgainHere": "You can try again here, or later in Config."
+    },
+    "modelsChoice": {
+      "installed": "Installed",
+      "notInThisVersion": "Not in this version",
+      "included": "Included",
+      "notIncluded": "Not included",
+      "howToSetUp": "How to set up",
+      "chooseWhatToInstall": "Choose what to install",
+      "installOverview": "Install overview",
+      "nothingWillBeDownloadedNow": "Nothing will be downloaded now.",
+      "eachOneRunsOnYour": "Each one runs on your computer and costs nothing.",
+      "everythingBelowRunsOnYour": "Everything below runs on your computer and costs nothing.",
+      "totalSize": "Total size:",
+      "t0Mb": "0 MB",
+      "notEnough": " · not enough",
+      "youCanAddChangeOr": "You can add, change or remove any of it later in Config.",
+      "downloadRecommended": "Download recommended",
+      "customize": "Customize my install",
+      "skipForNow": "Skip for now",
+      "freeSpace": "Free space: {{size}}"
+    },
+    "providerStep": {
+      "aProvider": "A provider",
+      "ollamaAddress": "Ollama address",
+      "theKeyIsStoredEncrypted": "The key is stored encrypted on this computer and only sent to the provider.",
+      "runsOnThisComputerNo": "Runs on this computer, no key needed.",
+      "checking": "Checking",
+      "connecting": "Connecting",
+      "connect": "Connect",
+      "saveAnyway": "Save anyway",
+      "isConnected": "{{name}} is connected",
+      "apiKeyOf": "{{name}} API key",
+      "saveAnywayHint": "You can save it anyway and check it with your first message."
+    },
+    "setupRecap": {
+      "whatIsLeftToDo": "What is left to do",
+      "stillToDo": "Still to do"
+    },
+    "setupShell": {
+      "seshat": "Seshat",
+      "os": " Studio"
+    },
+    "setupWizard": {
+      "connectAModel": "Connect a model",
+      "seshatosAnswersThroughAModel": "Seshat Studio answers through a model. Use a cloud provider with your own key, or a local one such as Ollama. You can add more later in Config.",
+      "skipTheSetup": "Skip the setup",
+      "continue": "Continue",
+      "skipForNow": "Skip for now",
+      "back": "Back",
+      "setUpYourLocalModels": "Set up your local models",
+      "downloadWhatSeshatosNeedsTo": "Download what Seshat Studio needs to read documents, name conversations and listen to you. It all runs on your computer.",
+      "settingThingsUp": "Setting things up",
+      "almostThere": "Almost there",
+      "youReAllSet": "You're all set",
+      "somethingCouldNotBeDownloaded": "Something could not be downloaded. You can try again now, or later in Config. Seshat Studio works without it.",
+      "everythingYouChoseIsReady": "Everything you chose is ready. You can change any of it later in Config.",
+      "tryingAgain": "Trying again",
+      "tryAgain": "Try again",
+      "openSeshatos": "Open Seshat Studio",
+      "downloadAndContinue": "Download and continue ({{size}})",
+      "allAtOnce": "Everything downloads at the same time, so it takes as long as the biggest one.",
+      "fewMinutes": "This takes a few minutes, depending on your connection.",
+      "leaveOpen": "You can leave this window open."
+    },
+    "componentCards": {
+      "titleTitle": "Smart titles",
+      "titleTagline": "Names your conversations for you, with a small model that runs beside the answer.",
+      "speechTitle": "Voice dictation",
+      "speechTagline": "Turns your voice into text on this computer, in about a hundred languages.",
+      "ocrTitle": "Scanned documents",
+      "ocrTagline": "Reads scanned PDFs and photos of documents on this computer, so you can search them and ask questions about them."
+    }
+  },
+  "onboarding": {
+    "accentSwatches": {
+      "accentColor": "Accent color"
+    },
+    "appearanceIntro": {
+      "seshat": "Seshat",
+      "os": " Studio",
+      "welcomeToSeshatos": "Welcome to Seshat Studio",
+      "anAiWorkspaceForResearch": "An AI workspace for research, creation and automation.",
+      "chooseYourAppearance": "Choose your appearance",
+      "pickAThemeThatSuits": "Pick a theme that suits you. You can change it later in Settings.",
+      "theme": "Theme",
+      "accentColor": "Accent color",
+      "continue": "Continue",
+      "hintDark": "The default theme: warm grey, orange",
+      "hintOneDark": "Cool slate, the editor classic",
+      "hintLapis": "Night blue, gold",
+      "hintSeshatDark": "Warm grey, orange",
+      "hintForest": "Light, calm, green",
+      "hintMist": "The default light theme: soft grey, near white",
+      "hintCarbon": "Black, quiet",
+      "hintDusk": "A warm evening glow",
+      "hintShine": "Light and warm"
+    },
+    "introSteps": {
+      "steps": "Steps"
+    }
+  },
+  "whatsnew": {
+    "visuals": {
+      "downloadingPaperasse": "Downloading paperasse",
+      "downloadingTheSkills1Of": "Downloading the skills (1 of 2)",
+      "ro6221Mib": "RO 62% · 2.1 MiB/s",
+      "paperasseIsReady": "paperasse is ready",
+      "theInstallationIsDone": "The installation is done.",
+      "theAgentHasFinished": "The agent has finished",
+      "gradientDescentIllustration": "Gradient descent illustration",
+      "installingStrixFailed": "Installing strix failed",
+      "dockerIsNotRunning": "Docker is not running.",
+      "yourAiWorkspace": "Your AI Workspace",
+      "workingOn": "working on",
+      "askAnything": "Ask anything...",
+      "appearance": "Appearance",
+      "startSession": "Start session"
+    },
+    "release": {
+      "headline": "From a new look to answers that draw"
+    },
+    "highlights": {
+      "look": {
+        "title": "Pick your look on the first launch",
+        "text": "Fourteen themes and an accent colour, and a one-click switch between your dark and light theme. The same choices stay in Settings."
+      },
+      "tasks": {
+        "title": "Downloads and installs go on in the background",
+        "text": "Leave the page, even close the window: a card above the Store follows each task, with a number to click when there are several."
+      },
+      "bell": {
+        "title": "A bell that keeps you informed",
+        "text": "What finished, what failed and what the agent just did, kept in one place. You choose what to be told about, and when."
+      },
+      "home": {
+        "title": "A fuller start page",
+        "text": "Five ways to begin, with the input docked at the bottom like in a conversation."
+      },
+      "settings": {
+        "title": "One Settings, one look",
+        "text": "Every page shares the same header, cards and controls, so what you look for is where you expect it."
+      },
+      "projects": {
+        "title": "Projects you can read and ask about",
+        "text": "Browse the files of a folder, read them, and start a conversation from the project with its context."
+      },
+      "genui": {
+        "title": "Answers that draw",
+        "text": "Forms, quizzes, flashcards, diagrams, posters, graphs with sliders, tables to fill in and drafts for your mail app: the agent shows instead of describing."
+      },
+      "pages": {
+        "title": "Web pages open live beside the chat",
+        "text": "A page the agent builds opens next to the conversation and works offline with the usual libraries. It reports its own errors, and one button opens it in your browser."
+      },
+      "language": {
+        "title": "Seshat Studio speaks French",
+        "text": "The whole interface, its dialogs and the Windows installer follow your language: English or French."
+      },
+      "skills": {
+        "title": "Skills from a catalog",
+        "text": "Install them with the progress shown, read their files like a project, and add skills that need a fix or a Python of their own: Seshat Studio prepares them."
+      },
+      "changes": {
+        "title": "Follow the pull requests the agent opens",
+        "text": "The Changes card lists the pull requests the agent opened, shows their checks, and merges them when you say so."
+      },
+      "usage": {
+        "title": "Your token use, and a safer shell",
+        "text": "Account shows the tokens you use, day by day, and the agent's commands can run in a sandbox on Windows."
+      }
+    },
+    "whatsNewHost": {
+      "close": "Close",
+      "changes": "Changes",
+      "back": "Back",
+      "next": "Next",
+      "gotIt": "Got it",
+      "title": "What's new in Seshat Studio {{version}}",
+      "newIn": "New in {{version}}"
+    }
+  },
+  "auth": {
+    "deviceLoginPanel": {
+      "contactingYourOrganization": "Contacting your organization...",
+      "cancel": "Cancel",
+      "tryAgain": "Try again",
+      "back": "Back",
+      "yourBrowserOpenedAPage": "Your browser opened a page of your organization. Check that this code is the one shown there, then approve.",
+      "signInCode": "Sign-in code",
+      "waitingForYourApproval": "Waiting for your approval",
+      "openThePageAgain": "Open the page again"
+    }
+  },
+  "brand": {
+    "seshatLogo": {
+      "seshatos": "Seshat Studio"
+    }
+  },
+  "pages": {
+    "teams": {
+      "title": "Teams",
+      "subtitle": "Agents that work together, each with its own name, skills and limits, and who reports to whom.",
+      "newTeam": "New team",
+      "editTeam": "Edit the team",
+      "name": "Name",
+      "project": "Project",
+      "noProject": "No project",
+      "noProjectHint": "A team of no project works in the project of the conversation that starts it; each member may have its own place later.",
+      "projectHint": "The team works in this project's folder.",
+      "newProject": "Add a project from a folder",
+      "description": "What it is for",
+      "create": "Create",
+      "cancel": "Cancel",
+      "save": "Save",
+      "delete": "Delete the team",
+      "confirmDelete": "Delete the team {{name}} and its roles?",
+      "loading": "Reading the teams…",
+      "unread": "The teams could not be read:",
+      "retry": "Try again",
+      "missing": "This team does not exist.",
+      "empty": "No team yet. A team is a group of agents with a name each, who may report to one another.",
+      "noMatch": "No team matches.",
+      "search": "Search teams by name, description or member",
+      "sortBy": "Sort by",
+      "layout": "Layout",
+      "open": "Open",
+      "noMembers": "No member yet",
+      "noMembersYet": "No member yet. Add one from a template or from nothing, then draw who reports to whom.",
+      "addMember": "Add a member",
+      "ofProject": "Teams of this project",
+      "noneInProject": "No team works in this project yet.",
+      "openTeams": "Open the teams",
+      "filter": {
+        "all": "All teams",
+        "linked": "With a project",
+        "free": "No project"
+      },
+      "sort": {
+        "name": "Name",
+        "members": "Members"
+      },
+      "layouts": {
+        "grid": "Cards",
+        "list": "List"
+      },
+      "journal": {
+        "title": "Journal",
+        "empty": "Nothing yet. Write to a member to start.",
+        "you": "You",
+        "everyone": "The whole team",
+        "to": "To",
+        "placeholder": "Your message…",
+        "send": "Send",
+        "needsProject": "Link the team to a project to write to it.",
+        "state": {
+          "working": "working",
+          "queued": "waiting",
+          "retrying": "retrying"
+        },
+        "kind": {
+          "report": "report",
+          "question": "question",
+          "blocker": "blocker",
+          "decision": "decision",
+          "meeting_invite": "meeting"
+        },
+        "reply": "Reply to {{name}}",
+        "ask": {
+          "approve": "Approve",
+          "refuse": "Refuse",
+          "approved": "Approved",
+          "refused": "Refused",
+          "used": "Approved and run"
+        }
+      },
+      "meetings": {
+        "title": "Meetings",
+        "empty": "No meeting yet. Ask the lead to hold one.",
+        "open": "open",
+        "closed": "closed",
+        "said_one": "1 contribution",
+        "said_other": "{{count}} contributions",
+        "agenda": "Agenda",
+        "minutes": "Minutes by {{name}}",
+        "decision": "Decision",
+        "see": "See the meeting"
+      },
+      "conversation": {
+        "open": "See its conversation",
+        "back": "Back to the member",
+        "empty": "Nothing yet: this member has not worked for the team.",
+        "woken_one": "Woken by a message",
+        "woken_other": "Woken by {{count}} messages"
+      },
+      "model": {
+        "default": "Default model",
+        "of": "Models of {{name}}",
+        "noProvider": "No provider is set up",
+        "search": "Search a model",
+        "use": "Use “{{name}}”",
+        "unlisted": "not listed",
+        "loading": "Reading the models…"
+      },
+      "panel": {
+        "who": "Identity",
+        "work": "How it works",
+        "access": "What it may use"
+      },
+      "playbooks": {
+        "title": "Playbooks",
+        "empty": "No playbook yet: a playbook is steps your team follows in order, with your approval where you want it.",
+        "new": "New playbook",
+        "run": "Run",
+        "edit": "Edit",
+        "delete": "Delete",
+        "confirmDelete": "Click again to delete it (its runs stay)",
+        "request": "What should the team do?",
+        "start": "Start",
+        "cancel": "Cancel",
+        "gate": "Your approval",
+        "see": "See the run",
+        "working": "A step is running…",
+        "stop": "Stop the run",
+        "approve": "Approve",
+        "sendBack": "Send back",
+        "refuse": "Refuse",
+        "why": "Why? The step it goes back to is told your words.",
+        "redo": "Do it again",
+        "skip": "Take it as done",
+        "round_one": "round {{count}}",
+        "round_other": "round {{count}}",
+        "state": {
+          "running": "running",
+          "waiting": "waits for you",
+          "done": "done",
+          "failed": "failed",
+          "stopped": "stopped"
+        },
+        "name": "Name",
+        "description": "What it is for (optional)",
+        "roleStep": "Role",
+        "role": "Role",
+        "instruction": "What this role does in this step",
+        "once": "Not twice: it has effects (a commit, a message) not to repeat after a restart",
+        "question": "What you are asked here",
+        "backTo": "Sent back, it returns to",
+        "ends": "nothing: the run ends",
+        "up": "Move up",
+        "down": "Move down",
+        "removeStep": "Remove the step",
+        "addRole": "A role's step",
+        "addGate": "Your approval",
+        "save": "Save",
+        "problem": {
+          "name": "It needs a name.",
+          "id": "Its name gives no usable id.",
+          "noSteps": "It needs a step.",
+          "tooManySteps": "At most 20 steps.",
+          "sameStep": "Two steps have the same id.",
+          "stepId": "A step's id is not plain.",
+          "text": "Every step needs its text (2,000 characters at most).",
+          "role": "A step names a role the team no longer has.",
+          "backTo": "An approval may only send back to an earlier step."
+        }
+      }
+    },
+    "projects": {
+      "detail": {
+        "index": {
+          "projectNotFound": "Project not found",
+          "itMayHaveBeenRemoved": "It may have been removed.",
+          "backToProjects": "Back to Projects",
+          "project": "Project",
+          "comingBackSoon": "Coming back soon",
+          "chooseAFileToRead": "Choose a file to read",
+          "markdownCodeNotebooksTablesAnd": "Markdown, code, notebooks, tables and pictures are shown here. Nothing in this view changes a file.",
+          "projectFiles": "Project files"
+        },
+        "checksCard": {
+          "title": "Checks",
+          "loading": "Reading the checks...",
+          "foundIntro": "Found in the project's files. The agent runs them to know whether the work is done, once you confirm them.",
+          "nothingFound": "Nothing found in the project's files. Add the commands the agent should run to test the work.",
+          "noneChosen": "No checks: the agent runs none.",
+          "confirm": "Confirm",
+          "edit": "Edit",
+          "add": "Add a check",
+          "remove": "Remove",
+          "name": "Name",
+          "command": "Command",
+          "save": "Save",
+          "cancel": "Cancel",
+          "lastRun": "Last run, in {{title}}",
+          "passed": "passed, {{duration}}",
+          "failed": "failed (exit {{code}})",
+          "timedOut": "timed out",
+          "couldNotRun": "could not run"
+        },
+        "infoColumn": {
+          "projectInfo": "Project info",
+          "path": "Path",
+          "copyThePath": "Copy the path",
+          "files": "Files",
+          "lastActive": "Last active",
+          "noActivityYet": "No activity yet",
+          "created": "Created",
+          "size": "Size",
+          "recentFiles": "Recent files",
+          "readingTheFolder": "Reading the folder...",
+          "noFilesYet": "No files yet.",
+          "projectTools": "Project tools",
+          "openInVsCode": "Open in VS Code",
+          "openFolder": "Open folder"
+        },
+        "notesTab": {
+          "notes": "Notes",
+          "newNote": "New note",
+          "noNotesYetWriteThe": "No notes yet. Write the first one on the right.",
+          "justNow": "just now",
+          "title": "Title",
+          "titleOfTheNote": "Title of the note",
+          "view": "View",
+          "preview": "Preview",
+          "write": "Write",
+          "cancel": "Cancel",
+          "delete": "Delete",
+          "deleteTheNote": "Delete the note",
+          "nothingToShowYet": "Nothing to show yet.",
+          "writeANoteInMarkdown": "Write a note in Markdown: what the project is for, decisions, things to remember...",
+          "writeInMarkdown": "Write in Markdown...",
+          "textOfTheNote": "Text of the note"
+        },
+        "brief": {
+          "title": "Project brief",
+          "edit": "Edit",
+          "write": "Write",
+          "restore": "Restore the previous text",
+          "placeholder": "What is this project for? The problem it answers, for whom, what is in and what is out, how success is told.",
+          "empty": "Nothing written yet. Say what this project is for: the problem it answers, for whom, what is in and what is out, how success is told. You can write it here, or talk it through with the agent in a conversation."
+        },
+        "method": {
+          "title": "Working method",
+          "hint": "Advice given to the agent on how to work with the board: habits, not rules.",
+          "show": "Read it",
+          "hide": "Hide"
+        },
+        "overviewTab": {
+          "askAboutThisProject": "Ask about this project",
+          "askAboutThisProject2": "Ask about this project...",
+          "about": "About",
+          "edit": "Edit",
+          "whatYouAsked": "What you asked",
+          "viewAll": "View all",
+          "nothingYetWhatYouAsk": "Nothing yet. What you ask about this project, and the answers, will be listed here.",
+          "working": "Working",
+          "viewAllTotal": "View all {{total}}"
+        },
+        "projectHeader": {
+          "unpinTheProject": "Unpin the project",
+          "pinTheProject": "Pin the project",
+          "unpin": "Unpin",
+          "pinToTheTopOf": "Pin to the top of the list",
+          "openInVsCode": "Open in VS Code",
+          "moreWaysToOpenThe": "More ways to open the project",
+          "openFolder": "Open folder",
+          "copyThePath": "Copy the path",
+          "projectSettings": "Project settings",
+          "actionsOfTheProject": "Actions of the project",
+          "newChatInThisProject": "New chat in this project"
+        },
+        "sessionsTab": {
+          "newChatInThisProject": "New chat in this project",
+          "noConversationsYet": "No conversations yet",
+          "startAChatInThis": "Start a chat in this project and it will show up here.",
+          "nameOfTheConversation": "Name of the conversation",
+          "cancel": "Cancel",
+          "delete": "Delete",
+          "renameTheConversation": "Rename the conversation",
+          "deleteTheConversation": "Delete the conversation",
+          "conversations_one": "{{count}} conversation",
+          "conversations_other": "{{count}} conversations"
+        },
+        "tabOverview": "Overview",
+        "tabFiles": "Files",
+        "tabSessions": "Sessions",
+        "tabNotes": "Notes",
+        "board": {
+          "todo": "To do",
+          "doing": "In progress",
+          "checking": "To check",
+          "done": "Done",
+          "loading": "Reading the board…",
+          "unread": "The board could not be read:",
+          "notRegistered": "Save the project's settings first",
+          "addCard": "Add a card",
+          "cardTitle": "What is to do",
+          "cardMenu": "Card actions",
+          "moveUp": "Move up",
+          "moveDown": "Move down",
+          "moveTo": "Move to “{{column}}”",
+          "delete": "Delete the card",
+          "confirmDelete": "Delete the card “{{title}}”?",
+          "close": "Close",
+          "column": "Column",
+          "text": "Description",
+          "textHint": "What is to do, and when it is done",
+          "link": "Link",
+          "openLink": "Open the link",
+          "history": "History",
+          "addedByYou": "Added to {{to}} by you",
+          "addedByAgent": "Added to {{to}} by the agent",
+          "movedByYou": "{{from}} → {{to}}, by you",
+          "movedByAgent": "{{from}} → {{to}}, by the agent",
+          "all": "All",
+          "addMilestone": "Add a milestone",
+          "milestoneTitle": "What is to be reached",
+          "milestone": "Milestone",
+          "noMilestone": "None",
+          "milestoneMenu": "Milestone menu",
+          "editMilestone": "Edit the milestone",
+          "milestoneText": "When it is reached",
+          "markReached": "Mark as reached",
+          "reopen": "Reopen",
+          "reachedOn": "Reached on {{date}}",
+          "reached": "Reached",
+          "progress": "{{done}} of {{all}} cards done",
+          "noCards": "No card yet",
+          "deleteMilestone": "Delete the milestone",
+          "confirmDeleteMilestone": "Delete the milestone “{{title}}”? Its cards stay, without it.",
+          "viewTimeline": "Timeline",
+          "viewCards": "Cards",
+          "viewCalendar": "Calendar",
+          "views": "View of the milestones",
+          "noMilestones": "No milestone yet",
+          "milestonesCount_one": "{{count}} milestone, {{underway}} in progress",
+          "milestonesCount_other": "{{count}} milestones, {{underway}} in progress",
+          "noDates": "No milestone has a day yet. Give one its days in its panel.",
+          "noDay": "No day set",
+          "noDayZone": "No day",
+          "noMilestoneGroup": "No milestone",
+          "cardsCount_one": "{{count}} card",
+          "cardsCount_other": "{{count}} cards",
+          "stateReached": "Reached",
+          "stateDoing": "In progress",
+          "stateIdle": "Not started",
+          "previousMonth": "Previous month",
+          "nextMonth": "Next month",
+          "startMark": "{{title}}: begins",
+          "dueMark": "{{title}}: due",
+          "bothMark": "{{title}}: begins and is due",
+          "startsOn": "Begins",
+          "dueOn": "Due",
+          "backToBoard": "Back to the milestones",
+          "addedByAgentMark": "Added by the agent"
+        },
+        "tabBoard": "Board",
+        "team": {
+          "newRole": "New role",
+          "blank": "Blank role",
+          "newName": "New agent",
+          "empty": "No role yet. A role is an agent of the team: its name, what it is for, the skills it may use.",
+          "loading": "Reading the team…",
+          "unread": "The team could not be read:",
+          "noTitle": "No title",
+          "skillCount_one": "{{count}} skill",
+          "skillCount_other": "{{count}} skills",
+          "confirmDelete": "Delete the role {{name}}?",
+          "delete": "Delete the role",
+          "close": "Close",
+          "name": "Name",
+          "title": "Title",
+          "identity": "Identity",
+          "modeLabel": "Works",
+          "mode": {
+            "autonomous": "Autonomous",
+            "smart": "Smart",
+            "read_only": "Read only",
+            "full": "Full access"
+          },
+          "skills": "Skills it may use",
+          "noSkills": "No skill is installed.",
+          "skillsHint": "Only these. A role with none starts none.",
+          "reportsTo": "Reports to",
+          "reportsToNone": "No one (head of the team)",
+          "model": "Model",
+          "tools": "Tools it may call",
+          "toolsHint": "Names separated by commas. Empty: every tool.",
+          "disallowedTools": "Tools it may not call",
+          "mcpServers": "MCP servers",
+          "mcpHint": "Only these. A role with none uses none.",
+          "noMcp": "No MCP server is set up.",
+          "maxTurns": "Most model calls per turn",
+          "maxTurnsHint": "Empty: the default limit.",
+          "placeLabel": "Works in",
+          "place": {
+            "confined": "The project's folder, confined",
+            "host": "The project's folder, on the machine itself"
+          },
+          "enabled": "Can be started",
+          "save": "Save"
+        },
+        "tabTeam": "Team"
+      },
+      "editProjectDialog": {
+        "editTheProject": "Edit the project",
+        "name": "Name",
+        "whatThisProjectIsFor": "What this project is for",
+        "takenFromTheReadmeOf": "Taken from the README of the folder. Change it if it is not right.",
+        "tags": "Tags",
+        "dataAnalysisMarket": "data, analysis, market",
+        "colour": "Colour",
+        "colourOfTheProject": "Colour of the project",
+        "cancel": "Cancel",
+        "save": "Save",
+        "description": "Description"
+      },
+      "index": {
+        "projects": "Projects",
+        "openOrganizeAndWorkWith": "Open, organize and work with your local projects. Start a session, explore files, or continue where you left off.",
+        "newProject": "New project",
+        "searchProjectsByNameFolder": "Search projects by name, folder, description or tag...",
+        "searchProjects": "Search projects",
+        "view": "View",
+        "gridView": "Grid view",
+        "listView": "List view",
+        "sortProjects": "Sort projects",
+        "show": "Show",
+        "noProjectsYet": "No projects yet",
+        "noProjectsHere": "No projects here",
+        "addAFolderOrPick": "Add a folder, or pick one from the composer next time you start a chat.",
+        "tryADifferentSearch": "Try a different search.",
+        "nothingInThisTabYet": "Nothing in this tab yet.",
+        "removeTheProject": "Remove the project",
+        "remove": "Remove",
+        "removeMessage": "{{name}} is taken off this list. The folder and its files are not touched."
+      },
+      "projectCard": {
+        "aConversationOfThisProject": "A conversation of this project is writing an answer",
+        "working": "Working",
+        "noDescriptionYet": "No description yet.",
+        "noActivityYet": "No activity yet",
+        "startSession": "Start session",
+        "moreWaysToStart": "More ways to start",
+        "newChatInThisProject": "New chat in this project",
+        "continueTheLastConversation": "Continue the last conversation",
+        "moreWaysToStartA": "More ways to start a session",
+        "openFolder": "Open folder",
+        "editDetails": "Edit details",
+        "unpin": "Unpin",
+        "pinTop": "Pin to the top",
+        "openFolderItem": "Open folder",
+        "restore": "Restore from the archive",
+        "archive": "Archive",
+        "removeFromList": "Remove from the list",
+        "openProject": "Open {{name}}",
+        "actionsOf": "Actions of {{name}}",
+        "lastActive": "Last active {{when}}",
+        "openFolderOf": "Open the folder of {{name}}"
+      },
+      "projectRow": {
+        "noActivityYet": "No activity yet",
+        "startSession": "Start session",
+        "openFolder": "Open folder",
+        "active": "Active {{when}}"
+      }
+    },
+    "home": {
+      "summarizeAFile": "Summarize a file",
+      "analyzeData": "Analyze data",
+      "searchTheWeb": "Search the web",
+      "brainstormIdeas": "Brainstorm ideas",
+      "writeCode": "Write code",
+      "loadingModels": "Loading models...",
+      "noModelIsAvailableYet": "No model is available yet.",
+      "creatingConversation": "Creating conversation...",
+      "askAnything": "Ask anything..."
+    },
+    "homeStage": {
+      "yourAiWorkspace": "Your AI Workspace",
+      "workingOn": "working on",
+      "researchCreateAnalyzeAndAutomate": "Research, create, analyze and automate with AI, all in one workspace.",
+      "whatSetsSeshatosApart": "What sets Seshat Studio apart",
+      "thePowerOfSeshat": "The power of Seshat",
+      "os": " Studio",
+      "aUnifiedEnvironmentForKnowledge": "A unified environment for knowledge, documents, AI agents and automation.",
+      "chatTitle": "Chat",
+      "chatText": "Ask, analyze and solve complex problems.",
+      "filesTitle": "Work with files",
+      "filesText": "Summarize, extract and transform your documents.",
+      "dataTitle": "Analyze data",
+      "dataText": "Explore, visualize and draw insights from your data.",
+      "webTitle": "Search the web",
+      "webText": "Get up-to-date information from reliable sources.",
+      "codeTitle": "Write code",
+      "codeText": "Generate, explain and improve code in any language.",
+      "privateTitle": "Private & Local",
+      "privateText": "Your data stays with you.",
+      "modularTitle": "Modular",
+      "modularText": "Extend with skills and plugins.",
+      "openTitle": "Open & Flexible",
+      "openText": "Use the models and tools of your choice.",
+      "whatAreWe": "What are we",
+      "questionMark": "?",
+      "starts": {
+        "code": {
+          "label": "Write code",
+          "prompt": "Write code that "
+        },
+        "data": {
+          "label": "Analyze data",
+          "prompt": "Analyze the data in "
+        },
+        "research": {
+          "label": "Research",
+          "prompt": "Research "
+        },
+        "files": {
+          "label": "Work with files",
+          "prompt": "Help me with the file "
+        }
+      }
+    },
+    "welcome": {
+      "seshat": "Seshat",
+      "os": " Studio",
+      "letSGetYouStarted": "Let's get you started",
+      "workOnThisComputerRight": "Work on this computer right away, or bring your account.",
+      "startingYourWorkspace": "Starting your workspace...",
+      "continueOnThisComputer": "Continue on this computer",
+      "noAccountNeededYourChats": "No account needed. Your chats, files and memory stay here.",
+      "logIn": "Log in",
+      "approveACodeInYour": "Approve a code in your browser. No password is typed here.",
+      "createAnAccount": "Create an account",
+      "syncYourWorkspaceAcrossDevices": "Sync your workspace across devices.",
+      "cloudAccountsArenTAvailable": "Cloud accounts aren't available in this build yet. Use \"Continue on this computer\" for now.",
+      "contactUsForEnterpriseUse": "Contact us for enterprise use"
+    }
+  },
+  "app": {
+    "startingSeshatos": "Starting Seshat Studio",
+    "seshatosCouldNotStartIts": "Seshat Studio could not start its local engine.",
+    "tryAgain": "Try again"
+  }
+}

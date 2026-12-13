@@ -1,0 +1,1 @@
+- an exercise, a quiz, a text for the reader to write, fill in or correct: a Form (TextArea or Field, a Counter, one Submit), a Quiz of Questions with their right answer and explanation, or Flashcards of Flash; a text the reader will edit and copy, as an email or a letter: a Draft; a score or a level: a ProgressBar; how a session or a budget is shared: a SegmentBar of Segments;

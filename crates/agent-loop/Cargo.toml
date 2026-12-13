@@ -1,0 +1,42 @@
+[package]
+name = "seshat-agent-loop"
+description = "The agent loop of the Seshat agent library: a model, tools and limits, streamed as events."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[dependencies]
+seshat-core-types.workspace = true
+seshat-model-api.workspace = true
+seshat-agent-tools.workspace = true
+serde_json.workspace = true
+# 6.1: sessions are serializable, for the stores that write them.
+serde.workspace = true
+futures-core.workspace = true
+# `std` for running read-only tool calls side by side, in order.
+futures-util = { workspace = true, features = ["std"] }
+# `sync` for the channel approver.
+tokio = { workspace = true, features = ["sync"] }
+tokio-util.workspace = true
+tracing.workspace = true
+# The person at the other end of a run: questions of the model and approvals of calls.
+seshat-core-human.workspace = true
+
+[dev-dependencies]
+schemars.workspace = true
+tokio = { workspace = true, features = ["rt", "rt-multi-thread", "test-util", "signal"] }
+# For the examples: real providers, the file and search tools, memory figures.
+seshat-model-api = { workspace = true, features = ["openai", "anthropic"] }
+seshat-agent-tools.workspace = true
+seshat-tools-files = { workspace = true, features = ["search"] }
+seshat-tools-process.workspace = true
+seshat-tools-work.workspace = true
+memory-stats.workspace = true
+tracing-subscriber.workspace = true
+tempfile.workspace = true
+
+[lints]
+workspace = true

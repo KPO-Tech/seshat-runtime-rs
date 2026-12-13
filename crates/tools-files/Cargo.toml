@@ -1,0 +1,41 @@
+[package]
+name = "seshat-tools-files"
+description = "File tools for the Seshat agent library: read, write, edit, patch, list, glob and grep, confined to the working directory."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[dependencies]
+seshat-core-types.workspace = true
+seshat-agent-tools.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+schemars.workspace = true
+futures-util = { workspace = true, features = ["std"] }
+tokio = { workspace = true, features = ["rt", "sync", "time"] }
+tokio-util.workspace = true
+ignore.workspace = true
+globset.workspace = true
+base64.workspace = true
+zip.workspace = true
+roxmltree.workspace = true
+regex = { workspace = true, optional = true }
+lopdf = { workspace = true, optional = true }
+pdf-extract = { workspace = true, optional = true }
+pdf-inspector = { workspace = true, optional = true }
+
+[features]
+# read_file reads PDF files: Markdown from pdf-inspector, the text layer of scanned pages from pdf-extract.
+pdf = ["dep:lopdf", "dep:pdf-extract", "dep:pdf-inspector"]
+# The grep tool (`fs::Grep`): a regex over the files of the working directory.
+search = ["dep:regex"]
+
+[dev-dependencies]
+tokio = { workspace = true, features = ["rt", "rt-multi-thread", "macros", "test-util"] }
+tempfile.workspace = true
+
+[lints]
+workspace = true

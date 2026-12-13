@@ -1,0 +1,46 @@
+[package]
+name = "seshat-web-fetch"
+description = "Web tools for the Seshat agent library: web_fetch and web_search, through the egress policy."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[dependencies]
+# Feature `pdf`: a PDF on the web read as `read_file` reads one.
+seshat-tools-files = { workspace = true, optional = true }
+seshat-core-types.workspace = true
+# 14.10a8: the person is asked before an action with an effect outside the browser (`Human`, `Ask::Approval`).
+seshat-core-human.workspace = true
+seshat-agent-tools.workspace = true
+seshat-tools-process.workspace = true
+seshat-core-egress.workspace = true
+# Header types, URLs and the response body read in chunks; the client itself comes from seshat-core-egress.
+reqwest.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+schemars.workspace = true
+# HTML to Markdown.
+htmd.workspace = true
+# 21.1: the keyless engines' result pages, read with CSS selectors.
+tl.workspace = true
+# 14.8d1: `rt` to read a PDF off the async threads (`spawn_blocking`).
+tokio = { workspace = true, features = ["time", "rt"] }
+# 14.8c1: the HTTP Basic login of a SearXNG instance deployed behind one.
+base64.workspace = true
+# 14.10j2: Stack Exchange compresses every answer, asked or not (already in the tree: seshat-model-catalog uses it).
+flate2.workspace = true
+# 14.10j2: the keyless sources asked at once (`join_all`); with `sink` for the browser's connection.
+futures-util = { workspace = true, features = ["std"] }
+
+[features]
+# 14.8d1: a PDF on the web, read as `read_file` reads one.
+pdf = ["dep:seshat-tools-files", "seshat-tools-files/pdf"]
+
+[dev-dependencies]
+tokio = { workspace = true, features = ["rt", "macros", "net", "io-util", "test-util"] }
+
+[lints]
+workspace = true

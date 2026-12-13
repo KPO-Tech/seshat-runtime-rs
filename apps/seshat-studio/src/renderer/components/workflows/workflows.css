@@ -1,0 +1,43 @@
+/* The canvas of a workflow (14.20e3): React Flow's controls follow the app's theme instead of its own light one. */
+.seshat-flow .react-flow,
+.seshat-flow .react-flow.dark,
+.seshat-flow .react-flow.light {
+  --xy-background-color: transparent;
+  --xy-background-color-default: transparent;
+  /* The page's own background shows through: the canvas is a part of the page, not a dark box in it. */
+  background: transparent;
+}
+
+.seshat-flow .react-flow__controls {
+  box-shadow: none;
+  border: 1px solid var(--border-soft);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.seshat-flow .react-flow__controls-button {
+  background: var(--surface-panel);
+  border-bottom: 1px solid var(--border-soft);
+  color: var(--text-primary);
+  fill: var(--text-primary);
+}
+
+.seshat-flow .react-flow__controls-button:hover {
+  background: var(--surface-hover);
+}
+
+.seshat-flow .react-flow__attribution {
+  background: transparent;
+  color: var(--text-faint);
+}
+
+.seshat-flow .react-flow__attribution a {
+  color: var(--text-faint);
+}
+
+.seshat-flow .react-flow__node {
+  /* A node is a card of ours: the library draws no frame of its own around it. */
+  background: transparent;
+  border: 0;
+  padding: 0;
+}

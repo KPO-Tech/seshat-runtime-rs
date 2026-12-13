@@ -1,0 +1,41 @@
+
+== photosynthèse définition simple
+   FAILED in 367 ms: the keyless sources found nothing relevant for “photosynthèse définition simple” (DuckDuckGo blocked the request (DuckDuckGo answered a challenge page (captcha or rate limit)), left out for an hour; Mojeek blocked the request (Mojeek answered a challenge page (captcha or rate limit)), left out for an hour; Stack Overflow and Hacker News were not asked: the question names no code and no news; 11 results talked about another subject and were dropped)
+
+== prix immobilier Abidjan 2026
+   FAILED in 276 ms: the keyless sources found nothing relevant for “prix immobilier Abidjan 2026” (DuckDuckGo is resting: DuckDuckGo answered a challenge page (captcha or rate limit); Mojeek is resting: Mojeek answered a challenge page (captcha or rate limit); 10 results talked about another subject and were dropped)
+
+== reqwest rust per-request timeout
+   8 hits in 566 ms, dropped 5, insufficient true
+   [EngineReport { engine: "bing", family: Some("Bing's index"), outcome: Answered, results: 10 }]
+   [EngineReport { engine: "wikipedia", family: Some("Wikipedia"), outcome: NoResults, results: 0 }]
+   [EngineReport { engine: "stackexchange", family: Some("Stack Exchange"), outcome: Answered, results: 10 }]
+   [EngineReport { engine: "hackernews", family: Some("Hacker News"), outcome: Answered, results: 1 }]
+   [EngineReport { engine: "duckduckgo", family: Some("Bing's index"), outcome: Rested, results: 0 }]
+   [EngineReport { engine: "mojeek", family: Some("Mojeek's index"), outcome: Rested, results: 0 }]
+   note: DuckDuckGo is resting: DuckDuckGo answered a challenge page (captcha or rate limit)
+   note: Mojeek is resting: Mojeek answered a challenge page (captcha or rate limit)
+   1. stackoverflow.comhttps://stackoverflow.com › questions | https://stackoverflow.com/questions/76196208/rust-request-with-timeout
+      score 1.00, from [HitSource { engine: "bing", rank: 1 }]
+      multithreading - Rust request with timeout - Stack OverflowMay 7, 2023&nbsp;&#0183;&#32;There's no need to use this for the above situation 
+   2. webscraping.aihttps://webscraping.ai › blog › rust-reqwest-guide | https://webscraping.ai/blog/rust-reqwest-guide
+      score 0.98, from [HitSource { engine: "bing", rank: 2 }]
+      Rust Reqwest Guide: Requests, JSON, Timeouts, RetriesJul 28, 2026&nbsp;&#0183;&#32;Practical reqwest tutorial for Rust: async and blocking c
+   3. docs.rshttps://docs.rs › reqwest › latest › reqwest › struct.ClientBuilder.html | https://docs.rs/reqwest/latest/reqwest/struct.ClientBuilder.html
+      score 0.97, from [HitSource { engine: "bing", rank: 3 }]
+      ClientBuilder in reqwest - Rust - Docs.rsSource pub fn timeout (self, timeout: Duration) -&gt; ClientBuilder Enables a total request timeout
+   4. reintech.iohttps://reintech.io › blog › reqwest-tutorial-http-client-best-practices-rust | https://reintech.io/blog/reqwest-tutorial-http-client-best-practices-rust
+      score 0.92, from [HitSource { engine: "bing", rank: 6 }]
+      reqwest Tutorial: HTTP Client Best Practices in RustMar 23, 2026&nbsp;&#0183;&#32;This tutorial walks you through practical patterns for usi
+   5. codeguides.iohttps://rust.codeguides.io › http-networking › http-clients-reqwest | https://rust.codeguides.io/http-networking/http-clients-reqwest/
+      score 0.90, from [HitSource { engine: "bing", rank: 8 }]
+      HTTP Clients (reqwest) - Rust SME CookbookJul 16, 2026&nbsp;&#0183;&#32;Make HTTP requests in Rust using the reqwest client. Learn to handle
+   6. rust-lang.orghttps://users.rust-lang.org › force-http-request-to-wait-until-there-is-a-response | https://users.rust-lang.org/t/force-http-request-to-wait-until-there-is-a-response/112128
+      score 0.88, from [HitSource { engine: "bing", rank: 9 }]
+      Force HTTP request to wait until there is a responseMay 29, 2024&nbsp;&#0183;&#32;I don't know how to fix your timeout problem, but you need
+   7. github.comhttps://github.com › seanmonstar › reqwest › issues | https://github.com/seanmonstar/reqwest/issues/1215
+      score 0.87, from [HitSource { engine: "bing", rank: 10 }]
+      POST throws timeout error, even though it gets response #1215Mar 11, 2021&nbsp;&#0183;&#32;The reqwest::blocking client actually spawns a th
+   8. OkHttp Per Request Timeout Settting? | https://stackoverflow.com/questions/48985213/okhttp-per-request-timeout-settting
+      score 0.70, from [HitSource { engine: "stackexchange", rank: 1 }]
+      A Stack Overflow question, answered, score 2; tags: java, okhttp.

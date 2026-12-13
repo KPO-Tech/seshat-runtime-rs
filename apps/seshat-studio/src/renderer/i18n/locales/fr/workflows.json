@@ -1,0 +1,135 @@
+{
+  "page": {
+    "title": "Workflows",
+    "loading": "Chargement des workflows...",
+    "error": "Les workflows n'ont pas pu être lus.",
+    "retry": "Réessayer",
+    "empty": "Aucun workflow n'est installé.",
+    "steps_one": "{{count}} étape",
+    "steps_other": "{{count}} étapes",
+    "subtitle": "Comment une demande va d'une idée à un changement relu.",
+    "open": "Ouvrir",
+    "search": "Rechercher un workflow par nom, description ou étape",
+    "filter": {
+      "all": "Tous les workflows",
+      "pull_request": "Ouvre une pull request",
+      "in_place": "Travaille sur place"
+    },
+    "badge": {
+      "pull_request": "Pull request",
+      "in_place": "Sur place"
+    },
+    "sortBy": "Trier par",
+    "sort": {
+      "name": "Nom",
+      "steps": "Étapes"
+    },
+    "layout": "Affichage",
+    "layouts": {
+      "grid": "Grille",
+      "list": "Liste"
+    },
+    "rounds_one": "{{count}} tour de relecture",
+    "rounds_other": "jusqu'à {{count}} tours de relecture",
+    "noMatch": "Aucun workflow ne correspond à votre recherche."
+  },
+  "canvas": {
+    "horizontal": "Horizontal",
+    "vertical": "Vertical",
+    "unlock": "Déplacer les étapes",
+    "lock": "Verrouiller les étapes",
+    "newChat": "Nouvelle conversation",
+    "agentFailed": "La conversation n'a pas pu être ouverte.",
+    "history": "Historique",
+    "agent": "Agent du workflow",
+    "run": "Lancer",
+    "runSoon": "Lancer un workflow d'ici arrive bientôt. Pour l'instant, choisissez-le dans la conversation d'un projet.",
+    "historyEmpty": "Les exécutions de ce workflow seront listées ici.",
+    "soon": "Bientôt",
+    "notFound": "Ce workflow n'existe pas.",
+    "changes": "Changements demandés : retour à la construction (jusqu'à {{count}} fois)",
+    "changesNoLimit": "Changements demandés : retour à la construction"
+  },
+  "gate": {
+    "plan_approval": "Vous approuvez le plan",
+    "push_approval": "Vous décidez du push"
+  },
+  "steps": {
+    "plan": {
+      "name": "Plan",
+      "about": "L'agent lit le projet et écrit un plan. Il ne change rien : vous approuvez d'abord le plan."
+    },
+    "build": {
+      "name": "Construction",
+      "about": "L'agent réalise le plan approuvé, ou la demande, et modifie les fichiers."
+    },
+    "checks": {
+      "name": "Vérifications",
+      "about": "L'hôte lance lui-même les vérifications confirmées du projet et garde leurs résultats."
+    },
+    "review": {
+      "name": "Relecture",
+      "about": "Un relecteur qui n'a pas vu la construction lit le changement et donne un verdict."
+    },
+    "pull_request": {
+      "name": "Pull request",
+      "about": "L'hôte valide le changement avec la spec et le journal du run, puis attend : vous décidez de pousser et d'ouvrir la pull request."
+    },
+    "merge": {
+      "name": "Fusion",
+      "about": "La pull request attend que vous la fusionniez, ici ou sur la forge. L'hôte ne fusionne jamais seul."
+    }
+  },
+  "step": {
+    "writes": "Modifie des fichiers",
+    "writesLong": "Elle peut modifier les fichiers du projet.",
+    "readsOnly": "Elle ne modifie aucun fichier."
+  },
+  "access": {
+    "read_only": {
+      "short": "Lecture seule",
+      "long": "Des outils en lecture seule : elle peut lire le projet et rendre son résultat, sans rien changer."
+    },
+    "agent": {
+      "short": "Vos outils",
+      "long": "Vos outils habituels, selon votre mode de permission : ce que vous n'avez pas autorisé vous est demandé d'abord."
+    },
+    "host": {
+      "short": "Sans modèle",
+      "long": "Ni modèle ni outils : l'hôte fait lui-même cette étape."
+    }
+  },
+  "given": {
+    "request": "Votre demande",
+    "plan": "Le plan approuvé",
+    "findings": "Les remarques de la relecture, à partir du deuxième tour",
+    "checks": "Les vérifications du projet et leurs résultats",
+    "verdict": "Le verdict de la relecture",
+    "pull_request": "La pull request ouverte"
+  },
+  "ends": {
+    "plan_submitted": "L'agent soumet un plan ; puis l'exécution attend votre décision.",
+    "turn_ended": "L'agent s'arrête une fois son travail fait.",
+    "checks_run": "Chaque vérification confirmée a été lancée (une vérification non confirmée est sautée, et l'étape le dit).",
+    "verdict_submitted": "Le relecteur rend son verdict : approuver, changements ou bloquer.",
+    "pull_request_opened": "Vous avez accepté le push : la branche est sur le dépôt distant et la pull request est ouverte.",
+    "merged": "La pull request est fusionnée, par vous ici ou sur la forge."
+  },
+  "detail": {
+    "title": "L'étape en détail",
+    "close": "Fermer",
+    "stepNumber": "Étape {{number}}",
+    "runsAs": "Qui l'exécute",
+    "ownAgent": "Votre propre agent et votre modèle, comme pour toute tâche.",
+    "preset": "Le préréglage d'agent « {{name}} ».",
+    "noModel": "L'hôte : aucun modèle n'est appelé.",
+    "tools": "Outils",
+    "ownTools": "Cette étape seule a :",
+    "given": "Ce qu'on lui donne",
+    "ends": "Elle se termine quand",
+    "instruction": "Ce qu'on lui dit",
+    "placeholders": "Les parties entre accolades sont remplies par l'exécution.",
+    "noInstruction": "Rien : l'hôte fait lui-même cette étape.",
+    "prompt": "Le prompt propre du préréglage « {{name}} »"
+  }
+}

@@ -1,0 +1,466 @@
+{
+  "modal": {
+    "title": "Réglages",
+    "close": "Fermer les réglages",
+    "pages": "Pages des réglages"
+  },
+  "groups": {
+    "general": "Général",
+    "aiRuntime": "Moteur d'IA",
+    "capabilities": "Capacités",
+    "workspace": "Espace",
+    "dataPrivacy": "Données et vie privée",
+    "about": "À propos"
+  },
+  "sections": {
+    "account": {
+      "label": "Compte",
+      "description": "Qui vous êtes sur cet appareil."
+    },
+    "languageNotifications": {
+      "label": "Préférences",
+      "description": "La langue de l'interface, les notifications et l'affichage des conversations."
+    },
+    "appearance": {
+      "label": "Apparence",
+      "description": "Thème, couleurs et taille."
+    },
+    "shortcuts": {
+      "label": "Raccourcis",
+      "description": "Touches de navigation rapide."
+    },
+    "providers": {
+      "label": "Fournisseurs",
+      "description": "Les fournisseurs d'IA de vos agents."
+    },
+    "models": {
+      "label": "Modèles",
+      "description": "Défauts, catalogues, moteurs locaux et modèles téléchargés."
+    },
+    "titles": {
+      "label": "Titres",
+      "description": "Nommer les sessions avec un petit modèle local."
+    },
+    "webSearch": {
+      "label": "Recherche web",
+      "description": "Moteurs de recherche et règles web."
+    },
+    "browser": {
+      "label": "Navigateur",
+      "description": "Où tourne le navigateur de l'agent, ce qu'il charge, où vont ses téléchargements."
+    },
+    "documents": {
+      "label": "Documents",
+      "description": "Comment les documents sont lus pour vos agents."
+    },
+    "search": {
+      "label": "Recherche",
+      "description": "Plongements et reclassement pour Knowledge."
+    },
+    "image": {
+      "label": "Images",
+      "description": "Comment l'agent crée des images."
+    },
+    "audio": {
+      "label": "Audio",
+      "description": "Dictée, transcription et voix."
+    },
+    "mcp": {
+      "label": "Serveurs MCP",
+      "description": "Serveurs MCP des agents et outils."
+    },
+    "environment": {
+      "label": "Environnement",
+      "description": "Où les commandes tournent, et les clés d'API."
+    },
+    "storage": {
+      "label": "Stockage",
+      "description": "Où vivent fichiers et caches."
+    },
+    "skills": {
+      "label": "Skills",
+      "description": "Skills utilisables par vos agents."
+    },
+    "memories": {
+      "label": "Mémoire",
+      "description": "Ce dont l'agent se souvient."
+    },
+    "dataControls": {
+      "label": "Gestion des données",
+      "description": "Ce qui reste sur cet appareil."
+    },
+    "about": {
+      "label": "À propos",
+      "description": "Version et origine de Seshat Studio."
+    },
+    "cloud": {
+      "label": "SeshatCloud",
+      "description": "Associer au SeshatCloud de votre organisation."
+    },
+    "agent": {
+      "label": "Longues tâches",
+      "description": "Jusqu'où un tour peut aller, et les modèles de repli."
+    }
+  },
+  "account": {
+    "connected": "Connecté",
+    "local": "Local",
+    "signOut": "Déconnexion",
+    "notSignedIn": "Vous n'êtes pas connecté : cet espace de travail est local",
+    "sessionReady": "Stockage de session prêt",
+    "details": "Détails",
+    "email": "E-mail",
+    "userId": "ID utilisateur",
+    "copy": "Copier",
+    "status": {
+      "unknown": "Inconnu",
+      "active": "Actif",
+      "inactive": "Inactif",
+      "suspended": "Suspendu",
+      "pending": "En attente"
+    }
+  },
+  "languageNotifications": {
+    "chatCard": "Conversations",
+    "condenseTurns": "Condenser les tours",
+    "condenseTurnsHint": "Replier les étapes d'un tour terminé derrière une ligne. Automatique : activé dans le chat d'accueil, désactivé dans un projet. Les suites d'appels d'outils sont résumées de toute façon.",
+    "condenseTurnsAuto": "Automatique",
+    "condenseTurnsOn": "Activé",
+    "condenseTurnsOff": "Désactivé",
+    "stepDetail": "Détail des étapes",
+    "stepDetailHint": "Les étapes de l'agent sont repliées sur une ligne, et un clic ouvre une ligne par type de travail. Compact écrit la ligne repliée en mots plutôt qu'en pastilles. Détaillé garde chaque appel ouvert.",
+    "stepDetailCompact": "Compact",
+    "stepDetailStandard": "Standard",
+    "stepDetailDetailed": "Détaillé",
+    "richAnswers": "Réponses riches",
+    "richAnswersHint": "Tableaux, figures et étapes dessinés en composants. Automatique : pour les modèles d'un contexte de 200 000 tokens ou plus. Dès le prochain message.",
+    "richAnswersAuto": "Automatique",
+    "richAnswersOn": "Activé",
+    "richAnswersOff": "Désactivé",
+    "naturalWriting": "Écriture naturelle",
+    "naturalWritingHint": "Prose simple, sans tournures toutes faites ni listes réflexes. Dès le prochain message.",
+    "languageCard": "Langue",
+    "interfaceLanguage": "Langue de l'interface",
+    "notificationsCard": "Notifications",
+    "desktop": "Notifications de bureau",
+    "desktopHint": "Affichées si Seshat Studio n'est pas au premier plan.",
+    "sound": "Son",
+    "toldAboutCard": "Ce qu'on vous signale",
+    "tasks": "Tâches",
+    "agentReplies": "Réponses de l'agent",
+    "agentRepliesHint": "Lorsque l'agent termine dans une conversation que vous ne regardez pas.",
+    "errors": "Erreurs",
+    "appUpdates": "Mises à jour de l'app"
+  },
+  "appearance": {
+    "tabs": {
+      "theme": "Thème",
+      "interface": "Interface"
+    },
+    "mainThemes": {
+      "card": "Thèmes principaux",
+      "modeLabel": "Mode",
+      "mode": {
+        "dark": "Sombre",
+        "light": "Clair",
+        "system": "Système"
+      },
+      "darkTheme": "Thème sombre",
+      "lightTheme": "Thème clair",
+      "onScreen": "Affiché",
+      "clickToShow": "Cliquez pour afficher",
+      "help": "Le bouton soleil et lune de la barre de titre bascule entre ces deux thèmes. Choisissez un thème ci-dessous pour en faire le thème principal de son type."
+    },
+    "accent": {
+      "card": "Couleur d'accent",
+      "useOwn": "Utiliser celle du thème"
+    },
+    "themes": {
+      "card": "Thèmes",
+      "show": "Afficher",
+      "filter": {
+        "all": "Tous",
+        "dark": "Sombres",
+        "light": "Clairs"
+      },
+      "groups": {
+        "seshat": "Seshat",
+        "mine": "Mes thèmes",
+        "dark": "Sombres",
+        "light": "Clairs"
+      }
+    },
+    "customize": {
+      "card": "Personnaliser",
+      "duplicate": "Dupliquer",
+      "locked": "Thèmes prédéfinis non modifiables. Dupliquez-en un."
+    },
+    "importExport": {
+      "card": "Importer et exporter",
+      "themeFile": "Fichier de thème",
+      "import": "Importer",
+      "export": "Exporter",
+      "copyJson": "Copier le JSON"
+    },
+    "notices": {
+      "saveFailed": "Vos thèmes n'ont pas pu être enregistrés dans ce navigateur : ils seront perdus à la fermeture de l'application.",
+      "imported": "« {{name}} » importé.",
+      "importFailed": "Ce thème n'a pas pu être importé.",
+      "copied": "Thème copié.",
+      "copyFailed": "Le thème n'a pas pu être copié."
+    },
+    "confirmDelete": "Supprimer le thème « {{name}} » ?",
+    "copyName": "{{name}} (copie)",
+    "interface": {
+      "card": "Interface",
+      "reset": "Réinitialiser",
+      "size": "Taille de l'interface",
+      "textSize": "Taille du texte",
+      "spacing": "Espacement",
+      "width": "Largeur du chat"
+    },
+    "options": {
+      "textSize": {
+        "small": "Petite",
+        "default": "Par défaut",
+        "large": "Grande",
+        "xlarge": "Très grande"
+      },
+      "spacing": {
+        "compact": "Compact",
+        "comfortable": "Confortable",
+        "spacious": "Aéré"
+      },
+      "width": {
+        "narrow": "Étroite",
+        "default": "Par défaut",
+        "wide": "Large"
+      }
+    }
+  },
+  "themeEditor": {
+    "name": "Nom",
+    "defaultName": "Mon thème",
+    "palette": "Palette",
+    "surface": "Surface",
+    "accent": "Accent",
+    "text": "Texte",
+    "colourAria": "{{label}} (couleur)",
+    "hexAria": "{{label}} (hex)",
+    "wallpaper": "Fond d'écran",
+    "wallpaperNone": "Aucun",
+    "wallpaperGradient": "Dégradé",
+    "wallpaperImage": "Image",
+    "colourN": "Couleur {{n}}",
+    "addColour": "+ Couleur",
+    "removeColour": "− Couleur",
+    "angle": "Angle",
+    "veil": "Voile",
+    "chooseAnother": "Choisir une autre image",
+    "translucent": "Les panneaux deviennent légèrement translucides pour laisser voir le fond d'écran. Choisissez une surface proche du fond d'écran pour que le texte reste lisible.",
+    "delete": "Supprimer ce thème",
+    "pictureFailed": "Cette image n'a pas pu être utilisée."
+  },
+  "themeCards": {
+    "selected": "Sélectionné"
+  },
+  "tokenActivity": {
+    "card": "Activité des jetons",
+    "viewLabel": "Vue des jetons",
+    "views": {
+      "daily": "Par jour",
+      "weekly": "Par semaine",
+      "cumulative": "Cumulée"
+    },
+    "failed": "Activité des jetons indisponible.",
+    "empty": "Aucun jeton utilisé pour l'instant. L'activité s'affichera ici dès que vous discuterez avec un agent.",
+    "summary_one": "{{tokens}} jetons sur {{count}} jour actif au cours de la dernière année",
+    "summary_other": "{{tokens}} jetons sur {{count}} jours actifs au cours de la dernière année",
+    "tokens": "{{value}} jetons",
+    "noTokens": "Aucun jeton",
+    "weekOf": "Semaine du {{date}}",
+    "throughWeekOf": "Jusqu'à la semaine du {{date}}",
+    "less": "Moins",
+    "more": "Plus",
+    "tableCaption": "Jetons par semaine",
+    "tableWeek": "Semaine du",
+    "tableTokens": "Jetons"
+  },
+  "memories": {
+    "embedding": {
+    "card": "Recherche par le sens",
+    "provider": "Fournisseur",
+    "providerHint": "Un Ollama local garde tout sur cette machine. Un fournisseur avec un point d'accès d'embeddings de type OpenAI fonctionne aussi.",
+    "none": "Aucun (recherche par les mots)",
+    "model": "Modèle d'embeddings",
+    "on": "Les souvenirs sont cherchés par le sens avec {{model}}, puis par les mots.",
+    "off": "Désactivé : les souvenirs sont cherchés par les mots seulement.",
+    "testAndUse": "Tester et utiliser",
+    "testing": "Test en cours…",
+    "turnOff": "Désactiver",
+    "works": "Ça marche : des vecteurs de {{dims}} nombres, {{millis}} ms. Vos souvenirs existants reçoivent les leurs au fil des recherches.",
+    "sendsAway": "Le texte de vos souvenirs et de vos questions est envoyé à {{name}} pour en faire des vecteurs. Préférez un Ollama local s'ils sont privés."
+    },
+    "learning": "Apprentissage",
+    "manualOnly": "Manuel",
+    "learnTitle": "Apprendre de mes conversations",
+    "learnHint": "Inactif par défaut. Ce que vous ajoutez est toujours utilisé.",
+    "addCard": "Ajouter un souvenir",
+    "memoryAria": "Souvenir",
+    "memoryPlaceholder": "Préfère les résumés concis",
+    "detailsAria": "Détails",
+    "detailsPlaceholder": "Détails (facultatif)",
+    "saving": "Enregistrement...",
+    "add": "Ajouter",
+    "yourMemories": "Vos souvenirs",
+    "none": "Aucun souvenir",
+    "noneHint": "Ce que vous ajoutez est utilisé dans chaque chat.",
+    "delete": "Supprimer",
+    "filterOption": "{{type}} ({{count}})",
+    "scopes": {
+      "all": "Tous",
+      "mine": "Les miens",
+      "inProject": "Projet : {{name}}",
+      "where": "À qui est ce souvenir"
+    },
+    "manage": {
+      "edit": "Modifier",
+      "editAria": "Texte du souvenir",
+      "save": "Enregistrer",
+      "cancel": "Annuler",
+      "history": "Historique",
+      "hideHistory": "Masquer l'historique",
+      "setAside": "Mettre de côté",
+      "version": "Version {{number}}",
+      "openConversation": "Ouvrir la conversation",
+      "exportTitle": "Exporter vos souvenirs",
+      "exportHint": "Tous les souvenirs, quel que soit leur état, à garder ou à lire ailleurs.",
+      "exportMarkdown": "Markdown",
+      "exportJson": "JSON",
+      "exported": "Enregistré dans {{path}}",
+      "exportFailed": "L'export a échoué.",
+      "exportUnavailable": "L'export demande l'application de bureau.",
+      "statusFilter": {
+        "active": "Actifs",
+        "pending": "À confirmer",
+        "superseded": "Remplacés",
+        "retired": "Mis de côté",
+        "all": "Tous"
+      }
+    },
+    "conflicts": {
+      "title": "Quand un souvenir remplacerait ce que vous avez dit",
+      "ask": "Me demander",
+      "auto": "Remplacer",
+      "later": "Plus tard",
+      "askHint": "Une carte après la réponse montre les deux, le changement marqué, pour que vous choisissiez.",
+      "autoHint": "Le nouveau remplace l'ancien tout de suite ; la carte dit ce qui a changé.",
+      "laterHint": "Il attend ici, signalé par un point, jusqu'à ce que vous choisissiez."
+    },
+    "confirm": {
+      "title": "Un souvenir à confirmer",
+      "hint": "Cette conversation suggère de changer quelque chose que vous avez dit. Lequel dois-je garder ?",
+      "old": "Gardé aujourd’hui",
+      "new": "Nouveau",
+      "keepOld": "Garder l'ancien",
+      "keepNew": "Garder le nouveau",
+      "failed": "Votre choix n'a pas pu être enregistré.",
+      "replacedTitle": "Mémoire mise à jour",
+      "replacedHint": "Remplacé après cette conversation ; l'ancien reste dans l'historique.",
+      "dismiss": "Fermer",
+      "pendingCard_one": "{{count}} souvenir à confirmer",
+      "pendingCard_other": "{{count}} souvenirs à confirmer"
+    },
+    "origin": {
+      "stated": "Vous l'avez dit",
+      "inferred": "Appris d'un chat",
+      "source": "Tiré de {{source}}"
+    },
+    "status": {
+      "superseded": "Remplacé",
+      "retired": "Mis de côté",
+      "pending": "À confirmer"
+    },
+    "errors": {
+      "saveSetting": "Échec : réglage de la mémoire",
+      "load": "Échec du chargement des souvenirs",
+      "save": "Échec de l'enregistrement du souvenir",
+      "delete": "Échec de suppression du souvenir"
+    },
+    "types": {
+      "all": "Tous",
+      "preference": "Préférence",
+      "instruction": "Instruction",
+      "pattern": "Habitude",
+      "fact": "Fait",
+      "context": "Contexte",
+      "procedure": "Procédure",
+      "pitfall": "Piège",
+      "decision": "Décision",
+      "project": "Projet",
+      "person": "Personne",
+      "tool": "Outil"
+    }
+  },
+  "dataControls": {
+    "memories": "Supprimer tous les souvenirs",
+    "memoriesHint_one": "{{count}} souvenir, quel que soit son état. Impossible à annuler.",
+    "memoriesHint_other": "{{count}} souvenirs, quel que soit leur état. Impossible à annuler.",
+    "memoriesNone": "Il n'y a aucun souvenir à supprimer.",
+    "memoriesDelete": "Tout supprimer",
+    "memoriesConfirm_one": "Cliquez encore pour supprimer {{count}} souvenir",
+    "memoriesConfirm_other": "Cliquez encore pour supprimer {{count}} souvenirs",
+    "memoriesDeleted_one": "{{count}} souvenir supprimé.",
+    "memoriesDeleted_other": "{{count}} souvenirs supprimés.",
+    "memoriesFailed": "Les souvenirs n'ont pas pu être supprimés.",
+    "approvals": "Autorisations mémorisées",
+    "approvalsHint_one": "{{count}} mémorisée : vous n'êtes plus sollicité pour celle-ci.",
+    "approvalsHint_other": "{{count}} mémorisées : vous n'êtes plus sollicité pour celles-ci.",
+    "approvalsNone": "Aucune mémorisée.",
+    "clearAll": "Tout effacer",
+    "cleared": "Effacé",
+    "comingLater": "Prochainement",
+    "clearCache": "Vider le cache",
+    "deleteConversations": "Supprimer les conversations",
+    "clearConnectors": "Effacer les comptes",
+    "notAvailable": "Indisponible"
+  },
+  "shortcuts": {
+    "groups": {
+      "navigation": "Navigation",
+      "chat": "Chat",
+      "desktop": "Bureau"
+    },
+    "items": {
+      "toggleSidebar": "Basculer la barre latérale",
+      "search": "Rechercher",
+      "goHome": "Accueil",
+      "goBack": "Retour",
+      "goForward": "Avancer",
+      "sendMessage": "Envoyer",
+      "newLine": "Retour à la ligne",
+      "attachFile": "Joindre un fichier",
+      "focusComposer": "Activer la saisie",
+      "openSettings": "Ouvrir les réglages",
+      "openConfig": "Ouvrir la config",
+      "closeModal": "Fermer"
+    }
+  },
+  "about": {
+    "version": "Version {{version}}",
+    "updateReady": "Seshat Studio {{version}} est prêt à être installé.",
+    "checking": "Vérification...",
+    "upToDate": "Vous êtes à jour.",
+    "checkFailed": "Échec de la vérification.",
+    "restart": "Redémarrer et installer",
+    "check": "Chercher des mises à jour",
+    "systemCard": "Système",
+    "backend": "Backend",
+    "connected": "Connecté",
+    "notDetected": "Non détecté",
+    "mode": "Mode",
+    "modeConnected": "Connecté à SeshatCloud",
+    "modeLocal": "Espace local",
+    "backendVersion": "Version du backend"
+  }
+}

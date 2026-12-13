@@ -1,0 +1,33 @@
+[package]
+name = "seshat-model-catalog"
+description = "The models catalogue for the Seshat agent library: providers and models from models.dev, with the context window of each model and default models by family."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[features]
+default = []
+# Fetching the public catalogue (through an egress client) and keeping it in a cache directory.
+refresh = ["dep:seshat-core-egress", "dep:reqwest", "dep:tokio"]
+
+[dependencies]
+seshat-core-types.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+# The embedded snapshot and the cache are gzip files.
+flate2.workspace = true
+seshat-core-egress = { workspace = true, optional = true }
+reqwest = { workspace = true, optional = true }
+tokio = { workspace = true, optional = true, features = ["time"] }
+
+[dev-dependencies]
+tempfile.workspace = true
+tokio = { workspace = true, features = ["rt", "macros", "net", "io-util", "time"] }
+seshat-core-egress.workspace = true
+
+[lints]
+workspace = true

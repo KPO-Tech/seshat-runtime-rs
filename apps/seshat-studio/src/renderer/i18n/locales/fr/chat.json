@@ -1,0 +1,888 @@
+{
+  "chat": {
+    "attachments": {
+      "attachmentThumb": {
+        "removeAttachment": "Retirer la pièce jointe",
+        "uploading": "Envoi...",
+        "uploadFailed": "Échec de l'envoi"
+      }
+    },
+    "composer": {
+      "chatInput": {
+        "removeKnowledgeBase": "Retirer la base",
+        "retry": "Réessayer",
+        "attachFiles": "Joindre des fichiers",
+        "setProjectFolder": "Choisir le dossier",
+        "clearProjectFolder": "Effacer le dossier",
+        "attachKnowledgeBase": "Joindre des connaissances",
+        "knowledgeBases": "Bases de connaissances",
+        "couldnTLoadKnowledgeBases": "Chargement des bases impossible.",
+        "noKnowledgeBasesFound": "Aucune base trouvée",
+        "running": "En cours...",
+        "stopRecording": "Arrêter l'enregistrement",
+        "transcribing": "Transcription...",
+        "recordAVoiceMessage": "Enregistrer un message vocal",
+        "stop": "Arrêter",
+        "project": "Projet : {{path}}",
+        "chunks_one": "{{count}} fragment",
+        "chunks_other": "{{count}} fragments"
+      },
+      "conversationComposer": {
+        "messageSeshatos": "Écrire à Seshat Studio...",
+        "modelsUnavailable": "Modèles indisponibles"
+      },
+      "contextGauge": {
+        "percentOfContext": "{{percent}} % du contexte",
+        "title": "Contexte : {{used}} jetons sur {{window}}",
+        "compactedAt": ". Compacté automatiquement à {{percent}} %."
+      },
+      "branchLabel": {
+        "detached": "{{branch}} (détachée)",
+        "title": "Branche Git {{name}}",
+        "dirty": ", modifications non validées"
+      }
+    },
+    "conversation": {
+      "conversationEmpty": {
+        "conversationNotFound": "Conversation introuvable",
+        "returnHome": "Accueil"
+      },
+      "conversationPage": {
+        "files": "Fichiers",
+        "compacted": "Conversation compactée - {{saved}} jetons économisés ({{before}} → {{after}})",
+        "modelSaveFailed": "Choix du modèle non enregistré. Il peut revenir."
+      },
+      "jumpToLatest": {
+        "goToTheLatestMessage": "Aller au dernier message"
+      },
+      "useConversationPanels": {
+        "files": "Fichiers",
+        "implementationPlan": "Plan d'implémentation"
+      },
+      "stopNotice": {
+        "max_turns": "Arrêté : l'agent a atteint la limite d'étapes d'un tour. Le travail peut être inachevé.",
+        "token_budget": "Arrêté : le tour a épuisé son budget de tokens. Le travail peut être inachevé.",
+        "time_limit": "Arrêté : le tour a atteint sa limite de durée. Le travail peut être inachevé.",
+        "max_tokens": "Arrêté : la réponse a atteint la limite de sortie du modèle et peut être coupée.",
+        "refusal": "Le modèle a refusé de répondre à cette demande.",
+        "continue": "Continuer",
+        "continueMessage": "Continue là où tu t'es arrêté.",
+        "background": "L'agent travaille toujours sur cette conversation en arrière-plan.",
+        "stop": "Arrêter",
+        "fellBack": "Le premier modèle a échoué : cette réponse vient du modèle de secours {{model}}.",
+        "halted": "Un hook a arrêté ce tour. L'appel qu'il a arrêté en dit la raison."
+      }
+    },
+    "messages": {
+      "artifactMedia": {
+        "theFileIsNotAvailable": "Le fichier n'est pas disponible.",
+        "open": "Ouvrir",
+        "loading": "Chargement {{name}}...",
+        "tooLarge": "Trop gros pour être lu"
+      },
+      "changedFiles": {
+        "count_one": "{{count}} fichier",
+        "count_other": "{{count}} fichiers",
+        "files": "Fichiers",
+        "created": "Nouveau",
+        "modified": "Modifié",
+        "deleted": "Supprimé"
+      },
+      "toolRun": {
+        "more": "+{{count}}",
+        "failed_one": "{{count}} échec",
+        "failed_other": "{{count}} échecs",
+        "show": "Voir ces étapes",
+        "hide": "Masquer ces étapes",
+        "steps_one": "{{count}} étape",
+        "steps_other": "{{count}} étapes",
+        "family": {
+          "board": "Tableau",
+          "memory": "Mémoire",
+          "web": "Web",
+          "browser": "Navigateur",
+          "files": "Fichiers",
+          "commands": "Commandes",
+          "agents": "Agents",
+          "other": "Autre"
+        },
+        "seg": {
+          "boardRead_one": "{{count}} lecture",
+          "boardRead_other": "{{count}} lectures",
+          "boardAdd_one": "{{count}} ajoutée",
+          "boardAdd_other": "{{count}} ajoutées",
+          "boardUpdate_one": "{{count}} modifiée",
+          "boardUpdate_other": "{{count}} modifiées",
+          "boardMove_one": "{{count}} déplacée",
+          "boardMove_other": "{{count}} déplacées",
+          "search_one": "{{count}} recherche",
+          "search_other": "{{count}} recherches",
+          "page_one": "{{count}} page",
+          "page_other": "{{count}} pages",
+          "read_one": "{{count}} lu",
+          "read_other": "{{count}} lus",
+          "edit_one": "{{count}} modifié",
+          "edit_other": "{{count}} modifiés",
+          "write_one": "{{count}} écrit",
+          "write_other": "{{count}} écrits",
+          "find_one": "{{count}} recherche",
+          "find_other": "{{count}} recherches"
+        }
+      },
+      "inlineMedia": {
+        "preparingTheFile": "Préparation du fichier...",
+        "creatingImage": "Création de l'image...",
+        "generatedImage": "Image générée",
+        "generatingAudio": "Génération de l'audio..."
+      },
+      "mediaDownload": {
+        "download": "Télécharger"
+      },
+      "messageActions": {
+        "copy": "Copier",
+        "share": "Partager",
+        "sharingIsNotAvailableYet": "Partage indisponible",
+        "regenerate": "Régénérer",
+        "editPrompt": "Modifier le message"
+      },
+      "messageItem": {
+        "thinking": "Réflexion",
+        "timeSpentThinking": "Temps passé à réfléchir",
+        "copy": "Copier",
+        "done": "Terminé",
+        "more": "Plus…",
+        "less": "Moins",
+        "failedToSendRetry": "Échec de l'envoi · Réessayer"
+      },
+      "messageList": {
+        "sendAMessageToStart": "Envoyez un message pour commencer cette conversation."
+      },
+      "planArtifactCard": {
+        "reviewAndApproveToContinue": "Relisez et approuvez pour poursuivre l'exécution",
+        "reject": "Refuser",
+        "proceed": "Poursuivre",
+        "clickToReview": "Cliquez pour relire"
+      },
+      "workedFor": {
+        "title": "A travaillé {{duration}}",
+        "titleNoDuration": "A travaillé",
+        "showSteps": "Voir les étapes de ce tour",
+        "hideSteps": "Masquer les étapes de ce tour"
+      },
+      "youTubeEmbed": {
+        "thisVideoLinkIsNot": "Ce lien vidéo n'est pas valide.",
+        "youtubeVideo": "Vidéo YouTube"
+      },
+      "liveActivity": {
+        "writingFile": "écriture de fichier",
+        "editingFile": "édition de fichier",
+        "runningCommand": "exécution de commande",
+        "readingFile": "lecture de fichier",
+        "searchingFiles": "recherche de fichiers",
+        "searchingCode": "recherche de code",
+        "browsingFiles": "parcours de fichiers",
+        "searchingWeb": "recherche sur le web",
+        "fetchingPage": "chargement de page",
+        "planningTasks": "planification",
+        "updatingTasks": "suivi des tâches",
+        "writingPlan": "rédaction du plan",
+        "wrappingPlan": "finalisation du plan",
+        "delegating": "délégation à un sous-agent",
+        "generatingImage": "génération d'une image",
+        "preparingFile": "préparation de fichier",
+        "generatingAudio": "génération de l'audio",
+        "transcribingAudio": "transcription audio",
+        "working": "en cours",
+        "word": {
+          "thinking": "Réflexion",
+          "reasoning": "Raisonnement",
+          "considering": "Examen",
+          "synthesizing": "Synthèse",
+          "puzzling": "Déchiffrage",
+          "mulling": "Mûre réflexion",
+          "weighing": "Pesée des options",
+          "piecing": "Assemblage des idées",
+          "contemplating": "Contemplation",
+          "turning": "Réflexion",
+          "workingOut": "Mise au point",
+          "sketching": "Ébauche d'un plan"
+        }
+      }
+    },
+    "panels": {
+      "artifactPreviewPanel": {
+        "preview": "Aperçu",
+        "code": "Code",
+        "openInTheBrowser": "Ouvrir dans le navigateur",
+        "openInTheBrowserWith": "Ouvrir dans le navigateur (avec le réseau)",
+        "reload": "Recharger",
+        "device": {
+          "desktop": "PC",
+          "tablet": "Tablette",
+          "phone": "Mobile"
+        },
+        "loadingThePage": "Chargement de la page…",
+        "t1ProblemOnThePage": "1 problème sur la page",
+        "askTheAgentToFix": "Demander la correction",
+        "couldntLoadPage": "La page n'a pas pu être chargée : {{message}}",
+        "problemsOnPage": "{{total}} problèmes sur la page",
+        "agentStillWorking": "L'agent travaille encore. Redemandez à la fin.",
+        "couldNotOpenInBrowser": "La page n'a pas pu s'ouvrir."
+      },
+      "authorizationCard": {
+        "places": "L'agent demande un accès",
+        "outsideSandbox": "Exécuter cette commande hors du bac à sable ?",
+        "browserCode": "Exécuter ce code dans le serveur du navigateur ?",
+        "read": "lecture",
+        "readAndChange": "lecture et écriture",
+        "runsLater": "Ce qui est écrit là s'exécute plus tard, hors du bac à sable : hooks et configuration de Git, ou instructions que Seshat suit aux tours suivants.",
+        "shared": "Tant que cela dure, les commandes de toutes les conversations peuvent y écrire.",
+        "runsAsYou": "Elle s'exécute avec vos droits : elle peut modifier tout fichier que vous pouvez modifier. Les dossiers protégés lui restent refusés, mais une commande écrite pour contourner ce refus le pourrait.",
+        "browserRunsAsYou": "Il s'exécute hors du bac à sable, avec vos droits : il peut lire et modifier tout ce que vous pouvez, dossiers protégés compris.",
+        "deny": "Refuser",
+        "forConversation": "Pour cette conversation",
+        "forConversationHint": "Jusqu'à la suppression de la conversation ou la fermeture de l'application",
+        "forAlways": "Toujours pour ce dossier",
+        "forAlwaysHint": "Jusqu'à ce que vous le retiriez dans les réglages",
+        "forTurn": "Pour ce tour",
+        "cardDone": "Passer cette carte en « Terminé » ?",
+        "milestoneReached": "Déclarer cette étape atteinte ?",
+        "markReached": "Marquer atteinte",
+        "markDone": "Marquer terminée",
+        "runOnce": "Exécuter une fois"
+      },
+      "askUserPanel": {
+        "askUser": "Ask User",
+        "yourAnswer": "Votre réponse",
+        "autreReponse": "Autre réponse...",
+        "typeYourAnswer": "Votre réponse...",
+        "previous": "Précédent",
+        "next": "Suivant",
+        "submit": "Envoyer",
+        "questionOf": "Question {{n}} sur {{total}}"
+      },
+      "browserPanel": {
+        "address": "Adresse",
+        "livePage": "La page de l'agent",
+        "noConversation": "Le navigateur de l'agent s'affiche ici dans une conversation.",
+        "takeOverHint": "Cliquez, faites défiler et tapez dans la page pour reprendre la main ; l'agent relit la page avant d'y agir.",
+        "homeHint": "Cherchez sur le web, ou attendez que l'agent ouvre une page.",
+        "closeTab": "Fermer l'onglet",
+        "newTab": "Nouvel onglet",
+        "back": "Retour",
+        "forward": "Avancer",
+        "reload": "Recharger",
+        "searchOrEnterASite": "Rechercher ou saisir un site",
+        "embeddedBrowserIsOnlyAvailable": "Navigateur intégré : application de bureau uniquement.",
+        "openInSystemBrowser": "Navigateur du PC",
+        "restore": "Restaurer",
+        "maximize": "Agrandir",
+        "close": "Fermer"
+      },
+      "changes": {
+        "changesList": {
+          "mergesWhenReady": " · fusion dès que possible",
+          "askTheAgentToMerge": "Demander à l'agent de fusionner cette pull request",
+          "merge": "Fusionner",
+          "more": "Plus",
+          "openOnGithub": "Ouvrir sur GitHub",
+          "copyLink": "Copier le lien",
+          "refresh": "Actualiser",
+          "actionsFor": "Actions pour la pull request {{number}}",
+          "dontMergeWhenReady": "Annuler la fusion auto",
+          "mergeWhenReady": "Fusionner quand prêt"
+        }
+      },
+      "computerPanel": {
+        "shareTab": "Partager cet onglet avec l'agent",
+        "unshareTab": "Ne plus partager cet onglet avec l'agent",
+        "unnamedTask": "Tâche sans nom",
+        "session": "Session",
+        "browser": "Navigateur",
+        "plan": "Plan",
+        "implementationPlan": "Plan d'implémentation",
+        "viewFullPlan": "Voir tout le plan",
+        "web": "Web",
+        "tools": "Outils",
+        "backToTheOverview": "Retour à l'aperçu",
+        "restore": "Restaurer",
+        "maximize": "Agrandir",
+        "close": "Fermer",
+        "subAgentActivityHasIts": "L'activité d'un sous-agent a sa propre vue en direct, avec sa propre transcription et ses propres appels d'outils.",
+        "openSubAgentView": "Ouvrir le sous-agent",
+        "noSitesVisitedYet": "Aucun site visité.",
+        "noToolActivityHasBeen": "Aucune activité d'outil.",
+        "subAgent": "Sous-agent"
+      },
+      "knowledgePanel": {
+        "knowledgeContext": "Contexte Knowledge",
+        "retrievedKnowledgeExcerptsWillAppear": "Les extraits de connaissances retrouvés apparaîtront ici lorsqu'une conversation est rattachée à un corpus.",
+        "excerpt": "Extrait {{n}}",
+        "relevance": "Pertinence {{score}}"
+      },
+      "pDFViewerPanel": {
+        "previousPage": "Page précédente",
+        "nextPage": "Page suivante",
+        "pdfLayout": "Mise en page PDF",
+        "pages": "Pages",
+        "width": "Largeur",
+        "zoomOut": "Zoom arrière",
+        "zoomIn": "Zoom avant"
+      },
+      "planEditorPanel": {
+        "changesSince": "Changements depuis la v{{version}}",
+        "showPlan": "Voir le plan",
+        "implementationPlan": "Plan d'implémentation",
+        "restore": "Restaurer",
+        "maximize": "Agrandir",
+        "close": "Fermer",
+        "loadingPlan": "Chargement du plan…",
+        "noPlanContentYet": "Plan vide.",
+        "retry": "Réessayer",
+        "preview": "Aperçu",
+        "edit": "Modifier",
+        "loadingContent": "Chargement…",
+        "commentOnThisSection": "Commenter cette section",
+        "yourCommentOnThisSelection": "Votre commentaire sur cette sélection…",
+        "cancel": "Annuler",
+        "add": "Ajouter",
+        "comment": "✎ Commenter",
+        "clearAll": "tout effacer",
+        "remove": "Retirer",
+        "sendsYourFeedbackToThe": "Envoie vos commentaires à l'agent, qui révise le plan immédiatement",
+        "hoverASectionForTo": "Survolez une section pour voir le + et commenter, ou sélectionnez des lignes",
+        "sendFeedback": "Envoyer un avis",
+        "reject": "Refuser",
+        "proceed": "Poursuivre",
+        "annotationsTotal": "Annotations ({{total}})"
+      },
+      "sessionOverview": {
+        "environment": "Environnement",
+        "context": "Contexte",
+        "sent": "Envoyé",
+        "replied": "Reçu",
+        "summarizeTheOlderPartOf": "Résumer maintenant la partie la plus ancienne de la conversation, sans attendre le seuil automatique",
+        "compacting": "Compactage…",
+        "compactNow": "Compacter",
+        "condenseTurns": "Condenser les tours",
+        "condenseTurnsHint": "Replier les étapes d'un tour terminé derrière une ligne. Les suites d'appels d'outils restent résumées de toute façon.",
+        "changes": "Modifications",
+        "connectors": "Connecteurs",
+        "outputs": "Résultats",
+        "files": "Fichiers",
+        "activity": "Activité",
+        "turns": "Tours",
+        "tools": "Outils",
+        "sites": "Sites",
+        "fromSendingToTheFirst": "De l'envoi à la première chose écrite par le modèle",
+        "firstToken": "Premier jeton",
+        "lastTurn": "Dernier tour",
+        "allTools": "Tous les outils",
+        "sitesVisited": "Sites visités",
+        "nothingToShowYetThis": "Rien à afficher pour l'instant. Cela se remplit au fil de la conversation.",
+        "percentUsed": "{{percent}} % utilisé",
+        "tokensUsed": "{{value}} jetons",
+        "compactsAt": "La conversation est compactée automatiquement à {{percent}} %",
+        "andMore": "et {{total}} autres"
+      },
+      "shellPanel": {
+        "thisBuildHasNoShell": "Aucun pont terminal dans ce build.",
+        "noProjectFolder": "Sans dossier",
+        "thisConversationHasNoWorkspace": "Cette conversation n'a pas encore de dossier de travail, donc il n'y a nulle part où ouvrir un terminal.",
+        "shell": "Terminal",
+        "clear": "Effacer",
+        "restart": "Redémarrer"
+      },
+      "subagentPanel": {
+        "waitingForSubAgent": "En attente du sous-agent…",
+        "cancelling": "Annulation…",
+        "cancel": "Annuler",
+        "agentIsStarting": "L'agent démarre…",
+        "failed": "échec",
+        "noFinalOutputWasCaptured": "Aucun résultat final n'a été capturé.",
+        "agentOutput": "Sortie de l'agent",
+        "turns_one": "{{count}} tour",
+        "turns_other": "{{count}} tours",
+        "tokensInOut": "{{input}} entrée / {{output}} sortie"
+      },
+      "xlsxPreviewPanel": {
+        "thisSheetIsEmpty": "Cette feuille est vide.",
+        "showingFirst": "Affichage des {{rows}} premières lignes.",
+        "loading": "Chargement {{name}}…",
+        "couldntLoad": "Ce tableur n'a pas pu être chargé : {{message}}"
+      },
+      "docxPreviewPanel": {
+        "loading": "Chargement {{name}}…",
+        "couldntLoad": "Ce document n'a pas pu être chargé : {{message}}"
+      },
+      "pdfViewerPanel": {
+        "couldntLoad": "Ce PDF n'a pas pu être chargé : {{message}}"
+      },
+      "pptxPreviewPanel": {
+        "loading": "Chargement {{name}}...",
+        "couldntLoad": "Cette présentation n'a pas pu être chargée : {{message}}"
+      }
+    },
+    "richblocks": {
+      "view": {
+        "charts": {
+          "chartShell": {
+            "chart": "Graphique"
+          }
+        },
+        "components": {
+          "architecture": {
+            "architecture": "Architecture",
+            "status": {
+              "todo": "À faire",
+              "running": "En cours",
+              "done": "Terminé",
+              "failed": "Échec"
+            }
+          },
+          "charts": {
+            "barChart": "Histogramme",
+            "lineChart": "Courbes",
+            "pieChart": "Secteurs",
+            "scatterChart": "Nuage de points"
+          },
+          "data": {
+            "table": "Tableau"
+          },
+          "plot": {
+            "aPlotNeedsXminBelow": "Un tracé exige xmin < xmax.",
+            "plot": "Tracé"
+          },
+          "stats": {
+            "histogram": "Histogramme",
+            "heatmap": "Heatmap",
+            "binTitle": "{{from}} à {{to}} : {{count}}"
+          },
+          "forms": {
+            "sent": "Envoyé",
+            "words": "mots",
+            "fillIn": "Remplissez les champs pour continuer.",
+            "needsConversation": "Ouvrez la conversation pour envoyer.",
+            "wait": "Attendez la fin de la réponse.",
+            "willSend": "Envoie : {{text}}",
+            "copy": "Copier",
+            "copied": "Copié",
+            "to": "À",
+            "subject": "Objet",
+            "draft": "Brouillon",
+            "mail": "Ouvrir le mail",
+            "mailTo": "Ouvrir votre messagerie avec un message à {{to}} ?",
+            "mailNoRecipient": "Ouvrir votre messagerie avec ce message, sans destinataire ?",
+            "mailOpen": "Ouvrir",
+            "mailCancel": "Annuler",
+            "sheetAdd": "Ajouter une ligne",
+            "sheetRemove": "Retirer la ligne {{n}}",
+            "sheetSend": "Envoyer mon tableau"
+          },
+          "quiz": {
+            "send": "Envoyer mon résultat",
+            "correct": "Juste",
+            "wrong": "Faux",
+            "score": "Score : {{score}} / {{total}}",
+            "retry": "Recommencer",
+            "flip": "Voir la réponse",
+            "showFront": "Voir la question",
+            "again": "À revoir",
+            "knew": "Je savais",
+            "cardOf": "Carte {{n}} sur {{total}}",
+            "cardsDone": "{{known}} connues sur {{total}}",
+            "cards": "Cartes mémoire",
+            "shuffle": "Mélanger",
+            "keys": "Espace retourne · K connue · U à revoir"
+          }
+        },
+        "expand": {
+          "downloadMenu": {
+            "couldNotSaveTheImage": "Image non enregistrée",
+            "download": "Télécharger",
+            "downloadLabel": "Télécharger {{label}}"
+          },
+          "expandable": {
+            "close": "Fermer",
+            "openInALargeView": "Ouvrir en grand",
+            "openLarge": "Ouvrir {{label}} en grand"
+          }
+        }
+      },
+      "actions": {
+        "cannotRead": "Action illisible",
+        "openToAsk": "Ouvrez la conversation",
+        "waitForAnswer": "Attendez la fin de la réponse"
+      }
+    },
+    "streaming": {
+      "useChatStream": {
+        "emptyResponse": "(réponse vide)",
+        "reconnecting": "> Connexion perdue. Reconnexion (tentative {{attempt}}/{{max}})…"
+      },
+      "streamErrors": {
+        "authTitle": "Clé du fournisseur refusée",
+        "authHint": "Le fournisseur n'a pas accepté la clé d'API. Vérifiez-la dans la configuration, sous Fournisseurs.",
+        "accessTitle": "Erreur d'accès fournisseur",
+        "accessHint": "La clé fonctionne, mais son offre ou sa région n'inclut pas ce modèle. Choisissez un autre modèle ou vérifiez l'offre.",
+        "rate_limitTitle": "Limite de débit",
+        "rate_limitHint": "Le fournisseur limite les requêtes. Patientez un instant puis renvoyez, ou changez de modèle.",
+        "quotaTitle": "Crédit du fournisseur épuisé",
+        "quotaHint": "Le compte n'a plus de crédit chez ce fournisseur. Rechargez-le, ou changez de fournisseur.",
+        "context_lengthTitle": "Conversation trop longue pour ce modèle",
+        "context_lengthHint": "La conversation ne tient plus dans le modèle. Compactez-la depuis le panneau de la session, ou continuez avec un modèle à plus grande fenêtre.",
+        "modelTitle": "Modèle indisponible",
+        "modelHint": "Le fournisseur ne propose pas ce modèle. Choisissez-en un autre dans le sélecteur de modèle.",
+        "timeoutTitle": "Fournisseur trop lent",
+        "timeoutHint": "Aucune réponse n'est arrivée à temps. Renvoyez ; si cela continue, essayez un autre modèle.",
+        "networkTitle": "Erreur de connexion",
+        "networkHint": "Le fournisseur est injoignable. Vérifiez la connexion (ou le serveur de modèle local) puis renvoyez.",
+        "providerTitle": "Erreur fournisseur",
+        "providerHint": "Le fournisseur a rencontré un problème de son côté. Renvoyez dans un instant, ou changez de modèle.",
+        "invalid_requestTitle": "Requête refusée",
+        "invalid_requestHint": "Le fournisseur a rejeté la requête comme invalide. Les détails sont ci-dessous.",
+        "internalTitle": "Une erreur s'est produite",
+        "internalHint": "Détails ci-dessous. Renvoyer peut aider."
+      },
+      "retrying": "Connexion perdue : nouvelle tentative dans {{seconds}} s (essai {{attempt}})"
+    },
+    "tools": {
+      "board": {
+        "read": {
+          "doing": "Lecture du tableau",
+          "done": "Tableau lu",
+          "not": "Lire le tableau"
+        },
+        "add": {
+          "doing": "Ajout d'une carte",
+          "done": "Carte ajoutée",
+          "not": "Ajouter une carte"
+        },
+        "update": {
+          "doing": "Modification d'une carte",
+          "done": "Carte modifiée",
+          "not": "Modifier une carte"
+        },
+        "move": {
+          "doing": "Déplacement d'une carte",
+          "done": "Carte déplacée",
+          "not": "Déplacer une carte"
+        },
+        "cards_one": "{{count}} carte",
+        "cards_other": "{{count}} cartes",
+        "empty": "Aucune carte",
+        "text": "Description",
+        "link": "Lien",
+        "addMilestone": {
+          "doing": "Ajout d'une étape",
+          "done": "Étape ajoutée",
+          "not": "Ajouter une étape"
+        },
+        "updateMilestone": {
+          "doing": "Modification d'une étape",
+          "done": "Étape modifiée",
+          "not": "Modifier une étape"
+        },
+        "setBrief": {
+          "doing": "Écriture de la description du projet",
+          "done": "Description du projet écrite",
+          "not": "Écrire la description du projet"
+        },
+        "reach": {
+          "doing": "Déclaration d'une étape atteinte",
+          "done": "Étape atteinte",
+          "not": "Déclarer une étape atteinte"
+        },
+        "milestones": "Étapes",
+        "reason": "Raison",
+        "cleared": "Effacé"
+      },
+      "agentToolView": {
+        "continues": "Reprise",
+        "completed": "Terminé",
+        "failed": "Échec",
+        "runningInBackground": "En cours en arrière-plan…",
+        "running": "En cours…"
+      },
+      "common": {
+        "copy": "Copier"
+      },
+      "diffView": {
+        "copyDiff": "Copier le diff"
+      },
+      "permissionCard": {
+        "deny": "Refuser",
+        "alwaysAllow": "Toujours autoriser",
+        "allowOnce": "Autoriser une fois",
+        "allowRun": "Autoriser l'agent à exécuter",
+        "allowRunEnd": " ?"
+      },
+      "quietToolGroup": {
+        "thinking": "Réflexion",
+        "timeSpentThinking": "Temps passé à réfléchir"
+      },
+      "renderers": {
+        "askUserToolView": {
+          "waitingForYourAnswerAbove": "En attente de votre réponse au-dessus de la zone de saisie.",
+          "noAnswerRecordedYet": "Aucune réponse.",
+          "waitingForTheUserResponse": "En attente de l'utilisateur.",
+          "error": "Erreur"
+        },
+        "bashToolView": {
+          "copy": "Copier",
+          "output": "Résultat",
+          "error": "Erreur",
+          "errorOutput": "Sortie d’erreur",
+          "outsideSandbox": "Hors du bac à sable",
+          "running": "en cours",
+          "timedOut": "délai dépassé",
+          "signal": "arrêtée par un signal",
+          "exit": "code {{code}}",
+          "noOutput": "Aucune sortie",
+          "refused": "Refusé par le bac à sable :"
+        },
+        "browserToolView": {
+          "error": "Erreur",
+          "fullPage": "Page entière",
+          "viewport": "Zone visible",
+          "browserScreenshot": "Capture du navigateur",
+          "result": "Résultat"
+        },
+        "editToolView": {
+          "error": "Erreur"
+        },
+        "genericToolView": {
+          "input": "Entrée"
+        },
+        "globToolView": {
+          "error": "Erreur",
+          "noMatchesFound": "Aucun résultat trouvé.",
+          "matches_one": "{{count}} résultat",
+          "matches_other": "{{count}} résultats"
+        },
+        "grepToolView": {
+          "error": "Erreur"
+        },
+        "imageGenToolView": {
+          "prompt": "Prompt",
+          "error": "Erreur",
+          "revisedPrompt": "Prompt révisé",
+          "result": "Résultat"
+        },
+        "jsonToolView": {
+          "error": "Erreur",
+          "result": "Résultat"
+        },
+        "knowledgeReadToolView": {
+          "document": "Document",
+          "readToEnd": "Lu jusqu'à la fin : {{total}} caractères",
+          "readRange": "Lu de {{from}} à {{to}} sur {{total}} caractères, l'agent poursuit la lecture à partir de {{to}}",
+          "page": "Page {{page}}"
+        },
+        "knowledgeSearchToolView": {
+          "theReferenceTheAnswerCites": "La référence par laquelle la réponse le cite",
+          "showLess": "Voir moins",
+          "showMore": "Voir plus",
+          "openDocument": "Ouvrir le document",
+          "search": "Rechercher",
+          "searchingTheCollections": "Recherche dans les collections",
+          "noPassageMatched": "Aucun passage",
+          "nothingInTheCollectionsAnswers": "Rien dans les collections ne répond à cette recherche. L'agent peut essayer d'autres mots.",
+          "percentMatch": "{{percent}} % de correspondance",
+          "openAt": "Ouvrir à {{pages}}"
+        },
+        "listDirectoryToolView": {
+          "error": "Erreur",
+          "emptyDirectory": "Dossier vide.",
+          "items_one": "{{count}} élément",
+          "items_other": "{{count}} éléments",
+          "truncated": " (tronqué)"
+        },
+        "mathToolView": {
+          "result": "Résultat"
+        },
+        "mcpToolView": {
+          "noArguments": "Aucun argument.",
+          "result": "Résultat",
+          "error": "Erreur"
+        },
+        "notebookToolView": {
+          "error": "Erreur"
+        },
+        "patchToolView": {
+          "error": "Erreur",
+          "changes": "Modifications"
+        },
+        "proseToolView": {
+          "error": "Erreur",
+          "output": "Résultat"
+        },
+        "ragSearchToolView": {
+          "results": "Résultats",
+          "error": "Erreur",
+          "sourcesTotal": "Sources ({{total}})",
+          "percentMatch": "{{percent}} % de correspondance"
+        },
+        "readToolView": {
+          "error": "Erreur"
+        },
+        "silentToolView": {
+          "files": "Fichiers",
+          "failed": "échec"
+        },
+        "sttToolView": {
+          "error": "Erreur",
+          "transcript": "Transcription"
+        },
+        "ttsToolView": {
+          "text": "Texte",
+          "error": "Erreur",
+          "audio": "Audio",
+          "voice": "voix : {{voice}}",
+          "chars": "{{value}} car."
+        },
+        "webFetchToolView": {
+          "webFetch": "Web Fetch",
+          "noContentExtracted": "Aucun contenu extrait."
+        },
+        "webSearchToolView": {
+          "limitedSources": "Cette recherche n'a utilisé que les sources sans clé (Wikipédia, réponses instantanées de DuckDuckGo, Stack Overflow, Hacker News), pas tout le web. Ajoutez un fournisseur de recherche dans Réglages, Recherche web, pour de vrais résultats.",
+          "webSearch": "Web Search",
+          "showFewerSources": "Moins de sources",
+          "noResultsForThisSearch": "Aucun résultat.",
+          "selectedResults_one": "{{count}} résultat sélectionné",
+          "selectedResults_other": "{{count}} résultats sélectionnés",
+          "noSelectedResults": "Aucune sélection",
+          "viewAllSources": "Voir toutes les sources ({{total}})"
+        },
+        "writeToolView": {
+          "error": "Erreur"
+        }
+      },
+      "toolLineItem": {
+        "browser": "Navigateur",
+        "files": "Fichiers",
+        "failed": "échec",
+        "completed": "Terminé",
+        "copy": "Copier",
+        "preview": "Aperçu",
+        "openInFiles": "Ouvrir dans Fichiers",
+        "moreFiles_one": "+{{count}} autre",
+        "moreFiles_other": "+{{count}} autres"
+      }
+    },
+    "workflow": {
+      "label": "Workflow :",
+      "none": "Aucun",
+      "noneHint": "Une réponse simple, comme d'habitude.",
+      "pickerHint": "Envoyer ce message comme un workflow : l'hôte le fait passer par ses étapes.",
+      "runTitle": "Déroulé du workflow : {{name}}",
+      "stop": "Arrêter",
+      "round": "tour {{round}}",
+      "tokens": "{{count}} tok",
+      "openStep": "Ouvrir cette étape",
+      "changesPlaceholder": "Ce qu'il faut changer dans le plan",
+      "askChanges": "Demander des changements",
+      "approvePlan": "Approuver le plan",
+      "planRejected": "La personne a rejeté ce plan : retravaille-le.",
+      "step": {
+        "plan": "Plan",
+        "build": "Build",
+        "checks": "Vérifications",
+        "review": "Revue",
+        "pull_request": "Pull request",
+        "merge": "Fusion"
+      },
+      "state": {
+        "running": "En cours",
+        "waiting_plan": "Vous attend",
+        "done": "Terminé",
+        "stopped": "Arrêté",
+        "failed": "Échoué",
+        "interrupted": "Interrompu",
+        "waiting_push": "Attend votre push",
+        "waiting_merge": "Attend votre fusion"
+      },
+      "openRuns": "Ouvrir les déroulés",
+      "stopFailed": "Le déroulé n'a pas pu être arrêté : {{reason}}",
+      "cancel": "Annuler",
+      "sendChanges": "Envoyer",
+      "runsPanel": "Déroulés de workflow",
+      "close": "Fermer",
+      "noRuns": "Aucun déroulé dans cette conversation pour l'instant.",
+      "totalTokens": "{{count}} tokens en tout",
+      "runsCount": "Déroulés ({{count}})",
+      "couldNotRun": "n'a pas pu se lancer",
+      "timedOut": "temps dépassé",
+      "exitCode": "code {{code}}, {{duration}}",
+      "againstPlan": "contre le plan v{{version}}",
+      "findings": "Constats",
+      "noFindings": "Aucun.",
+      "judged": "Ce qui a été jugé",
+      "proven": "Ce qui a été prouvé (les vérifications de l'hôte)",
+      "notProven": "Les vérifications n'avaient pas tourné.",
+      "stepGone": "Cette étape n'est plus là.",
+      "noChecks": "Rien n'a été lancé.",
+      "reviewing": "Le relecteur lit le changement…",
+      "noVerdict": "Pas de verdict.",
+      "openReviewerSession": "Ouvrir la session du relecteur",
+      "decision": {
+        "approve": "Approuvé",
+        "changes": "Modifications demandées",
+        "block": "Bloqué"
+      },
+      "severity": {
+        "blocker": "bloquant",
+        "major": "majeur",
+        "minor": "mineur",
+        "nit": "détail"
+      },
+      "stepState": {
+        "running": "en cours",
+        "done": "fini",
+        "skipped": "sauté",
+        "failed": "échoué"
+      },
+      "push": "Pousser et ouvrir la pull request",
+      "pushHint": "Envoie la branche au dépôt distant et ouvre la pull request. Rien ne quitte votre machine avant votre clic.",
+      "merge": "Fusionner",
+      "mergeHint": "Fusionne la pull request. L'hôte ne fusionne jamais seul.",
+      "openPullRequest": "Pull request n° {{number}}",
+      "git": {
+        "branch": "Branche",
+        "into": "Vers",
+        "commit": "Commit",
+        "pullRequest": "Pull request"
+      }
+    }
+  },
+  "ui": {
+    "markdownView": {
+      "copied": "Copié",
+      "copy": "Copier",
+      "renderingDiagram": "Affichage du diagramme…",
+      "invalidChartJson": "JSON du graphique invalide",
+      "chartConfigNeedsAType": "La config du graphique exige « type » et « data »",
+      "image": "Image",
+      "open": "Ouvrir",
+      "diagramFailed": "Échec du diagramme : {{error}}",
+      "chartFailed": "Échec du graphique : {{error}}"
+    },
+    "selectorPill": {
+      "search": "Rechercher",
+      "noMatch": "Aucun résultat."
+    }
+  },
+  "hooks": {
+    "useSessionPanelToggles": {
+      "session": "Session",
+      "browser": "Navigateur",
+      "terminal": "Terminal",
+      "files": "Fichiers"
+    },
+    "useUpdateNotice": {
+      "ready": "Seshat Studio {{version}} est prêt",
+      "restart": "Redémarrez pour installer."
+    }
+  }
+}

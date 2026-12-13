@@ -1,0 +1,888 @@
+{
+  "chat": {
+    "attachments": {
+      "attachmentThumb": {
+        "removeAttachment": "Remove attachment",
+        "uploading": "Uploading...",
+        "uploadFailed": "Upload failed"
+      }
+    },
+    "composer": {
+      "chatInput": {
+        "removeKnowledgeBase": "Remove knowledge base",
+        "retry": "Retry",
+        "attachFiles": "Attach files",
+        "setProjectFolder": "Set project folder",
+        "clearProjectFolder": "Clear project folder",
+        "attachKnowledgeBase": "Attach knowledge base",
+        "knowledgeBases": "Knowledge bases",
+        "couldnTLoadKnowledgeBases": "Couldn't load knowledge bases.",
+        "noKnowledgeBasesFound": "No knowledge bases found",
+        "running": "Running...",
+        "stopRecording": "Stop recording",
+        "transcribing": "Transcribing...",
+        "recordAVoiceMessage": "Record a voice message",
+        "stop": "Stop",
+        "project": "Project: {{path}}",
+        "chunks_one": "{{count}} chunk",
+        "chunks_other": "{{count}} chunks"
+      },
+      "conversationComposer": {
+        "messageSeshatos": "Message Seshat Studio...",
+        "modelsUnavailable": "Models unavailable"
+      },
+      "contextGauge": {
+        "percentOfContext": "{{percent}}% of context",
+        "title": "Context: {{used}} of {{window}} tokens",
+        "compactedAt": ". Compacted by itself at {{percent}}%."
+      },
+      "branchLabel": {
+        "detached": "{{branch}} (detached)",
+        "title": "Git branch {{name}}",
+        "dirty": ", with changes not committed"
+      }
+    },
+    "conversation": {
+      "conversationEmpty": {
+        "conversationNotFound": "Conversation not found",
+        "returnHome": "Return Home"
+      },
+      "conversationPage": {
+        "files": "Files",
+        "compacted": "Compacted conversation - saved {{saved}} tokens ({{before}} → {{after}})",
+        "modelSaveFailed": "Couldn't save the model choice. It may revert next time."
+      },
+      "jumpToLatest": {
+        "goToTheLatestMessage": "Go to the latest message"
+      },
+      "useConversationPanels": {
+        "files": "Files",
+        "implementationPlan": "Implementation Plan"
+      },
+      "stopNotice": {
+        "max_turns": "Stopped: the agent reached the limit of steps for one turn. The work may be unfinished.",
+        "token_budget": "Stopped: the turn used up its token budget. The work may be unfinished.",
+        "time_limit": "Stopped: the turn reached its time limit. The work may be unfinished.",
+        "max_tokens": "Stopped: the answer reached the model's output limit and may be cut.",
+        "refusal": "The model declined to answer this request.",
+        "continue": "Continue",
+        "continueMessage": "Continue from where you stopped.",
+        "background": "The agent is still working on this conversation in the background.",
+        "stop": "Stop",
+        "fellBack": "The first model failed, so this answer comes from the fallback model {{model}}.",
+        "halted": "A hook stopped this turn. The call it stopped says why."
+      }
+    },
+    "messages": {
+      "artifactMedia": {
+        "theFileIsNotAvailable": "The file is not available.",
+        "open": "Open",
+        "loading": "Loading {{name}}...",
+        "tooLarge": "Too large to play here"
+      },
+      "changedFiles": {
+        "count_one": "{{count}} file",
+        "count_other": "{{count}} files",
+        "files": "Files",
+        "created": "New",
+        "modified": "Edited",
+        "deleted": "Deleted"
+      },
+      "toolRun": {
+        "more": "+{{count}}",
+        "failed_one": "{{count}} failed",
+        "failed_other": "{{count}} failed",
+        "show": "Show these steps",
+        "hide": "Hide these steps",
+        "steps_one": "{{count}} step",
+        "steps_other": "{{count}} steps",
+        "family": {
+          "board": "Board",
+          "memory": "Memory",
+          "web": "Web",
+          "browser": "Browser",
+          "files": "Files",
+          "commands": "Commands",
+          "agents": "Agents",
+          "other": "Other"
+        },
+        "seg": {
+          "boardRead_one": "read {{count}} time",
+          "boardRead_other": "read {{count}} times",
+          "boardAdd_one": "added {{count}}",
+          "boardAdd_other": "added {{count}}",
+          "boardUpdate_one": "changed {{count}}",
+          "boardUpdate_other": "changed {{count}}",
+          "boardMove_one": "moved {{count}}",
+          "boardMove_other": "moved {{count}}",
+          "search_one": "{{count}} search",
+          "search_other": "{{count}} searches",
+          "page_one": "{{count}} page",
+          "page_other": "{{count}} pages",
+          "read_one": "read {{count}}",
+          "read_other": "read {{count}}",
+          "edit_one": "edited {{count}}",
+          "edit_other": "edited {{count}}",
+          "write_one": "wrote {{count}}",
+          "write_other": "wrote {{count}}",
+          "find_one": "searched {{count}} time",
+          "find_other": "searched {{count}} times"
+        }
+      },
+      "inlineMedia": {
+        "preparingTheFile": "Preparing the file...",
+        "creatingImage": "Creating image...",
+        "generatedImage": "Generated image",
+        "generatingAudio": "Generating audio..."
+      },
+      "mediaDownload": {
+        "download": "Download"
+      },
+      "messageActions": {
+        "copy": "Copy",
+        "share": "Share",
+        "sharingIsNotAvailableYet": "Sharing is not available yet",
+        "regenerate": "Regenerate",
+        "editPrompt": "Edit prompt"
+      },
+      "messageItem": {
+        "thinking": "Thinking",
+        "timeSpentThinking": "Time spent thinking",
+        "copy": "Copy",
+        "done": "Done",
+        "more": "More…",
+        "less": "Less",
+        "failedToSendRetry": "Failed to send · Retry"
+      },
+      "messageList": {
+        "sendAMessageToStart": "Send a message to start this conversation."
+      },
+      "planArtifactCard": {
+        "reviewAndApproveToContinue": "Review and approve to continue execution",
+        "reject": "Reject",
+        "proceed": "Proceed",
+        "clickToReview": "Click to review"
+      },
+      "workedFor": {
+        "title": "Worked for {{duration}}",
+        "titleNoDuration": "Worked",
+        "showSteps": "Show the steps of this turn",
+        "hideSteps": "Hide the steps of this turn"
+      },
+      "youTubeEmbed": {
+        "thisVideoLinkIsNot": "This video link is not valid.",
+        "youtubeVideo": "YouTube video"
+      },
+      "liveActivity": {
+        "writingFile": "writing a file",
+        "editingFile": "editing a file",
+        "runningCommand": "running a command",
+        "readingFile": "reading a file",
+        "searchingFiles": "searching files",
+        "searchingCode": "searching code",
+        "browsingFiles": "browsing files",
+        "searchingWeb": "searching the web",
+        "fetchingPage": "fetching a page",
+        "planningTasks": "planning tasks",
+        "updatingTasks": "updating tasks",
+        "writingPlan": "writing the plan",
+        "wrappingPlan": "wrapping up the plan",
+        "delegating": "delegating to a sub-agent",
+        "generatingImage": "generating an image",
+        "preparingFile": "preparing a file",
+        "generatingAudio": "generating audio",
+        "transcribingAudio": "transcribing audio",
+        "working": "working",
+        "word": {
+          "thinking": "Thinking",
+          "reasoning": "Reasoning",
+          "considering": "Considering",
+          "synthesizing": "Synthesizing",
+          "puzzling": "Puzzling it out",
+          "mulling": "Mulling it over",
+          "weighing": "Weighing options",
+          "piecing": "Piecing it together",
+          "contemplating": "Contemplating",
+          "turning": "Turning it over",
+          "workingOut": "Working it out",
+          "sketching": "Sketching a plan"
+        }
+      }
+    },
+    "panels": {
+      "artifactPreviewPanel": {
+        "preview": "Preview",
+        "code": "Code",
+        "openInTheBrowser": "Open in the browser",
+        "openInTheBrowserWith": "Open in the browser (with the network)",
+        "reload": "Reload",
+        "device": {
+          "desktop": "Desktop",
+          "tablet": "Tablet",
+          "phone": "Phone"
+        },
+        "loadingThePage": "Loading the page…",
+        "t1ProblemOnThePage": "1 problem on the page",
+        "askTheAgentToFix": "Ask the agent to fix",
+        "couldntLoadPage": "Couldn't load the page: {{message}}",
+        "problemsOnPage": "{{total}} problems on the page",
+        "agentStillWorking": "The agent is still working. Ask again when its turn ends.",
+        "couldNotOpenInBrowser": "The page could not be opened in the browser."
+      },
+      "authorizationCard": {
+        "places": "The agent asks for access",
+        "outsideSandbox": "Run this command outside the sandbox?",
+        "browserCode": "Run this code in the browser's server?",
+        "read": "read",
+        "readAndChange": "read and change",
+        "runsLater": "What is written there runs later, outside the sandbox: Git's hooks and configuration, or the instructions Seshat follows in later turns.",
+        "shared": "While this lasts, commands of every conversation can write there.",
+        "runsAsYou": "It runs as you: it can change any file you can. The folders kept out of reach stay refused to it, but a command written to get around that could.",
+        "browserRunsAsYou": "It runs outside the sandbox, as you: it can read and change anything you can, the folders kept out of reach included.",
+        "deny": "Deny",
+        "forConversation": "For this conversation",
+        "forConversationHint": "Until the conversation is deleted or the app closes",
+        "forAlways": "Always for this folder",
+        "forAlwaysHint": "Until you take it back in the settings",
+        "forTurn": "For this turn",
+        "cardDone": "Mark this card as done?",
+        "milestoneReached": "Mark this milestone as reached?",
+        "markReached": "Mark it reached",
+        "markDone": "Mark it done",
+        "runOnce": "Run once"
+      },
+      "askUserPanel": {
+        "askUser": "Ask User",
+        "yourAnswer": "Your answer",
+        "autreReponse": "Other answer...",
+        "typeYourAnswer": "Type your answer...",
+        "previous": "Previous",
+        "next": "Next",
+        "submit": "Submit",
+        "questionOf": "Question {{n}} of {{total}}"
+      },
+      "browserPanel": {
+        "address": "Address",
+        "livePage": "The agent's page",
+        "noConversation": "The agent's browser shows here within a conversation.",
+        "takeOverHint": "Click, scroll and type in the page to take over; the agent looks at the page again before acting on it.",
+        "homeHint": "Search the web, or wait for the agent to open a page.",
+        "closeTab": "Close tab",
+        "newTab": "New tab",
+        "back": "Back",
+        "forward": "Forward",
+        "reload": "Reload",
+        "searchOrEnterASite": "Search or enter a site",
+        "embeddedBrowserIsOnlyAvailable": "Embedded browser is only available in the desktop app.",
+        "openInSystemBrowser": "Open in your browser",
+        "restore": "Restore",
+        "maximize": "Maximize",
+        "close": "Close"
+      },
+      "changes": {
+        "changesList": {
+          "mergesWhenReady": " · merges when ready",
+          "askTheAgentToMerge": "Ask the agent to merge this pull request",
+          "merge": "Merge",
+          "more": "More",
+          "openOnGithub": "Open on GitHub",
+          "copyLink": "Copy link",
+          "refresh": "Refresh",
+          "actionsFor": "Actions for pull request {{number}}",
+          "dontMergeWhenReady": "Do not merge when ready",
+          "mergeWhenReady": "Merge when ready"
+        }
+      },
+      "computerPanel": {
+        "shareTab": "Share this tab with the agent",
+        "unshareTab": "Stop sharing this tab with the agent",
+        "unnamedTask": "Unnamed task",
+        "session": "Session",
+        "browser": "Browser",
+        "plan": "Plan",
+        "implementationPlan": "Implementation Plan",
+        "viewFullPlan": "View full plan",
+        "web": "Web",
+        "tools": "Tools",
+        "backToTheOverview": "Back to the overview",
+        "restore": "Restore",
+        "maximize": "Maximize",
+        "close": "Close",
+        "subAgentActivityHasIts": "Sub-agent activity has its own live view, with its own transcript and tool calls.",
+        "openSubAgentView": "Open sub-agent view",
+        "noSitesVisitedYet": "No sites visited yet.",
+        "noToolActivityHasBeen": "No tool activity has been recorded yet.",
+        "subAgent": "Sub-agent"
+      },
+      "knowledgePanel": {
+        "knowledgeContext": "Knowledge context",
+        "retrievedKnowledgeExcerptsWillAppear": "Retrieved knowledge excerpts will appear here when a conversation is attached to a corpus.",
+        "excerpt": "Excerpt {{n}}",
+        "relevance": "Relevance {{score}}"
+      },
+      "pDFViewerPanel": {
+        "previousPage": "Previous page",
+        "nextPage": "Next page",
+        "pdfLayout": "PDF layout",
+        "pages": "Pages",
+        "width": "Width",
+        "zoomOut": "Zoom out",
+        "zoomIn": "Zoom in"
+      },
+      "planEditorPanel": {
+        "changesSince": "Changes since v{{version}}",
+        "showPlan": "Show the plan",
+        "implementationPlan": "Implementation Plan",
+        "restore": "Restore",
+        "maximize": "Maximize",
+        "close": "Close",
+        "loadingPlan": "Loading plan…",
+        "noPlanContentYet": "No plan content yet.",
+        "retry": "Retry",
+        "preview": "Preview",
+        "edit": "Edit",
+        "loadingContent": "Loading content…",
+        "commentOnThisSection": "Comment on this section",
+        "yourCommentOnThisSelection": "Your comment on this selection…",
+        "cancel": "Cancel",
+        "add": "Add",
+        "comment": "✎ Comment",
+        "clearAll": "clear all",
+        "remove": "Remove",
+        "sendsYourFeedbackToThe": "Sends your feedback to the agent, which revises the plan right away",
+        "hoverASectionForTo": "Hover a section for + to comment, or select a range of lines",
+        "sendFeedback": "Send Feedback",
+        "reject": "Reject",
+        "proceed": "Proceed",
+        "annotationsTotal": "Annotations ({{total}})"
+      },
+      "sessionOverview": {
+        "environment": "Environment",
+        "context": "Context",
+        "sent": "Sent",
+        "replied": "Replied",
+        "summarizeTheOlderPartOf": "Summarize the older part of the conversation now, instead of waiting for the automatic threshold",
+        "compacting": "Compacting…",
+        "compactNow": "Compact now",
+        "condenseTurns": "Condense turns",
+        "condenseTurnsHint": "Fold the steps of a finished turn behind one line. Runs of tool calls stay summarized either way.",
+        "changes": "Changes",
+        "connectors": "Connectors",
+        "outputs": "Outputs",
+        "files": "Files",
+        "activity": "Activity",
+        "turns": "Turns",
+        "tools": "Tools",
+        "sites": "Sites",
+        "fromSendingToTheFirst": "From sending to the first thing the model wrote",
+        "firstToken": "First token",
+        "lastTurn": "Last turn",
+        "allTools": "All tools",
+        "sitesVisited": "Sites visited",
+        "nothingToShowYetThis": "Nothing to show yet. This fills in as the conversation goes on.",
+        "percentUsed": "{{percent}}% used",
+        "tokensUsed": "{{value}} tokens",
+        "compactsAt": "The conversation is compacted by itself at {{percent}}%",
+        "andMore": "and {{total}} more"
+      },
+      "shellPanel": {
+        "thisBuildHasNoShell": "This build has no shell bridge.",
+        "noProjectFolder": "No project folder",
+        "thisConversationHasNoWorkspace": "This conversation has no workspace folder yet, so there is nowhere to open a shell.",
+        "shell": "Shell",
+        "clear": "Clear",
+        "restart": "Restart"
+      },
+      "subagentPanel": {
+        "waitingForSubAgent": "Waiting for sub-agent…",
+        "cancelling": "Cancelling…",
+        "cancel": "Cancel",
+        "agentIsStarting": "Agent is starting…",
+        "failed": "failed",
+        "noFinalOutputWasCaptured": "No final output was captured.",
+        "agentOutput": "Agent output",
+        "turns_one": "{{count}} turn",
+        "turns_other": "{{count}} turns",
+        "tokensInOut": "{{input}} in / {{output}} out"
+      },
+      "xlsxPreviewPanel": {
+        "thisSheetIsEmpty": "This sheet is empty.",
+        "showingFirst": "Showing the first {{rows}} rows.",
+        "loading": "Loading {{name}}…",
+        "couldntLoad": "Couldn't load this spreadsheet: {{message}}"
+      },
+      "docxPreviewPanel": {
+        "loading": "Loading {{name}}…",
+        "couldntLoad": "Couldn't load this document: {{message}}"
+      },
+      "pdfViewerPanel": {
+        "couldntLoad": "Couldn't load this PDF: {{message}}"
+      },
+      "pptxPreviewPanel": {
+        "loading": "Loading {{name}}...",
+        "couldntLoad": "Couldn't load this presentation: {{message}}"
+      }
+    },
+    "richblocks": {
+      "view": {
+        "charts": {
+          "chartShell": {
+            "chart": "Chart"
+          }
+        },
+        "components": {
+          "architecture": {
+            "architecture": "Architecture",
+            "status": {
+              "todo": "To do",
+              "running": "Running",
+              "done": "Done",
+              "failed": "Failed"
+            }
+          },
+          "charts": {
+            "barChart": "Bar chart",
+            "lineChart": "Line chart",
+            "pieChart": "Pie chart",
+            "scatterChart": "Scatter chart"
+          },
+          "data": {
+            "table": "Table"
+          },
+          "plot": {
+            "aPlotNeedsXminBelow": "A plot needs xmin below xmax.",
+            "plot": "Plot"
+          },
+          "stats": {
+            "histogram": "Histogram",
+            "heatmap": "Heatmap",
+            "binTitle": "{{from}} to {{to}}: {{count}}"
+          },
+          "forms": {
+            "sent": "Sent",
+            "words": "words",
+            "fillIn": "Fill in the fields to continue.",
+            "needsConversation": "Open the conversation to send.",
+            "wait": "Wait for the answer to finish.",
+            "willSend": "Sends: {{text}}",
+            "copy": "Copy",
+            "copied": "Copied",
+            "to": "To",
+            "subject": "Subject",
+            "draft": "Draft",
+            "mail": "Open in mail",
+            "mailTo": "Open your mail app with a message to {{to}}?",
+            "mailNoRecipient": "Open your mail app with this message, to nobody yet?",
+            "mailOpen": "Open",
+            "mailCancel": "Cancel",
+            "sheetAdd": "Add a row",
+            "sheetRemove": "Remove row {{n}}",
+            "sheetSend": "Send my table"
+          },
+          "quiz": {
+            "send": "Send my result",
+            "correct": "Right",
+            "wrong": "Wrong",
+            "score": "Score: {{score}} / {{total}}",
+            "retry": "Try again",
+            "flip": "Show the answer",
+            "showFront": "Show the question",
+            "again": "To review",
+            "knew": "I knew it",
+            "cardOf": "Card {{n}} of {{total}}",
+            "cardsDone": "{{known}} known out of {{total}}",
+            "cards": "Flashcards",
+            "shuffle": "Shuffle",
+            "keys": "Space turns the card · K known · U to review"
+          }
+        },
+        "expand": {
+          "downloadMenu": {
+            "couldNotSaveTheImage": "Could not save the image",
+            "download": "Download",
+            "downloadLabel": "Download {{label}}"
+          },
+          "expandable": {
+            "close": "Close",
+            "openInALargeView": "Open in a large view",
+            "openLarge": "Open {{label}} in a large view"
+          }
+        }
+      },
+      "actions": {
+        "cannotRead": "This action could not be read",
+        "openToAsk": "Open the conversation to ask",
+        "waitForAnswer": "Wait for the answer to finish"
+      }
+    },
+    "streaming": {
+      "useChatStream": {
+        "emptyResponse": "(empty response)",
+        "reconnecting": "> Connection lost. Reconnecting (attempt {{attempt}}/{{max}})…"
+      },
+      "streamErrors": {
+        "authTitle": "Provider key refused",
+        "authHint": "The provider did not accept the API key. Check it in Config, under Providers.",
+        "accessTitle": "Provider access error",
+        "accessHint": "The key works but its plan or region does not include this model. Pick another model or check the plan.",
+        "rate_limitTitle": "Provider rate limit",
+        "rate_limitHint": "The provider is limiting requests. Wait a moment and send again, or switch model.",
+        "quotaTitle": "Provider credit exhausted",
+        "quotaHint": "The account has no credit left for this provider. Top it up, or switch to another provider.",
+        "context_lengthTitle": "Conversation too long for this model",
+        "context_lengthHint": "The conversation no longer fits the model. Compact it from the session panel, or continue with a model that has a larger window.",
+        "modelTitle": "Model unavailable",
+        "modelHint": "The provider does not serve this model. Choose another one from the model selector.",
+        "timeoutTitle": "The provider took too long",
+        "timeoutHint": "No answer came in time. Send again; if it keeps happening, try another model.",
+        "networkTitle": "Connection error",
+        "networkHint": "The provider could not be reached. Check the connection (or the local model server) and send again.",
+        "providerTitle": "Provider error",
+        "providerHint": "The provider failed on its side. Send again in a moment, or switch model.",
+        "invalid_requestTitle": "Request refused",
+        "invalid_requestHint": "The provider rejected the request as invalid. Details are below.",
+        "internalTitle": "Something went wrong",
+        "internalHint": "Details are below. Sending again may work."
+      },
+      "retrying": "Connection lost: trying again in {{seconds}} s (attempt {{attempt}})"
+    },
+    "tools": {
+      "board": {
+        "read": {
+          "doing": "Reading the board",
+          "done": "Read the board",
+          "not": "Read the board"
+        },
+        "add": {
+          "doing": "Adding a card",
+          "done": "Added a card",
+          "not": "Add a card"
+        },
+        "update": {
+          "doing": "Changing a card",
+          "done": "Changed a card",
+          "not": "Change a card"
+        },
+        "move": {
+          "doing": "Moving a card",
+          "done": "Moved a card",
+          "not": "Move a card"
+        },
+        "cards_one": "{{count}} card",
+        "cards_other": "{{count}} cards",
+        "empty": "No card",
+        "text": "Description",
+        "link": "Link",
+        "addMilestone": {
+          "doing": "Adding a milestone",
+          "done": "Added a milestone",
+          "not": "Add a milestone"
+        },
+        "updateMilestone": {
+          "doing": "Changing a milestone",
+          "done": "Changed a milestone",
+          "not": "Change a milestone"
+        },
+        "setBrief": {
+          "doing": "Writing the project brief",
+          "done": "Wrote the project brief",
+          "not": "Write the project brief"
+        },
+        "reach": {
+          "doing": "Declaring a milestone reached",
+          "done": "Milestone reached",
+          "not": "Declare a milestone reached"
+        },
+        "milestones": "Milestones",
+        "reason": "Reason",
+        "cleared": "Cleared"
+      },
+      "agentToolView": {
+        "continues": "Continue",
+        "completed": "Completed",
+        "failed": "Failed",
+        "runningInBackground": "Running in background…",
+        "running": "Running…"
+      },
+      "common": {
+        "copy": "Copy"
+      },
+      "diffView": {
+        "copyDiff": "Copy diff"
+      },
+      "permissionCard": {
+        "deny": "Deny",
+        "alwaysAllow": "Always allow",
+        "allowOnce": "Allow once",
+        "allowRun": "Allow the agent to run",
+        "allowRunEnd": "?"
+      },
+      "quietToolGroup": {
+        "thinking": "Thinking",
+        "timeSpentThinking": "Time spent thinking"
+      },
+      "renderers": {
+        "askUserToolView": {
+          "waitingForYourAnswerAbove": "Waiting for your answer above the message box.",
+          "noAnswerRecordedYet": "No answer recorded yet.",
+          "waitingForTheUserResponse": "Waiting for the user response.",
+          "error": "Error"
+        },
+        "bashToolView": {
+          "copy": "Copy",
+          "output": "Output",
+          "error": "Error",
+          "errorOutput": "Error output",
+          "outsideSandbox": "Outside the sandbox",
+          "running": "running",
+          "timedOut": "timed out",
+          "signal": "ended by a signal",
+          "exit": "exit {{code}}",
+          "noOutput": "No output",
+          "refused": "Refused by the sandbox:"
+        },
+        "browserToolView": {
+          "error": "Error",
+          "fullPage": "Full page",
+          "viewport": "Viewport",
+          "browserScreenshot": "Browser screenshot",
+          "result": "Result"
+        },
+        "editToolView": {
+          "error": "Error"
+        },
+        "genericToolView": {
+          "input": "Input"
+        },
+        "globToolView": {
+          "error": "Error",
+          "noMatchesFound": "No matches found.",
+          "matches_one": "{{count}} match",
+          "matches_other": "{{count}} matches"
+        },
+        "grepToolView": {
+          "error": "Error"
+        },
+        "imageGenToolView": {
+          "prompt": "Prompt",
+          "error": "Error",
+          "revisedPrompt": "Revised prompt",
+          "result": "Result"
+        },
+        "jsonToolView": {
+          "error": "Error",
+          "result": "Result"
+        },
+        "knowledgeReadToolView": {
+          "document": "Document",
+          "readToEnd": "Read to the end: {{total}} characters",
+          "readRange": "Read {{from}} to {{to}} of {{total}} characters, the agent reads on from {{to}}",
+          "page": "Page {{page}}"
+        },
+        "knowledgeSearchToolView": {
+          "theReferenceTheAnswerCites": "The reference the answer cites it by",
+          "showLess": "Show less",
+          "showMore": "Show more",
+          "openDocument": "Open document",
+          "search": "Search",
+          "searchingTheCollections": "Searching the collections",
+          "noPassageMatched": "No passage matched",
+          "nothingInTheCollectionsAnswers": "Nothing in the collections answers this search. The agent may try other words.",
+          "percentMatch": "{{percent}}% match",
+          "openAt": "Open at {{pages}}"
+        },
+        "listDirectoryToolView": {
+          "error": "Error",
+          "emptyDirectory": "Empty directory.",
+          "items_one": "{{count}} item",
+          "items_other": "{{count}} items",
+          "truncated": " (truncated)"
+        },
+        "mathToolView": {
+          "result": "Result"
+        },
+        "mcpToolView": {
+          "noArguments": "No arguments.",
+          "result": "Result",
+          "error": "Error"
+        },
+        "notebookToolView": {
+          "error": "Error"
+        },
+        "patchToolView": {
+          "error": "Error",
+          "changes": "Changes"
+        },
+        "proseToolView": {
+          "error": "Error",
+          "output": "Output"
+        },
+        "ragSearchToolView": {
+          "results": "Results",
+          "error": "Error",
+          "sourcesTotal": "Sources ({{total}})",
+          "percentMatch": "{{percent}}% match"
+        },
+        "readToolView": {
+          "error": "Error"
+        },
+        "silentToolView": {
+          "files": "Files",
+          "failed": "failed"
+        },
+        "sttToolView": {
+          "error": "Error",
+          "transcript": "Transcript"
+        },
+        "ttsToolView": {
+          "text": "Text",
+          "error": "Error",
+          "audio": "Audio",
+          "voice": "voice: {{voice}}",
+          "chars": "{{value}} chars"
+        },
+        "webFetchToolView": {
+          "webFetch": "Web Fetch",
+          "noContentExtracted": "No content extracted."
+        },
+        "webSearchToolView": {
+          "limitedSources": "This search used only the sources that need no key (Wikipedia, DuckDuckGo instant answers, Stack Overflow, Hacker News), not the whole web. Add a search provider in Settings, Web search, for real results.",
+          "webSearch": "Web Search",
+          "showFewerSources": "Show fewer sources",
+          "noResultsForThisSearch": "No results for this search.",
+          "selectedResults_one": "{{count}} selected result",
+          "selectedResults_other": "{{count}} selected results",
+          "noSelectedResults": "No selected results",
+          "viewAllSources": "View all sources ({{total}})"
+        },
+        "writeToolView": {
+          "error": "Error"
+        }
+      },
+      "toolLineItem": {
+        "browser": "Browser",
+        "files": "Files",
+        "failed": "failed",
+        "completed": "Completed",
+        "copy": "Copy",
+        "preview": "Preview",
+        "openInFiles": "Open in Files",
+        "moreFiles_one": "+{{count}} more",
+        "moreFiles_other": "+{{count}} more"
+      }
+    },
+    "workflow": {
+      "label": "Workflow:",
+      "none": "None",
+      "noneHint": "A plain answer, as usual.",
+      "pickerHint": "Send this message as a workflow: the host takes it through its steps.",
+      "runTitle": "Workflow run: {{name}}",
+      "stop": "Stop",
+      "round": "round {{round}}",
+      "tokens": "{{count}} tok",
+      "openStep": "Open this step",
+      "changesPlaceholder": "What to change in the plan",
+      "askChanges": "Ask for changes",
+      "approvePlan": "Approve the plan",
+      "planRejected": "The person rejected this plan: rework it.",
+      "step": {
+        "plan": "Plan",
+        "build": "Build",
+        "checks": "Checks",
+        "review": "Review",
+        "pull_request": "Pull request",
+        "merge": "Merge"
+      },
+      "state": {
+        "running": "Running",
+        "waiting_plan": "Waiting for you",
+        "done": "Done",
+        "stopped": "Stopped",
+        "failed": "Failed",
+        "interrupted": "Interrupted",
+        "waiting_push": "Waiting for your push",
+        "waiting_merge": "Waiting for your merge"
+      },
+      "openRuns": "Open the runs",
+      "stopFailed": "The run could not be stopped: {{reason}}",
+      "cancel": "Cancel",
+      "sendChanges": "Send",
+      "runsPanel": "Workflow runs",
+      "close": "Close",
+      "noRuns": "No run in this conversation yet.",
+      "totalTokens": "{{count}} tokens in all",
+      "runsCount": "Runs ({{count}})",
+      "couldNotRun": "could not run",
+      "timedOut": "timed out",
+      "exitCode": "exit {{code}}, {{duration}}",
+      "againstPlan": "against plan v{{version}}",
+      "findings": "Findings",
+      "noFindings": "None.",
+      "judged": "What was judged",
+      "proven": "What was proven (the host's checks)",
+      "notProven": "The checks had not run.",
+      "stepGone": "This step is no longer here.",
+      "noChecks": "Nothing ran.",
+      "reviewing": "The reviewer is reading the change…",
+      "noVerdict": "No verdict.",
+      "openReviewerSession": "Open the reviewer's session",
+      "decision": {
+        "approve": "Approved",
+        "changes": "Changes asked",
+        "block": "Blocked"
+      },
+      "severity": {
+        "blocker": "blocker",
+        "major": "major",
+        "minor": "minor",
+        "nit": "nit"
+      },
+      "stepState": {
+        "running": "running",
+        "done": "done",
+        "skipped": "skipped",
+        "failed": "failed"
+      },
+      "push": "Push and open the pull request",
+      "pushHint": "Sends the branch to the remote and opens the pull request. Nothing leaves your machine before you click.",
+      "merge": "Merge",
+      "mergeHint": "Merges the pull request. The host never merges alone.",
+      "openPullRequest": "Pull request #{{number}}",
+      "git": {
+        "branch": "Branch",
+        "into": "Into",
+        "commit": "Commit",
+        "pullRequest": "Pull request"
+      }
+    }
+  },
+  "ui": {
+    "markdownView": {
+      "copied": "Copied",
+      "copy": "Copy",
+      "renderingDiagram": "Rendering diagram…",
+      "invalidChartJson": "Invalid chart JSON",
+      "chartConfigNeedsAType": "Chart config needs a \"type\" and \"data\" field",
+      "image": "Image",
+      "open": "Open",
+      "diagramFailed": "Diagram failed to render: {{error}}",
+      "chartFailed": "Chart failed to render: {{error}}"
+    },
+    "selectorPill": {
+      "search": "Search",
+      "noMatch": "No match."
+    }
+  },
+  "hooks": {
+    "useSessionPanelToggles": {
+      "session": "Session",
+      "browser": "Browser",
+      "terminal": "Terminal",
+      "files": "Files"
+    },
+    "useUpdateNotice": {
+      "ready": "Seshat Studio {{version}} is ready",
+      "restart": "Restart the app to install it."
+    }
+  }
+}

@@ -1,0 +1,135 @@
+{
+  "page": {
+    "title": "Workflows",
+    "loading": "Loading the workflows...",
+    "error": "The workflows could not be read.",
+    "retry": "Try again",
+    "empty": "No workflow is installed.",
+    "steps_one": "{{count}} step",
+    "steps_other": "{{count}} steps",
+    "subtitle": "How a request goes from an idea to a reviewed change.",
+    "open": "Open",
+    "search": "Search workflows by name, description or step",
+    "filter": {
+      "all": "All workflows",
+      "pull_request": "Opens a pull request",
+      "in_place": "Works in place"
+    },
+    "badge": {
+      "pull_request": "Pull request",
+      "in_place": "In place"
+    },
+    "sortBy": "Sort by",
+    "sort": {
+      "name": "Name",
+      "steps": "Steps"
+    },
+    "layout": "Layout",
+    "layouts": {
+      "grid": "Grid",
+      "list": "List"
+    },
+    "rounds_one": "{{count}} review round",
+    "rounds_other": "up to {{count}} review rounds",
+    "noMatch": "No workflow matches your search."
+  },
+  "canvas": {
+    "horizontal": "Horizontal",
+    "vertical": "Vertical",
+    "unlock": "Move the steps",
+    "lock": "Lock the steps",
+    "newChat": "New conversation",
+    "agentFailed": "The conversation could not be opened.",
+    "history": "History",
+    "agent": "Workflow agent",
+    "run": "Run",
+    "runSoon": "Running a workflow from here is coming. For now, pick it in a project's conversation.",
+    "historyEmpty": "The runs of this workflow will be listed here.",
+    "soon": "Coming soon",
+    "notFound": "This workflow does not exist.",
+    "changes": "Changes asked: back to the build (up to {{count}} times)",
+    "changesNoLimit": "Changes asked: back to the build"
+  },
+  "gate": {
+    "plan_approval": "You approve the plan",
+    "push_approval": "You decide the push"
+  },
+  "steps": {
+    "plan": {
+      "name": "Plan",
+      "about": "The agent reads the project and writes a plan. It changes nothing: you approve the plan first."
+    },
+    "build": {
+      "name": "Build",
+      "about": "The agent carries out the approved plan, or the request, and changes the files."
+    },
+    "checks": {
+      "name": "Checks",
+      "about": "The host runs the project's confirmed checks itself and keeps their results."
+    },
+    "review": {
+      "name": "Review",
+      "about": "A reviewer who did not see the build reads the change and gives a verdict."
+    },
+    "pull_request": {
+      "name": "Pull request",
+      "about": "The host commits the change with the run's spec and log, then waits: you decide whether to push and open the pull request."
+    },
+    "merge": {
+      "name": "Merge",
+      "about": "The pull request waits for you to merge it, here or on the forge. The host never merges alone."
+    }
+  },
+  "step": {
+    "writes": "Changes files",
+    "writesLong": "It may change files in the project.",
+    "readsOnly": "It does not change files."
+  },
+  "access": {
+    "read_only": {
+      "short": "Read only",
+      "long": "Read-only tools: it can read the project and submit its result, and cannot change anything."
+    },
+    "agent": {
+      "short": "Your tools",
+      "long": "Your usual tools, under your permission mode: what you did not allow asks you first."
+    },
+    "host": {
+      "short": "No model",
+      "long": "No model and no tools: the host does this step itself."
+    }
+  },
+  "given": {
+    "request": "Your request",
+    "plan": "The approved plan",
+    "findings": "The review's findings, from the second round",
+    "checks": "The project's checks and their results",
+    "verdict": "The review's verdict",
+    "pull_request": "The open pull request"
+  },
+  "ends": {
+    "plan_submitted": "The agent submits a plan; then the run waits for your decision.",
+    "turn_ended": "The agent stops after its work.",
+    "checks_run": "Every confirmed check has run (a check that is not confirmed is skipped, and the step says so).",
+    "verdict_submitted": "The reviewer submits its verdict: approve, changes or block.",
+    "pull_request_opened": "You agreed to the push: the branch is on the remote and the pull request is open.",
+    "merged": "The pull request is merged, by you here or on the forge."
+  },
+  "detail": {
+    "title": "The step in detail",
+    "close": "Close",
+    "stepNumber": "Step {{number}}",
+    "runsAs": "Who runs it",
+    "ownAgent": "Your own agent and model, as for any task.",
+    "preset": "The \"{{name}}\" agent preset.",
+    "noModel": "The host: no model is called.",
+    "tools": "Tools",
+    "ownTools": "Only this step has:",
+    "given": "What it is given",
+    "ends": "It ends when",
+    "instruction": "What it is told",
+    "placeholders": "The parts in braces are filled in by the run.",
+    "noInstruction": "Nothing: the host does this step itself.",
+    "prompt": "The \"{{name}}\" preset's own prompt"
+  }
+}

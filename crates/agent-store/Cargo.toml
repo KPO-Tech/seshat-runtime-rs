@@ -1,0 +1,54 @@
+[package]
+name = "seshat-agent-store"
+description = "Persistent stores of the Seshat agent library: sessions in SQLite."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[dependencies]
+seshat-core-types.workspace = true
+seshat-agent-loop.workspace = true
+seshat-agent-graph.workspace = true
+# 9.6: long-term memory in SQLite.
+seshat-agent-memory.workspace = true
+serde_json.workspace = true
+serde.workspace = true
+tokio = { workspace = true, features = ["rt"] }
+rusqlite = { workspace = true, optional = true }
+
+[features]
+# The SQLite session store.
+sqlite = ["dep:rusqlite"]
+
+[dev-dependencies]
+# 14.18f2: the live test set calls an OpenAI-compatible model.
+seshat-model-api = { workspace = true, features = ["openai"] }
+seshat-agent-tools.workspace = true
+schemars.workspace = true
+futures-util.workspace = true
+tempfile.workspace = true
+# To write a newer schema version into a test file.
+rusqlite.workspace = true
+tokio = { workspace = true, features = ["rt", "macros", "time"] }
+
+[[test]]
+name = "suite"
+required-features = ["sqlite"]
+
+[[test]]
+name = "records"
+required-features = ["sqlite"]
+
+[[test]]
+name = "test_set"
+required-features = ["sqlite"]
+
+[[test]]
+name = "test_set_live"
+required-features = ["sqlite"]
+
+[lints]
+workspace = true

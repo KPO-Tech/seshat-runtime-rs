@@ -1,0 +1,268 @@
+{
+  "started_epoch_s": 1795914573,
+  "queries": [
+    {
+      "query": "rust reqwest timeout configuration",
+      "ms": 564,
+      "failed": null,
+      "notes": [
+        "DuckDuckGo blocked the request (DuckDuckGo answered a challenge page (captcha or rate limit)), left out for an hour",
+        "Mojeek blocked the request (Mojeek answered a challenge page (captcha or rate limit)), left out for an hour"
+      ],
+      "hits": [],
+      "pool": []
+    },
+    {
+      "query": "git undo last commit keep changes",
+      "ms": 380,
+      "failed": null,
+      "notes": [
+        "DuckDuckGo is resting: DuckDuckGo answered a challenge page (captcha or rate limit)",
+        "Mojeek is resting: Mojeek answered a challenge page (captcha or rate limit)"
+      ],
+      "hits": [
+        {
+          "rank": 1,
+          "title": "How to undo the last commit in git, but keep my changes as unstaged?",
+          "url": "https://stackoverflow.com/questions/22355612/how-to-undo-the-last-commit-in-git-but-keep-my-changes-as-unstaged",
+          "score": 1.0,
+          "engines": [
+            "stackexchange"
+          ],
+          "snippet": "A Stack Overflow question, answered, score 59; tags: git, git-revert, git-stage."
+        },
+        {
+          "rank": 2,
+          "title": "git revert commit/push but keep changes",
+          "url": "https://stackoverflow.com/questions/10184637/git-revert-commit-push-but-keep-changes",
+          "score": 0.984,
+          "engines": [
+            "stackexchange"
+          ],
+          "snippet": "A Stack Overflow question, answered, score 23; tags: git, commit, revert."
+        },
+        {
+          "rank": 3,
+          "title": "How can I efficiently undo multiple recent commits in Git without losing changes?",
+          "url": "https://stackoverflow.com/questions/79209624/how-can-i-efficiently-undo-multiple-recent-commits-in-git-without-losing-changes",
+          "score": 0.924,
+          "engines": [
+            "stackexchange"
+          ],
+          "snippet": "A Stack Overflow question, answered, score -1; tags: git."
+        }
+      ],
+      "pool": []
+    },
+    {
+      "query": "postgres index not used",
+      "ms": 342,
+      "failed": null,
+      "notes": [
+        "DuckDuckGo is resting: DuckDuckGo answered a challenge page (captcha or rate limit)",
+        "Mojeek is resting: Mojeek answered a challenge page (captcha or rate limit)"
+      ],
+      "hits": [
+        {
+          "rank": 1,
+          "title": "postgres index not used",
+          "url": "https://stackoverflow.com/questions/40176337/postgres-index-not-used",
+          "score": 1.0,
+          "engines": [
+            "stackexchange"
+          ],
+          "snippet": "A Stack Overflow question, answered, score 2; tags: postgresql, indexing."
+        },
+        {
+          "rank": 2,
+          "title": "Postgres GIN index not used",
+          "url": "https://stackoverflow.com/questions/75594185/postgres-gin-index-not-used",
+          "score": 0.984,
+          "engines": [
+            "stackexchange"
+          ],
+          "snippet": "A Stack Overflow question, not answered yet, score 0; tags: sql, postgresql."
+        },
+        {
+          "rank": 3,
+          "title": "Expression index",
+          "url": "https://en.wikipedia.org/wiki/Expression_index",
+          "score": 0.726,
+          "engines": [
+            "wikipedia"
+          ],
+          "snippet": "databases which support expression indexes include: IBM Db2 (since version 10.5), Oracle Database (since release 8i.) and PostgreSQL (since at least version 7)"
+        }
+      ],
+      "pool": []
+    },
+    {
+      "query": "sqlite fts5 porter tokenizer",
+      "ms": 261,
+      "failed": null,
+      "notes": [
+        "DuckDuckGo is resting: DuckDuckGo answered a challenge page (captcha or rate limit)",
+        "Mojeek is resting: Mojeek answered a challenge page (captcha or rate limit)"
+      ],
+      "hits": [
+        {
+          "rank": 1,
+          "title": "How do I use the trigram tokenizer/similarity option with Peewee and SQLite's FTS5?",
+          "url": "https://stackoverflow.com/questions/69604836/how-do-i-use-the-trigram-tokenizer-similarity-option-with-peewee-and-sqlites-ft",
+          "score": 1.0,
+          "engines": [
+            "stackexchange"
+          ],
+          "snippet": "A Stack Overflow question, answered, score 0; tags: sqlite, peewee, fts5."
+        }
+      ],
+      "pool": []
+    },
+    {
+      "query": "python reverse a string",
+      "ms": 414,
+      "failed": null,
+      "notes": [
+        "DuckDuckGo is resting: DuckDuckGo answered a challenge page (captcha or rate limit)",
+        "Mojeek is resting: Mojeek answered a challenge page (captcha or rate limit)"
+      ],
+      "hits": [
+        {
+          "rank": 1,
+          "title": "How do I reverse a string in Python?",
+          "url": "https://stackoverflow.com/questions/931092/how-do-i-reverse-a-string-in-python",
+          "score": 1.0,
+          "engines": [
+            "stackexchange"
+          ],
+          "snippet": "A Stack Overflow question, answered, score 1718; tags: python, string."
+        },
+        {
+          "rank": 2,
+          "title": "How do I parse a string to a float or int?",
+          "url": "https://stackoverflow.com/questions/379906/how-do-i-parse-a-string-to-a-float-or-int",
+          "score": 0.984,
+          "engines": [
+            "stackexchange"
+          ],
+          "snippet": "A Stack Overflow question, answered, score 2787; tags: python, parsing, floating-point, type-conversion, integer."
+        },
+        {
+          "rank": 3,
+          "title": "Comparison of programming languages (string functions)",
+          "url": "https://en.wikipedia.org/wiki/Comparison_of_programming_languages_(string_functions)",
+          "score": 0.786,
+          "engines": [
+            "wikipedia"
+          ],
+          "snippet": "returns \"olleh\" # Example in Python \"hello\"[::-1] # returns \"olleh\" ; Example in Scheme (use-modules (srfi srfi-13)) (string-reverse \"hello\") ; returns \"olleh\""
+        },
+        {
+          "rank": 4,
+          "title": "What's the best way to reverse a string in Python?",
+          "url": "https://dbader.org/blog/python-reverse-string#info",
+          "score": 0.714,
+          "engines": [
+            "hackernews"
+          ],
+          "snippet": "On Hacker News: 4 points, 0 comments."
+        },
+        {
+          "rank": 5,
+          "title": "Shortest way to reverse a string in programming languages",
+          "url": "https://news.ycombinator.com/item?id=8558429",
+          "score": 0.703,
+          "engines": [
+            "hackernews"
+          ],
+          "snippet": "On Hacker News: 2 points, 6 comments."
+        }
+      ],
+      "pool": []
+    },
+    {
+      "query": "photosynthèse définition simple",
+      "ms": 422,
+      "failed": null,
+      "notes": [
+        "DuckDuckGo is resting: DuckDuckGo answered a challenge page (captcha or rate limit)",
+        "Mojeek is resting: Mojeek answered a challenge page (captcha or rate limit)",
+        "Stack Overflow and Hacker News were not asked: the question names no code and no news"
+      ],
+      "hits": [
+        {
+          "rank": 1,
+          "title": "anouslascience.frhttps://anouslascience.fr › photosynthese-expliquee-simplement...",
+          "url": "https://anouslascience.fr/photosynthese-expliquee-simplement-comprendre-le-mecanisme-etape-par-etape-et-son-role-dans-la-vie-des-plantes/",
+          "score": 0.953,
+          "engines": [
+            "bing"
+          ],
+          "snippet": "Photosynth&#232;se expliqu&#233;e simplement : comprendre le m&#233;canisme …30 juil. 2026&nbsp;&#0183;&#32;La photosynth&#232;se est le processus par lequel une plante transforme l’&#233;nergie lumineuse en &#233;nergie utilisable. En …Lire la suite"
+        },
+        {
+          "rank": 2,
+          "title": "growled.frhttps://www.growled.fr › ... › photosynthese › photosynthese-definition-simple",
+          "url": "https://www.growled.fr/blog-lampe-horticole/photosynthese/photosynthese-definition-simple",
+          "score": 0.924,
+          "engines": [
+            "bing"
+          ],
+          "snippet": "Photosynth&#232;se d&#233;finition simple : processus des plantes3 janv. 2026&nbsp;&#0183;&#32;Voici la d&#233;finition de la photosynth&#232;se en termes simples : gr&#226;ce &#224; leurs feuilles, les plantes vertes transforment la …Lire la suite"
+        }
+      ],
+      "pool": []
+    },
+    {
+      "query": "reciprocal rank fusion formula",
+      "ms": 297,
+      "failed": null,
+      "notes": [
+        "DuckDuckGo is resting: DuckDuckGo answered a challenge page (captcha or rate limit)",
+        "Mojeek is resting: Mojeek answered a challenge page (captcha or rate limit)",
+        "Stack Overflow and Hacker News were not asked: the question names no code and no news"
+      ],
+      "hits": [
+        {
+          "rank": 1,
+          "title": "List of statistics articles",
+          "url": "https://en.wikipedia.org/wiki/List_of_statistics_articles",
+          "score": 1.0,
+          "engines": [
+            "wikipedia"
+          ],
+          "snippet": "circular quantities Mean percentage error Mean preserving spread Mean reciprocal rank Mean signed difference Mean square quantization error Mean square weighted"
+        },
+        {
+          "rank": 2,
+          "title": "Vertex operator algebra",
+          "url": "https://en.wikipedia.org/wiki/Vertex_operator_algebra",
+          "score": 0.968,
+          "engines": [
+            "wikipedia"
+          ],
+          "snippet": "q1/24 times the weight −1/2 modular form 1/η (the reciprocal of the Dedekind eta function). The rank n free boson then has an n parameter family of Virasoro"
+        },
+        {
+          "rank": 3,
+          "title": "Positional voting",
+          "url": "https://en.wikipedia.org/wiki/Positional_voting",
+          "score": 0.938,
+          "engines": [
+            "wikipedia"
+          ],
+          "snippet": "progression going up in rank order while r is the complementary common ratio descending in rank. Therefore, r is the reciprocal of R and the r ratios are"
+        }
+      ],
+      "pool": []
+    },
+    {
+      "query": "temps de cuisson oeuf dur",
+      "ms": 283,
+      "failed": "the keyless sources found nothing relevant for “temps de cuisson oeuf dur” (DuckDuckGo is resting: DuckDuckGo answered a challenge page (captcha or rate limit); Mojeek is resting: Mojeek answered a challenge page (captcha or rate limit); Stack Overflow and Hacker News were not asked: the question names no code and no news; 10 results talked about another subject and were dropped)",
+      "notes": [],
+      "hits": [],
+      "pool": []
+    }
+  ]
+}

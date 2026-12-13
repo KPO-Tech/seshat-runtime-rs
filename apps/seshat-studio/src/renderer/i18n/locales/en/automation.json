@@ -1,0 +1,23 @@
+{
+  "title": "Scheduled tasks",
+  "subtitle": "Work the agent runs by itself, once or on a schedule.",
+  "loading": "Loading the tasks…",
+  "error": "The tasks could not be read.",
+  "retry": "Retry",
+  "empty": {
+    "title": "No scheduled task yet",
+    "body": "Ask the agent in a conversation, for example: \"every weekday at 8, summarise the news about my project\". It makes the task, and it shows here."
+  },
+  "status": { "active": "Active", "paused": "Paused", "done": "Done", "running": "Running" },
+  "mode": { "auto": "Can change files", "autoHint": "This task may change files and run commands without asking." },
+  "trigger": { "cron": "Cron {{expr}} (UTC)", "every": "Every {{interval}}", "once": "Once, {{at}}" },
+  "fact": { "schedule": "Schedule", "next": "Next run", "last": "Last run", "runs": "Runs", "none": "—", "never": "Never" },
+  "run": { "running": "Running", "success": "Done", "error": "Failed" },
+  "runNow": "Run now",
+  "pause": "Pause",
+  "resume": "Resume",
+  "delete": "Delete",
+  "openConversation": "Open the conversation",
+  "history": "History ({{count}})",
+  "confirmDelete": "Delete the task \"{{name}}\" and its history?"
+}

@@ -1,0 +1,36 @@
+[package]
+name = "seshat-web-browser"
+description = "A headless browser for the Seshat agent library: pages that need JavaScript for web_fetch, and the browser tools the agent drives."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[dependencies]
+seshat-core-types.workspace = true
+# The person is asked before an action with an effect outside the browser (`Human`, `Ask::Approval`).
+seshat-core-human.workspace = true
+# An upload keeps to the working directory by the file tools' own path rule.
+seshat-agent-tools.workspace = true
+seshat-tools-files.workspace = true
+seshat-tools-process.workspace = true
+seshat-core-egress.workspace = true
+# `web_fetch` and what it shares with the browser tools: the mark on what others wrote, the reading of a page.
+seshat-web-fetch.workspace = true
+reqwest.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+schemars.workspace = true
+base64.workspace = true
+futures-util = { workspace = true, features = ["std", "sink"] }
+tokio = { workspace = true, features = ["time", "rt", "process", "io-util", "sync"] }
+# The DevTools connection to a headless Chrome or Edge, a WebSocket on loopback.
+tokio-tungstenite = { version = "0.30", default-features = false, features = ["connect"] }
+
+[dev-dependencies]
+tokio = { workspace = true, features = ["rt", "macros", "net", "io-util", "test-util"] }
+
+[lints]
+workspace = true

@@ -1,0 +1,198 @@
+{
+  "backend": "the app's browser (attached)",
+  "latency": {
+    "browser_click": {
+      "p50_ms": 518.8749,
+      "p95_ms": 601.9885,
+      "runs": 20
+    },
+    "browser_extract": {
+      "p50_ms": 29.181700000000003,
+      "p95_ms": 32.4738,
+      "runs": 20
+    },
+    "browser_navigate": {
+      "p50_ms": 534.0899999999999,
+      "p95_ms": 569.3199,
+      "runs": 20
+    },
+    "browser_screenshot": {
+      "p50_ms": 53.2502,
+      "p95_ms": 64.95389999999999,
+      "runs": 20
+    },
+    "browser_snapshot": {
+      "p50_ms": 16.125799999999998,
+      "p95_ms": 28.343500000000002,
+      "runs": 20
+    },
+    "browser_type": {
+      "p50_ms": 7.7184,
+      "p95_ms": 40.9184,
+      "runs": 20
+    }
+  },
+  "observation_size": [
+    {
+      "extract": {
+        "chars": 799,
+        "tokens_est": 200
+      },
+      "interactive_elements_on_page": 23,
+      "items": 10,
+      "raw_html_chars": 3341,
+      "raw_html_tokens_est": 836,
+      "snapshot_default": {
+        "chars": 1658,
+        "elements": 23,
+        "tokens_est": 415
+      },
+      "snapshot_wide": {
+        "chars": 1658,
+        "elements": 23,
+        "tokens_est": 415
+      }
+    },
+    {
+      "extract": {
+        "chars": 6921,
+        "tokens_est": 1731
+      },
+      "interactive_elements_on_page": 203,
+      "items": 100,
+      "raw_html_chars": 29622,
+      "raw_html_tokens_est": 7406,
+      "snapshot_default": {
+        "chars": 5761,
+        "elements": 40,
+        "tokens_est": 1441
+      },
+      "snapshot_wide": {
+        "chars": 13653,
+        "elements": 200,
+        "tokens_est": 3414
+      }
+    },
+    {
+      "extract": {
+        "chars": 50245,
+        "tokens_est": 12562
+      },
+      "interactive_elements_on_page": 2003,
+      "items": 1000,
+      "raw_html_chars": 297823,
+      "raw_html_tokens_est": 74456,
+      "snapshot_default": {
+        "chars": 5764,
+        "elements": 40,
+        "tokens_est": 1441
+      },
+      "snapshot_wide": {
+        "chars": 57467,
+        "elements": 200,
+        "tokens_est": 14367
+      }
+    }
+  ],
+  "scenarios": {
+    "button_covered_by_a_banner": {
+      "calls_per_run": 4.0,
+      "notes": [
+        "refused=true overlay_clicked=false",
+        "refused=true overlay_clicked=false",
+        "refused=true overlay_clicked=false"
+      ],
+      "observation_tokens_est_per_run": 216,
+      "runs": 3,
+      "succeeded": 3
+    },
+    "dynamic_menu": {
+      "calls_per_run": 6.0,
+      "notes": [
+        "opened=true picked=true",
+        "opened=true picked=true",
+        "opened=true picked=true"
+      ],
+      "observation_tokens_est_per_run": 320,
+      "runs": 3,
+      "succeeded": 3
+    },
+    "form_of_six_inputs": {
+      "calls_per_run": 16.0,
+      "notes": [
+        "fields_landed=6/6 missing=[] every_action_accepted=true",
+        "fields_landed=6/6 missing=[] every_action_accepted=true",
+        "fields_landed=6/6 missing=[] every_action_accepted=true"
+      ],
+      "observation_tokens_est_per_run": 1492,
+      "runs": 3,
+      "succeeded": 3
+    },
+    "identify_30_of_90_buttons": {
+      "calls_per_run": 121.0,
+      "notes": [
+        "right=30 wrong=0 unreachable=0 ",
+        "right=30 wrong=0 unreachable=0 ",
+        "right=30 wrong=0 unreachable=0 "
+      ],
+      "observation_tokens_est_per_run": 130676,
+      "runs": 3,
+      "succeeded": 3
+    },
+    "iframe_buttons": {
+      "calls_per_run": 16.0,
+      "notes": [
+        "right=5/5",
+        "right=5/5",
+        "right=5/5"
+      ],
+      "observation_tokens_est_per_run": 1043,
+      "runs": 3,
+      "succeeded": 3
+    },
+    "link_that_opens_a_tab": {
+      "calls_per_run": 6.0,
+      "notes": [
+        "pages=1",
+        "pages=1",
+        "pages=1"
+      ],
+      "observation_tokens_est_per_run": 296,
+      "runs": 3,
+      "succeeded": 3
+    },
+    "page_reordered_under_a_stale_reference": {
+      "calls_per_run": 8.0,
+      "notes": [
+        "stale_refused=false wrong_row_clicked=false recovered=true",
+        "stale_refused=false wrong_row_clicked=false recovered=true",
+        "stale_refused=false wrong_row_clicked=false recovered=true"
+      ],
+      "observation_tokens_est_per_run": 468,
+      "runs": 3,
+      "succeeded": 3
+    },
+    "shadow_root_buttons": {
+      "calls_per_run": 16.0,
+      "notes": [
+        "right=5/5",
+        "right=5/5",
+        "right=5/5"
+      ],
+      "observation_tokens_est_per_run": 1051,
+      "runs": 3,
+      "succeeded": 3
+    },
+    "table_of_fifty_rows": {
+      "calls_per_run": 2.0,
+      "notes": [
+        "rows=50/50",
+        "rows=50/50",
+        "rows=50/50"
+      ],
+      "observation_tokens_est_per_run": 327,
+      "runs": 3,
+      "succeeded": 3
+    }
+  }
+}

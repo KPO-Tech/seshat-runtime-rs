@@ -1,0 +1,934 @@
+{
+  "layout": {
+    "confirmAction": {
+      "cancel": "Annuler",
+      "confirm": "Confirmer"
+    },
+    "backendStatus": {
+      "restarting": "Le service local s'est arrêté. Redémarrage…",
+      "ready": "Le service local est revenu.",
+      "failed": "Le service local ne redémarre pas. Relancez Seshat Studio.",
+      "dismiss": "Masquer"
+    },
+    "imageLightbox": {
+      "download": "Télécharger",
+      "close": "Fermer",
+      "zoomOut": "Zoom arrière",
+      "zoomIn": "Zoom avant"
+    },
+    "notificationBell": {
+      "notifications": "Notifications",
+      "markAllAsRead": "Tout marquer comme lu",
+      "clear": "Effacer",
+      "nothingYetWhatFinishesIn": "Rien pour l'instant. Ce qui se termine en arrière-plan, et ce qui tourne mal, est conservé ici.",
+      "unread": "Non lues",
+      "remove": "Retirer",
+      "unreadCount": "Notifications, {{unread}} non lues"
+    },
+    "rightPanelHost": {
+      "dragToResize": "Glisser pour redimensionner",
+      "backToTheDocument": "Retour au document",
+      "thePassagesThisDocumentWas": "Les passages sous lesquels ce document a été indexé",
+      "document": "Document",
+      "index": "Index",
+      "restore": "Restaurer",
+      "maximize": "Agrandir",
+      "empty": {
+        "markdown": {
+          "title": "Aperçu Markdown",
+          "description": "Le Markdown s'affiche ici à l'ouverture d'une note."
+        },
+        "pdf": {
+          "title": "Aperçu PDF",
+          "description": "Ce PDF n'a pas pu s'ouvrir."
+        },
+        "docx": {
+          "title": "Aperçu document",
+          "description": "Ce document n'a pas pu s'ouvrir."
+        },
+        "xlsx": {
+          "title": "Aperçu tableur",
+          "description": "Ce tableur n'a pas pu s'ouvrir."
+        },
+        "pptx": {
+          "title": "Aperçu présentation",
+          "description": "Cette présentation n'a pas pu s'ouvrir."
+        },
+        "artifact": {
+          "title": "Aperçu artifact",
+          "description": "Cet artifact n'a pas pu s'ouvrir."
+        }
+      }
+    },
+    "searchModal": {
+      "searchConversations": "Chercher une conversation",
+      "searchConversations2": "Chercher une conversation…",
+      "searching": "Recherche...",
+      "couldNotSearchConversations": "Recherche impossible",
+      "tryAgain": "Réessayer",
+      "noConversationsFound": "Aucune conversation trouvée",
+      "upDown": "haut/bas",
+      "navigate": "naviguer",
+      "enter": "Entrée",
+      "open": "ouvrir",
+      "esc": "Échap",
+      "close": "fermer"
+    },
+    "sessionHistoryModal": {
+      "conversationHistory": "Historique",
+      "closeHistory": "Fermer",
+      "cancel": "Annuler",
+      "deleting": "Suppression...",
+      "delete": "Supprimer",
+      "clear": "Effacer",
+      "noConversationsFound": "Aucune conversation trouvée",
+      "noConversationsYet": "Aucune conversation",
+      "filter": "Filtrer les conversations ({{scope}})...",
+      "confirmDelete": "Supprimer {{count}} ? Cette action est irréversible.",
+      "select": "Choisir {{title}}"
+    },
+    "shell": {
+      "toggleSidebar": "Basculer la barre latérale"
+    },
+    "sidebar": {
+      "recentSessions": {
+        "tasks": "Tâches",
+        "history": "Historique",
+        "running": "En cours",
+        "chatOptions": "Options du chat",
+        "rename": "Renommer",
+        "exportAsMarkdown": "Exporter en Markdown",
+        "copied": "Copié",
+        "copyAsMarkdown": "Copier en Markdown",
+        "delete": "Supprimer",
+        "noRecentChats": "Aucun chat récent"
+      },
+      "sidebar": {
+        "home": "Accueil",
+        "newTask": "Nouvelle tâche",
+        "search": "Rechercher",
+        "skills": "Skills",
+        "plugins": "Plugins",
+        "teams": "Équipes",
+        "workflows": "Workflows",
+        "automation": "Tâches planifiées",
+        "projects": "Projets",
+        "store": "Boutique",
+        "resizeSidebar": "Redimensionner les tâches",
+        "keepTasks": "Garder les tâches affichées",
+        "collapseTasks": "Replier les tâches"
+      },
+      "sidebarFooterMenu": {
+        "seshatMenu": "Menu Seshat",
+        "seshatos": "Seshat Studio",
+        "settings": "Réglages",
+        "generativeUi": "UI générative",
+        "whatSNew": "Nouveautés",
+        "admin": "Admin",
+        "signOut": "Déconnexion"
+      },
+      "taskProgress": {
+        "cancel": "Annuler",
+        "dismiss": "Ignorer",
+        "tasks": "Tâches",
+        "cancelTask": "Annuler {{title}}",
+        "running_one": "{{count}} tâche en cours",
+        "running_other": "{{count}} tâches en cours"
+      }
+    },
+    "titlebar": {
+      "language": "Langue",
+      "navigation": "Navigation",
+      "home": "Accueil",
+      "back": "Retour",
+      "forward": "Avancer",
+      "minimize": "Réduire",
+      "maximizeOrRestore": "Agrandir ou restaurer",
+      "close": "Fermer"
+    },
+    "titlebarSessionControls": {
+      "session": "Session",
+      "browser": "Navigateur",
+      "terminal": "Terminal",
+      "github": "GitHub",
+      "smart": "Intelligent",
+      "autonomous": "Autonome",
+      "fullAccess": "Accès complet",
+      "fullAccessOff": "Accès complet (à activer dans les réglages)",
+      "files": "Fichiers"
+    },
+    "updateBanner": {
+      "restarting": "Redémarrage…",
+      "restartAndInstall": "Redémarrer et installer",
+      "later": "Plus tard",
+      "ready": "Seshat Studio {{version}} est prêt. Redémarrez pour l'installer."
+    },
+    "errorBoundary": {
+      "somethingWentWrong": "Une erreur s'est produite",
+      "tryAgain": "Réessayer"
+    }
+  },
+  "setup": {
+    "componentCard": {
+      "alreadyInstalled": "Déjà installé",
+      "notInThisVersion": "Absent de cette version",
+      "skippedForNowYouCan": "Ignoré. Ajoutable plus tard dans la configuration.",
+      "installed": "Installé",
+      "recommended": "Recommandé"
+    },
+    "installProgress": {
+      "done": "Terminé",
+      "failed": "Échec",
+      "downloading": "Téléchargement",
+      "waiting": "En attente",
+      "almostDone": "Presque terminé",
+      "skipped": "Ignoré",
+      "ready": "Prêt",
+      "notInstalled": "Non installé",
+      "bytesOf": "{{received}} sur {{total}}",
+      "timeLeft": "~{{time}} restantes",
+      "tryAgainHere": "Réessayez ici ou plus tard dans la configuration."
+    },
+    "modelsChoice": {
+      "installed": "Installé",
+      "notInThisVersion": "Absent de cette version",
+      "included": "Inclus",
+      "notIncluded": "Non inclus",
+      "howToSetUp": "Comment configurer",
+      "chooseWhatToInstall": "Choisissez quoi installer",
+      "installOverview": "Récapitulatif",
+      "nothingWillBeDownloadedNow": "Rien ne sera téléchargé maintenant.",
+      "eachOneRunsOnYour": "Chacun s'exécute sur votre ordinateur et ne coûte rien.",
+      "everythingBelowRunsOnYour": "Tout ce qui suit s'exécute sur votre ordinateur et ne coûte rien.",
+      "totalSize": "Taille totale :",
+      "t0Mb": "0 Mo",
+      "notEnough": " · insuffisant",
+      "youCanAddChangeOr": "Vous pourrez tout modifier plus tard dans la configuration.",
+      "downloadRecommended": "Télécharger le recommandé",
+      "customize": "Personnaliser l'installation",
+      "skipForNow": "Plus tard",
+      "freeSpace": "Espace libre : {{size}}"
+    },
+    "providerStep": {
+      "aProvider": "Un fournisseur",
+      "ollamaAddress": "Adresse d'Ollama",
+      "theKeyIsStoredEncrypted": "La clé est stockée chiffrée sur cet ordinateur et envoyée uniquement au fournisseur.",
+      "runsOnThisComputerNo": "Tourne sur cet ordinateur, sans clé.",
+      "checking": "Vérification",
+      "connecting": "Connexion",
+      "connect": "Se connecter",
+      "saveAnyway": "Enregistrer quand même",
+      "isConnected": "{{name}} est connecté",
+      "apiKeyOf": "Clé d'API {{name}}",
+      "saveAnywayHint": "Vous pouvez l'enregistrer et la tester au premier message."
+    },
+    "setupRecap": {
+      "whatIsLeftToDo": "Ce qu'il reste à faire",
+      "stillToDo": "Reste à faire"
+    },
+    "setupShell": {
+      "seshat": "Seshat",
+      "os": " Studio"
+    },
+    "setupWizard": {
+      "connectAModel": "Connecter un modèle",
+      "seshatosAnswersThroughAModel": "Seshat Studio répond grâce à un modèle. Utilisez un fournisseur cloud avec votre propre clé, ou un fournisseur local comme Ollama. Vous pourrez en ajouter d'autres plus tard dans la configuration.",
+      "skipTheSetup": "Passer la configuration",
+      "continue": "Continuer",
+      "skipForNow": "Plus tard",
+      "back": "Retour",
+      "setUpYourLocalModels": "Configurer vos modèles locaux",
+      "downloadWhatSeshatosNeedsTo": "Téléchargez ce dont Seshat Studio a besoin pour lire des documents, nommer des conversations et vous écouter. Tout s'exécute sur votre ordinateur.",
+      "settingThingsUp": "Préparation en cours",
+      "almostThere": "Presque prêt",
+      "youReAllSet": "Tout est prêt",
+      "somethingCouldNotBeDownloaded": "Quelque chose n'a pas pu être téléchargé. Vous pouvez réessayer maintenant, ou plus tard dans la configuration. Seshat Studio fonctionne sans.",
+      "everythingYouChoseIsReady": "Tout ce que vous avez choisi est prêt. Vous pourrez le modifier plus tard dans la configuration.",
+      "tryingAgain": "Nouvel essai",
+      "tryAgain": "Réessayer",
+      "openSeshatos": "Ouvrir Seshat Studio",
+      "downloadAndContinue": "Télécharger et continuer ({{size}})",
+      "allAtOnce": "Tout se télécharge en même temps, donc cela dure aussi longtemps que le plus gros.",
+      "fewMinutes": "Cela prend quelques minutes, selon votre connexion.",
+      "leaveOpen": "Laissez cette fenêtre ouverte."
+    },
+    "componentCards": {
+      "titleTitle": "Titres auto",
+      "titleTagline": "Nomme vos conversations pour vous, avec un petit modèle qui tourne à côté de la réponse.",
+      "speechTitle": "Dictée vocale",
+      "speechTagline": "Transforme votre voix en texte sur cet ordinateur, dans une centaine de langues.",
+      "ocrTitle": "Documents numérisés",
+      "ocrTagline": "Lit les PDF numérisés et les photos de documents sur cet ordinateur, pour que vous puissiez les rechercher et poser des questions dessus."
+    }
+  },
+  "onboarding": {
+    "accentSwatches": {
+      "accentColor": "Couleur d'accent"
+    },
+    "appearanceIntro": {
+      "seshat": "Seshat",
+      "os": " Studio",
+      "welcomeToSeshatos": "Bienvenue dans Seshat Studio",
+      "anAiWorkspaceForResearch": "Espace IA pour recherche, création et automatisation.",
+      "chooseYourAppearance": "Choisissez votre apparence",
+      "pickAThemeThatSuits": "Choisissez un thème qui vous convient. Vous pourrez le changer plus tard dans les réglages.",
+      "theme": "Thème",
+      "accentColor": "Couleur d'accent",
+      "continue": "Continuer",
+      "hintDark": "Le thème par défaut : gris chaud, orange",
+      "hintSeshatDark": "Gris chaud, orange",
+      "hintOneDark": "Ardoise froide, le classique des éditeurs",
+      "hintLapis": "Bleu nuit, or",
+      "hintForest": "Clair, sobre, vert",
+      "hintMist": "Le thème clair par défaut : gris doux, presque blanc",
+      "hintCarbon": "Noir et calme",
+      "hintDusk": "Une chaude lueur du soir",
+      "hintShine": "Clair et chaleureux"
+    },
+    "introSteps": {
+      "steps": "Étapes"
+    }
+  },
+  "whatsnew": {
+    "visuals": {
+      "downloadingPaperasse": "Téléchargement de paperasse",
+      "downloadingTheSkills1Of": "Téléchargement des skills (1 sur 2)",
+      "ro6221Mib": "RO 62 % · 2,1 Mio/s",
+      "paperasseIsReady": "paperasse est prêt",
+      "theInstallationIsDone": "L'installation est terminée.",
+      "theAgentHasFinished": "L'agent a terminé",
+      "gradientDescentIllustration": "Descente de gradient",
+      "installingStrixFailed": "Échec de l'installation de strix",
+      "dockerIsNotRunning": "Docker ne fonctionne pas.",
+      "yourAiWorkspace": "Votre espace IA",
+      "workingOn": "travaillons-nous",
+      "askAnything": "Votre question…",
+      "appearance": "Apparence",
+      "startSession": "Nouvelle session"
+    },
+    "release": {
+      "headline": "D'un nouveau look à des réponses qui dessinent"
+    },
+    "highlights": {
+      "look": {
+        "title": "Choisissez votre look au premier lancement",
+        "text": "Quatorze thèmes et une couleur d'accent, et un clic pour passer du thème sombre au clair. Les mêmes choix restent dans les Réglages."
+      },
+      "tasks": {
+        "title": "Téléchargements et installations en arrière-plan",
+        "text": "Quittez la page, fermez même la fenêtre : une carte au-dessus de la Boutique suit chaque tâche, avec un numéro à cliquer quand il y en a plusieurs."
+      },
+      "bell": {
+        "title": "Une cloche qui vous tient informé",
+        "text": "Ce qui est fini, ce qui a échoué et ce que l'agent vient de faire, au même endroit. Vous choisissez quoi, et quand."
+      },
+      "home": {
+        "title": "Un accueil plus riche",
+        "text": "Cinq façons de commencer, avec la saisie en bas comme dans une conversation."
+      },
+      "settings": {
+        "title": "Des Réglages au même style",
+        "text": "Chaque page partage le même en-tête, les mêmes cartes et les mêmes contrôles : ce que vous cherchez est là où vous l'attendez."
+      },
+      "projects": {
+        "title": "Des projets qu'on lit et qu'on interroge",
+        "text": "Parcourez les fichiers d'un dossier, lisez-les et lancez une conversation depuis le projet, avec son contexte."
+      },
+      "genui": {
+        "title": "Réponses dessinées",
+        "text": "Formulaires, quiz, cartes mémoire, schémas, affiches, graphiques à curseurs, tableaux à remplir et brouillons pour votre messagerie : l'agent montre au lieu de décrire."
+      },
+      "pages": {
+        "title": "Les pages web s'ouvrent à côté du chat",
+        "text": "Une page construite par l'agent s'ouvre à côté de la conversation et marche hors ligne avec les bibliothèques courantes. Elle signale ses erreurs, et un bouton l'ouvre dans votre navigateur."
+      },
+      "language": {
+        "title": "Seshat Studio parle français",
+        "text": "Toute l'interface, ses dialogues et l'installateur Windows suivent votre langue : anglais ou français."
+      },
+      "skills": {
+        "title": "Skills d'un catalogue",
+        "text": "Installez-les avec la progression affichée, lisez leurs fichiers comme un projet, et ajoutez des skills qui demandent un correctif ou un Python à eux : Seshat Studio les prépare."
+      },
+      "changes": {
+        "title": "Suivez les pull requests de l'agent",
+        "text": "La carte Modifications liste les pull requests ouvertes par l'agent, montre leurs contrôles et les fusionne quand vous le dites."
+      },
+      "usage": {
+        "title": "Jetons par jour, shell sûr",
+        "text": "Le compte montre les jetons utilisés, jour par jour, et les commandes de l'agent peuvent tourner dans un bac à sable sous Windows."
+      }
+    },
+    "whatsNewHost": {
+      "close": "Fermer",
+      "changes": "Modifications",
+      "back": "Retour",
+      "next": "Suivant",
+      "gotIt": "Compris",
+      "title": "Nouveautés de Seshat Studio {{version}}",
+      "newIn": "Nouveau en {{version}}"
+    }
+  },
+  "auth": {
+    "deviceLoginPanel": {
+      "contactingYourOrganization": "Contact avec votre organisation...",
+      "cancel": "Annuler",
+      "tryAgain": "Réessayer",
+      "back": "Retour",
+      "yourBrowserOpenedAPage": "Votre navigateur a ouvert une page de votre organisation. Vérifiez que ce code est celui affiché là-bas, puis approuvez.",
+      "signInCode": "Code de connexion",
+      "waitingForYourApproval": "En attente de votre approbation",
+      "openThePageAgain": "Rouvrir la page"
+    }
+  },
+  "brand": {
+    "seshatLogo": {
+      "seshatos": "Seshat Studio"
+    }
+  },
+  "pages": {
+    "teams": {
+      "title": "Équipes",
+      "subtitle": "Des agents qui travaillent ensemble, chacun avec son nom, ses compétences et ses limites, et qui rend compte à qui.",
+      "newTeam": "Nouvelle équipe",
+      "editTeam": "Modifier l'équipe",
+      "name": "Nom",
+      "project": "Projet",
+      "noProject": "Aucun projet",
+      "noProjectHint": "Une équipe sans projet travaille dans le projet de la conversation qui la lance ; chaque membre pourra avoir son propre lieu plus tard.",
+      "projectHint": "L'équipe travaille dans le dossier de ce projet.",
+      "newProject": "Ajouter un projet depuis un dossier",
+      "description": "À quoi elle sert",
+      "create": "Créer",
+      "cancel": "Annuler",
+      "save": "Enregistrer",
+      "delete": "Supprimer l'équipe",
+      "confirmDelete": "Supprimer l'équipe {{name}} et ses rôles ?",
+      "loading": "Lecture des équipes…",
+      "unread": "Les équipes n'ont pas pu être lues :",
+      "retry": "Réessayer",
+      "missing": "Cette équipe n'existe pas.",
+      "empty": "Aucune équipe pour l'instant. Une équipe est un groupe d'agents, chacun avec son nom, qui peuvent rendre compte les uns aux autres.",
+      "noMatch": "Aucune équipe ne correspond.",
+      "search": "Chercher une équipe par nom, description ou membre",
+      "sortBy": "Trier par",
+      "layout": "Affichage",
+      "open": "Ouvrir",
+      "noMembers": "Aucun membre",
+      "noMembersYet": "Aucun membre pour l'instant. Ajoutez-en un depuis un modèle ou de zéro, puis tracez qui rend compte à qui.",
+      "addMember": "Ajouter un membre",
+      "ofProject": "Équipes de ce projet",
+      "noneInProject": "Aucune équipe ne travaille encore dans ce projet.",
+      "openTeams": "Ouvrir les équipes",
+      "filter": {
+        "all": "Toutes",
+        "linked": "Avec un projet",
+        "free": "Sans projet"
+      },
+      "sort": {
+        "name": "Nom",
+        "members": "Membres"
+      },
+      "layouts": {
+        "grid": "Cartes",
+        "list": "Liste"
+      },
+      "journal": {
+        "title": "Journal",
+        "empty": "Rien pour l'instant. Écrivez à un membre pour commencer.",
+        "you": "Vous",
+        "everyone": "Toute l'équipe",
+        "to": "À",
+        "placeholder": "Votre message…",
+        "send": "Envoyer",
+        "needsProject": "Reliez l'équipe à un projet pour lui écrire.",
+        "state": {
+          "working": "travaille",
+          "queued": "en attente",
+          "retrying": "réessaie"
+        },
+        "kind": {
+          "report": "compte rendu",
+          "question": "question",
+          "blocker": "blocage",
+          "decision": "décision",
+          "meeting_invite": "réunion"
+        },
+        "reply": "Répondre à {{name}}",
+        "ask": {
+          "approve": "Approuver",
+          "refuse": "Refuser",
+          "approved": "Approuvé",
+          "refused": "Refusé",
+          "used": "Approuvé et exécuté"
+        }
+      },
+      "meetings": {
+        "title": "Réunions",
+        "empty": "Aucune réunion pour l'instant. Demandez au chef d'en tenir une.",
+        "open": "ouverte",
+        "closed": "close",
+        "said_one": "1 intervention",
+        "said_other": "{{count}} interventions",
+        "agenda": "Ordre du jour",
+        "minutes": "Compte rendu de {{name}}",
+        "decision": "Décision",
+        "see": "Voir la réunion"
+      },
+      "conversation": {
+        "open": "Voir sa conversation",
+        "back": "Revenir au membre",
+        "empty": "Rien pour l'instant : ce membre n'a pas encore travaillé pour l'équipe.",
+        "woken_one": "Réveillé par un message",
+        "woken_other": "Réveillé par {{count}} messages"
+      },
+      "model": {
+        "default": "Modèle par défaut",
+        "of": "Modèles de {{name}}",
+        "noProvider": "Aucun fournisseur configuré",
+        "search": "Chercher un modèle",
+        "use": "Utiliser « {{name}} »",
+        "unlisted": "hors liste",
+        "loading": "Lecture des modèles…"
+      },
+      "panel": {
+        "who": "Identité",
+        "work": "Façon de travailler",
+        "access": "Ce qu'il peut utiliser"
+      },
+      "playbooks": {
+        "title": "Playbooks",
+        "empty": "Aucun playbook pour l'instant : un playbook, ce sont des étapes que l'équipe suit dans l'ordre, avec votre accord là où vous le voulez.",
+        "new": "Nouveau playbook",
+        "run": "Lancer",
+        "edit": "Modifier",
+        "delete": "Supprimer",
+        "confirmDelete": "Cliquez encore pour le supprimer (ses déroulés restent)",
+        "request": "Que doit faire l'équipe ?",
+        "start": "Lancer",
+        "cancel": "Annuler",
+        "gate": "Votre accord",
+        "see": "Voir le déroulé",
+        "working": "Une étape est en cours…",
+        "stop": "Arrêter le déroulé",
+        "approve": "Approuver",
+        "sendBack": "Renvoyer",
+        "refuse": "Refuser",
+        "why": "Pourquoi ? L'étape où il revient reçoit vos mots.",
+        "redo": "La refaire",
+        "skip": "La tenir pour faite",
+        "round_one": "tour {{count}}",
+        "round_other": "tour {{count}}",
+        "state": {
+          "running": "en cours",
+          "waiting": "vous attend",
+          "done": "terminé",
+          "failed": "échoué",
+          "stopped": "arrêté"
+        },
+        "name": "Nom",
+        "description": "À quoi il sert (facultatif)",
+        "roleStep": "Rôle",
+        "role": "Rôle",
+        "instruction": "Ce que fait ce rôle à cette étape",
+        "once": "Pas deux fois : elle a des effets (un commit, un message) à ne pas refaire après un redémarrage",
+        "question": "Ce qu'on vous demande ici",
+        "backTo": "Renvoyé, il revient à",
+        "ends": "rien : le déroulé s'arrête",
+        "up": "Monter",
+        "down": "Descendre",
+        "removeStep": "Retirer l'étape",
+        "addRole": "Étape d'un rôle",
+        "addGate": "Votre accord",
+        "save": "Enregistrer",
+        "problem": {
+          "name": "Il lui faut un nom.",
+          "id": "Son nom ne donne pas d'identifiant utilisable.",
+          "noSteps": "Il lui faut une étape.",
+          "tooManySteps": "20 étapes au plus.",
+          "sameStep": "Deux étapes ont le même identifiant.",
+          "stepId": "L'identifiant d'une étape n'est pas simple.",
+          "text": "Chaque étape a besoin de son texte (2 000 caractères au plus).",
+          "role": "Une étape nomme un rôle que l'équipe n'a plus.",
+          "backTo": "Un accord ne peut renvoyer qu'à une étape antérieure."
+        }
+      }
+    },
+    "projects": {
+      "detail": {
+        "index": {
+          "projectNotFound": "Projet introuvable",
+          "itMayHaveBeenRemoved": "Il a peut-être été supprimé.",
+          "backToProjects": "Retour aux projets",
+          "project": "Projet",
+          "comingBackSoon": "Bientôt de retour",
+          "chooseAFileToRead": "Choisissez un fichier",
+          "markdownCodeNotebooksTablesAnd": "Markdown, code, notebooks, tableaux et images s'affichent ici. Rien dans cette vue ne modifie un fichier.",
+          "projectFiles": "Fichiers du projet"
+        },
+        "checksCard": {
+          "title": "Vérifications",
+          "loading": "Lecture des vérifications...",
+          "foundIntro": "Trouvées dans les fichiers du projet. L'agent les lance pour savoir si le travail est fini, une fois que vous les confirmez.",
+          "nothingFound": "Rien trouvé dans les fichiers du projet. Ajoutez les commandes que l'agent doit lancer pour tester le travail.",
+          "noneChosen": "Aucune vérification : l'agent n'en lance pas.",
+          "confirm": "Confirmer",
+          "edit": "Modifier",
+          "add": "Ajouter une vérification",
+          "remove": "Retirer",
+          "name": "Nom",
+          "command": "Commande",
+          "save": "Enregistrer",
+          "cancel": "Annuler",
+          "lastRun": "Dernier passage, dans {{title}}",
+          "passed": "réussie, {{duration}}",
+          "failed": "échouée (code {{code}})",
+          "timedOut": "temps dépassé",
+          "couldNotRun": "n'a pas pu se lancer"
+        },
+        "infoColumn": {
+          "projectInfo": "Infos du projet",
+          "path": "Chemin",
+          "copyThePath": "Copier le chemin",
+          "files": "Fichiers",
+          "lastActive": "Dernière activité",
+          "noActivityYet": "Aucune activité",
+          "created": "Création",
+          "size": "Taille",
+          "recentFiles": "Fichiers récents",
+          "readingTheFolder": "Lecture du dossier...",
+          "noFilesYet": "Aucun fichier.",
+          "projectTools": "Outils du projet",
+          "openInVsCode": "Ouvrir dans VS Code",
+          "openFolder": "Ouvrir le dossier"
+        },
+        "notesTab": {
+          "notes": "Notes",
+          "newNote": "Nouvelle note",
+          "noNotesYetWriteThe": "Aucune note pour l'instant. Écrivez la première à droite.",
+          "justNow": "à l'instant",
+          "title": "Titre",
+          "titleOfTheNote": "Titre de la note",
+          "view": "Affichage",
+          "preview": "Aperçu",
+          "write": "Écrire",
+          "cancel": "Annuler",
+          "delete": "Supprimer",
+          "deleteTheNote": "Supprimer la note",
+          "nothingToShowYet": "Rien à afficher.",
+          "writeANoteInMarkdown": "Écrivez une note en Markdown : à quoi sert le projet, les décisions, ce qu'il faut retenir...",
+          "writeInMarkdown": "Écrivez en Markdown...",
+          "textOfTheNote": "Texte de la note"
+        },
+        "brief": {
+          "title": "Description du projet",
+          "edit": "Modifier",
+          "write": "Écrire",
+          "restore": "Restaurer le texte précédent",
+          "placeholder": "À quoi sert ce projet ? Le problème auquel il répond, pour qui, ce qui est dedans et dehors, comment on juge la réussite.",
+          "empty": "Rien d'écrit pour l'instant. Dites à quoi sert ce projet : le problème auquel il répond, pour qui, ce qui est dedans et ce qui est dehors, comment on juge la réussite. Vous pouvez l'écrire ici, ou en parler avec l'agent dans une conversation."
+        },
+        "method": {
+          "title": "Méthode de travail",
+          "hint": "Conseils donnés à l'agent pour travailler avec le tableau : des habitudes, pas des règles.",
+          "show": "La lire",
+          "hide": "Masquer"
+        },
+        "overviewTab": {
+          "askAboutThisProject": "Interroger ce projet",
+          "askAboutThisProject2": "Interrogez ce projet...",
+          "about": "À propos",
+          "edit": "Modifier",
+          "whatYouAsked": "Vos questions",
+          "viewAll": "Tout voir",
+          "nothingYetWhatYouAsk": "Rien pour l'instant. Ce que vous demandez à propos de ce projet, et les réponses, seront listés ici.",
+          "working": "En cours",
+          "viewAllTotal": "Tout voir ({{total}})"
+        },
+        "projectHeader": {
+          "unpinTheProject": "Désépingler le projet",
+          "pinTheProject": "Épingler le projet",
+          "unpin": "Détacher",
+          "pinToTheTopOf": "Épingler en haut de la liste",
+          "openInVsCode": "Ouvrir dans VS Code",
+          "moreWaysToOpenThe": "Autres façons d'ouvrir le projet",
+          "openFolder": "Ouvrir le dossier",
+          "copyThePath": "Copier le chemin",
+          "projectSettings": "Réglages du projet",
+          "actionsOfTheProject": "Actions du projet",
+          "newChatInThisProject": "Nouveau chat du projet"
+        },
+        "sessionsTab": {
+          "newChatInThisProject": "Nouveau chat du projet",
+          "noConversationsYet": "Aucune conversation",
+          "startAChatInThis": "Démarrez une conversation dans ce projet et elle apparaîtra ici.",
+          "nameOfTheConversation": "Nom de la conversation",
+          "cancel": "Annuler",
+          "delete": "Supprimer",
+          "renameTheConversation": "Renommer la conversation",
+          "deleteTheConversation": "Supprimer la conversation",
+          "conversations_one": "{{count}} conversation",
+          "conversations_other": "{{count}} conversations"
+        },
+        "tabOverview": "Vue d'ensemble",
+        "tabFiles": "Fichiers",
+        "tabSessions": "Sessions",
+        "tabNotes": "Notes",
+        "board": {
+          "todo": "À faire",
+          "doing": "En cours",
+          "checking": "À vérifier",
+          "done": "Terminé",
+          "loading": "Lecture du tableau…",
+          "unread": "Le tableau n'a pas pu être lu :",
+          "notRegistered": "Enregistrez d'abord les réglages du projet",
+          "addCard": "Ajouter une carte",
+          "cardTitle": "Ce qu'il y a à faire",
+          "cardMenu": "Actions de la carte",
+          "moveUp": "Monter",
+          "moveDown": "Descendre",
+          "moveTo": "Déplacer vers « {{column}} »",
+          "delete": "Supprimer la carte",
+          "confirmDelete": "Supprimer la carte « {{title}} » ?",
+          "close": "Fermer",
+          "column": "Colonne",
+          "text": "Description",
+          "textHint": "Ce qu'il y a à faire, et quand c'est fini",
+          "link": "Lien",
+          "openLink": "Ouvrir le lien",
+          "history": "Historique",
+          "addedByYou": "Ajoutée dans {{to}} par vous",
+          "addedByAgent": "Ajoutée dans {{to}} par l'agent",
+          "movedByYou": "{{from}} → {{to}}, par vous",
+          "movedByAgent": "{{from}} → {{to}}, par l'agent",
+          "all": "Toutes",
+          "addMilestone": "Ajouter une étape",
+          "milestoneTitle": "Ce qui doit être atteint",
+          "milestone": "Étape",
+          "noMilestone": "Aucune",
+          "milestoneMenu": "Menu du jalon",
+          "editMilestone": "Modifier l'étape",
+          "milestoneText": "Quand elle est atteinte",
+          "markReached": "Marquer comme atteinte",
+          "reopen": "Rouvrir",
+          "reachedOn": "Atteinte le {{date}}",
+          "reached": "Atteinte",
+          "progress": "{{done}} cartes terminées sur {{all}}",
+          "noCards": "Aucune carte",
+          "deleteMilestone": "Supprimer l'étape",
+          "confirmDeleteMilestone": "Supprimer l'étape « {{title}} » ? Ses cartes restent, sans elle.",
+          "viewTimeline": "Frise",
+          "viewCards": "Cartes",
+          "viewCalendar": "Calendrier",
+          "views": "Vue des étapes",
+          "noMilestones": "Aucune étape pour l'instant",
+          "milestonesCount_one": "{{count}} étape, {{underway}} en cours",
+          "milestonesCount_other": "{{count}} étapes, {{underway}} en cours",
+          "noDates": "Aucune étape n'a de jour. Donnez-lui ses jours dans son panneau.",
+          "noDay": "Aucun jour",
+          "noDayZone": "Sans jour",
+          "noMilestoneGroup": "Sans étape",
+          "cardsCount_one": "{{count}} carte",
+          "cardsCount_other": "{{count}} cartes",
+          "stateReached": "Atteinte",
+          "stateDoing": "En cours",
+          "stateIdle": "Pas commencée",
+          "previousMonth": "Mois précédent",
+          "nextMonth": "Mois suivant",
+          "startMark": "{{title}} : début",
+          "dueMark": "{{title}} : échéance",
+          "bothMark": "{{title}} : début et échéance",
+          "startsOn": "Début",
+          "dueOn": "Échéance",
+          "backToBoard": "Retour aux étapes",
+          "addedByAgentMark": "Ajouté par l'agent"
+        },
+        "tabBoard": "Tableau",
+        "team": {
+          "newRole": "Nouveau rôle",
+          "blank": "Rôle vide",
+          "newName": "Nouvel agent",
+          "empty": "Aucun rôle pour l'instant. Un rôle est un agent de l'équipe : son nom, à quoi il sert, les compétences qu'il peut utiliser.",
+          "loading": "Lecture de l'équipe…",
+          "unread": "L'équipe n'a pas pu être lue :",
+          "noTitle": "Sans titre",
+          "skillCount_one": "{{count}} compétence",
+          "skillCount_other": "{{count}} compétences",
+          "confirmDelete": "Supprimer le rôle {{name}} ?",
+          "delete": "Supprimer le rôle",
+          "close": "Fermer",
+          "name": "Nom",
+          "title": "Titre",
+          "identity": "Identité",
+          "modeLabel": "Fonctionne",
+          "mode": {
+            "autonomous": "Autonome",
+            "smart": "Intelligent",
+            "read_only": "Lecture seule",
+            "full": "Accès complet"
+          },
+          "skills": "Compétences qu'il peut utiliser",
+          "noSkills": "Aucune compétence n'est installée.",
+          "skillsHint": "Celles-ci seulement. Un rôle sans compétence n'en lance aucune.",
+          "reportsTo": "Rend compte à",
+          "reportsToNone": "Personne (tête de l'équipe)",
+          "model": "Modèle",
+          "tools": "Outils qu'il peut appeler",
+          "toolsHint": "Des noms séparés par des virgules. Vide : tous les outils.",
+          "disallowedTools": "Outils qu'il ne peut pas appeler",
+          "mcpServers": "Serveurs MCP",
+          "mcpHint": "Ceux-ci seulement. Un rôle sans serveur n'en utilise aucun.",
+          "noMcp": "Aucun serveur MCP n'est configuré.",
+          "maxTurns": "Nombre maximal d'appels au modèle par tour",
+          "maxTurnsHint": "Vide : la limite par défaut.",
+          "placeLabel": "Travaille dans",
+          "place": {
+            "confined": "Le dossier du projet, confiné",
+            "host": "Le dossier du projet, sur la machine elle-même"
+          },
+          "enabled": "Peut être lancé",
+          "save": "Enregistrer"
+        },
+        "tabTeam": "Équipe"
+      },
+      "editProjectDialog": {
+        "editTheProject": "Modifier le projet",
+        "name": "Nom",
+        "whatThisProjectIsFor": "À quoi sert ce projet",
+        "takenFromTheReadmeOf": "Tiré du README du dossier. Modifiez-le s'il n'est pas juste.",
+        "tags": "Tags",
+        "dataAnalysisMarket": "données, analyse, marché",
+        "colour": "Couleur",
+        "colourOfTheProject": "Couleur du projet",
+        "cancel": "Annuler",
+        "save": "Enregistrer",
+        "description": "Description"
+      },
+      "index": {
+        "projects": "Projets",
+        "openOrganizeAndWorkWith": "Ouvrez, organisez et travaillez avec vos projets locaux. Démarrez une session, explorez les fichiers ou reprenez là où vous vous étiez arrêté.",
+        "newProject": "Nouveau projet",
+        "searchProjectsByNameFolder": "Rechercher des projets par nom, dossier, description ou étiquette...",
+        "searchProjects": "Chercher un projet",
+        "view": "Affichage",
+        "gridView": "Vue en grille",
+        "listView": "Vue en liste",
+        "sortProjects": "Trier les projets",
+        "show": "Afficher",
+        "noProjectsYet": "Aucun projet",
+        "noProjectsHere": "Aucun projet ici",
+        "addAFolderOrPick": "Ajoutez un dossier, ou choisissez-en un dans la zone de saisie la prochaine fois que vous démarrez une conversation.",
+        "tryADifferentSearch": "Essayez une autre recherche.",
+        "nothingInThisTabYet": "Onglet vide.",
+        "removeTheProject": "Retirer le projet",
+        "remove": "Retirer",
+        "removeMessage": "{{name}} est retiré de cette liste. Le dossier et ses fichiers ne sont pas modifiés."
+      },
+      "projectCard": {
+        "aConversationOfThisProject": "Une conversation de ce projet rédige une réponse",
+        "working": "En cours",
+        "noDescriptionYet": "Aucune description.",
+        "noActivityYet": "Aucune activité",
+        "startSession": "Nouvelle session",
+        "moreWaysToStart": "Démarrer autrement",
+        "newChatInThisProject": "Nouveau chat du projet",
+        "continueTheLastConversation": "Reprendre la dernière conversation",
+        "moreWaysToStartA": "Démarrer une session autrement",
+        "openFolder": "Ouvrir le dossier",
+        "editDetails": "Modifier",
+        "unpin": "Détacher",
+        "pinTop": "Épingler en haut",
+        "openFolderItem": "Ouvrir le dossier",
+        "restore": "Restaurer depuis l'archive",
+        "archive": "Archiver",
+        "removeFromList": "Retirer de la liste",
+        "openProject": "Ouvrir {{name}}",
+        "actionsOf": "Actions de {{name}}",
+        "lastActive": "Dernière activité {{when}}",
+        "openFolderOf": "Ouvrir le dossier de {{name}}"
+      },
+      "projectRow": {
+        "noActivityYet": "Aucune activité",
+        "startSession": "Nouvelle session",
+        "openFolder": "Ouvrir le dossier",
+        "active": "Actif {{when}}"
+      }
+    },
+    "home": {
+      "summarizeAFile": "Résumer un fichier",
+      "analyzeData": "Analyser données",
+      "searchTheWeb": "Chercher sur le web",
+      "brainstormIdeas": "Trouver des idées",
+      "writeCode": "Écrire du code",
+      "loadingModels": "Chargement…",
+      "noModelIsAvailableYet": "Aucun modèle disponible.",
+      "creatingConversation": "Création de la conversation...",
+      "askAnything": "Demandez ce que vous voulez…"
+    },
+    "homeStage": {
+      "yourAiWorkspace": "Votre espace IA",
+      "workingOn": "travaillons-nous",
+      "researchCreateAnalyzeAndAutomate": "Recherchez, créez, analysez et automatisez avec l'IA, le tout dans un seul espace de travail.",
+      "whatSetsSeshatosApart": "Ce qui distingue Seshat Studio",
+      "thePowerOfSeshat": "La puissance de Seshat",
+      "os": " Studio",
+      "aUnifiedEnvironmentForKnowledge": "Un environnement unifié pour les connaissances, les documents, les agents IA et l'automatisation.",
+      "chatTitle": "Chat",
+      "chatText": "Questions, analyses, problèmes complexes.",
+      "filesTitle": "Gérer des fichiers",
+      "filesText": "Résumez, extrayez et transformez vos documents.",
+      "dataTitle": "Analyser données",
+      "dataText": "Explorez, visualisez et tirez des enseignements de vos données.",
+      "webTitle": "Chercher sur le web",
+      "webText": "Obtenez des informations à jour auprès de sources fiables.",
+      "codeTitle": "Écrire du code",
+      "codeText": "Générez, expliquez et améliorez du code dans tous les langages.",
+      "privateTitle": "Privé et local",
+      "privateText": "Vos données restent chez vous.",
+      "modularTitle": "Modulaire",
+      "modularText": "Étendez avec des skills et des plugins.",
+      "openTitle": "Ouvert et flexible",
+      "openText": "Utilisez les modèles et les outils de votre choix.",
+      "whatAreWe": "Sur quoi",
+      "questionMark": " ?",
+      "starts": {
+        "code": {
+          "label": "Écrire du code",
+          "prompt": "Écris du code qui "
+        },
+        "data": {
+          "label": "Analyser des données",
+          "prompt": "Analyse les données de "
+        },
+        "research": {
+          "label": "Rechercher",
+          "prompt": "Fais une recherche sur "
+        },
+        "files": {
+          "label": "Travailler sur des fichiers",
+          "prompt": "Aide-moi avec le fichier "
+        }
+      }
+    },
+    "welcome": {
+      "seshat": "Seshat",
+      "os": " Studio",
+      "letSGetYouStarted": "Commençons",
+      "workOnThisComputerRight": "Travaillez tout de suite sur cet ordinateur, ou apportez votre compte.",
+      "startingYourWorkspace": "Démarrage de votre espace…",
+      "continueOnThisComputer": "Continuer sur cet ordinateur",
+      "noAccountNeededYourChats": "Sans compte. Chats, fichiers et mémoire restent ici.",
+      "logIn": "Connexion",
+      "approveACodeInYour": "Approuvez un code dans le navigateur. Aucun mot de passe ici.",
+      "createAnAccount": "Créer un compte",
+      "syncYourWorkspaceAcrossDevices": "Synchronisez votre espace entre appareils.",
+      "cloudAccountsArenTAvailable": "Les comptes cloud ne sont pas encore disponibles dans cette version. Utilisez « Continuer sur cet ordinateur » pour l'instant.",
+      "contactUsForEnterpriseUse": "Contactez-nous pour l'entreprise"
+    }
+  },
+  "app": {
+    "startingSeshatos": "Démarrage de Seshat Studio",
+    "seshatosCouldNotStartIts": "Seshat Studio n'a pas pu démarrer son moteur local.",
+    "tryAgain": "Réessayer"
+  }
+}

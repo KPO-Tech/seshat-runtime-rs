@@ -1,0 +1,23 @@
+[package]
+name = "seshat-agent-skills"
+description = "Skills of the Seshat agent library: SKILL.md folders found, offered to the model, started on demand."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[dependencies]
+seshat-core-types.workspace = true
+seshat-agent-tools.workspace = true
+seshat-agent-loop.workspace = true
+serde_json.workspace = true
+
+[dev-dependencies]
+seshat-model-api.workspace = true
+tokio = { workspace = true, features = ["rt", "macros"] }
+tempfile.workspace = true
+
+[lints]
+workspace = true

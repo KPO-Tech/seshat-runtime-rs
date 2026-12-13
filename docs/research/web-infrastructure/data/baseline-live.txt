@@ -1,0 +1,71 @@
+   Compiling windows-sys v0.61.2
+   Compiling syn v2.0.119
+   Compiling hashbrown v0.17.1
+   Compiling ring v0.17.14
+   Compiling zeroize v1.9.1
+   Compiling log v0.4.35
+   Compiling crc32fast v1.5.5
+   Compiling seshat-core v0.1.0 (<repository>\crates\seshat-core)
+   Compiling simd-adler32 v0.3.10
+   Compiling rustls-pki-types v1.16.0
+   Compiling miniz_oxide v0.9.1
+   Compiling indexmap v2.14.2
+   Compiling flate2 v1.1.11
+   Compiling rustls v0.23.46
+   Compiling rustls-webpki v0.103.16
+   Compiling windows-interface v0.59.3
+   Compiling windows-implement v0.60.2
+   Compiling phf_macros v0.13.1
+   Compiling socket2 v0.6.5
+   Compiling mio v1.2.4
+   Compiling schannel v0.1.30
+   Compiling windows-core v0.62.2
+   Compiling phf v0.13.1
+   Compiling rustls-native-certs v0.8.5
+   Compiling web_atoms v0.2.6
+   Compiling tokio v1.54.1
+   Compiling markup5ever v0.38.0
+   Compiling windows-future v0.3.2
+   Compiling windows-numerics v0.3.1
+   Compiling windows-collections v0.3.2
+   Compiling html5ever v0.38.0
+   Compiling xml5ever v0.38.0
+   Compiling windows v0.62.2
+   Compiling markup5ever_rcdom v0.38.0+unofficial
+   Compiling htmd v0.5.6
+   Compiling tokio-util v0.7.20
+   Compiling tower v0.5.3
+   Compiling tokio-rustls v0.26.6
+   Compiling process-wrap v10.0.1
+   Compiling h2 v0.4.20
+   Compiling tower-http v0.6.11
+   Compiling seshat-tools v0.1.0 (<repository>\crates\seshat-tools)
+   Compiling hyper v1.12.0
+   Compiling hyper-util v0.1.21
+   Compiling hyper-rustls v0.27.10
+   Compiling reqwest v0.12.28
+   Compiling seshat-egress v0.1.0 (<repository>\crates\seshat-egress)
+   Compiling seshat-web v0.1.0 (<repository>\crates\seshat-web)
+error: The default runtime flavor is `multi_thread`, but the `rt-multi-thread` feature is disabled.
+  --> crates\seshat-web\examples\keyless_probe.rs:13:1
+   |
+13 | #[tokio::main]
+   | ^^^^^^^^^^^^^^
+   |
+   = note: this error originates in the attribute macro `tokio::main` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0639]: cannot create non-exhaustive struct using struct expression
+  --> crates\seshat-web\examples\keyless_probe.rs:30:21
+   |
+30 |           let asked = SearchQuery {
+   |  _____________________^
+31 | |             query: text.clone(),
+32 | |             max_results: 10,
+33 | |             allowed_domains: Vec::new(),
+34 | |             blocked_domains: Vec::new(),
+35 | |         };
+   | |_________^
+
+For more information about this error, try `rustc --explain E0639`.
+error: could not compile `seshat-web` (example "keyless_probe") due to 2 previous errors
+EXIT=101

@@ -1,0 +1,1 @@
+- a sketch of a site or of a screen: a Browser (or a Phone) holding a Nav, a Hero, Logos, Features of Feature, Stats, Plans of Plan, a Testimonial, a Grid, Pictures and a Footer; a dashboard: a Shell (side bar of SideItem, main area of Tile, Kpi, Spark, DataRows); the colours of a design: a Palette of Swatches;

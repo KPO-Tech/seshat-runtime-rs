@@ -1,0 +1,40 @@
+{
+ "note": "The first run's judgements, with the queries the rule empties set to {} so they count as zeros; this is the counterfactual, not a second run.",
+ "judged_on": "2026-11-29",
+ "queries": {
+  "rust reqwest timeout configuration": {},
+  "git undo last commit keep changes": {
+   "https://stackoverflow.com/questions/22355612/how-to-undo-the-last-commit-in-git-but-keep-my-changes-as-unstaged": 2,
+   "https://stackoverflow.com/questions/10184637/git-revert-commit-push-but-keep-changes": 2,
+   "https://stackoverflow.com/questions/79209624/how-can-i-efficiently-undo-multiple-recent-commits-in-git-without-losing-changes": 1,
+   "https://stackoverflow.com/questions/33374132/how-to-undo-a-git-merge-but-keep-history": 1
+  },
+  "postgres index not used": {
+   "https://stackoverflow.com/questions/40176337/postgres-index-not-used": 2,
+   "https://stackoverflow.com/questions/75594185/postgres-gin-index-not-used": 1,
+   "https://en.wikipedia.org/wiki/Database_index": 0,
+   "https://en.wikipedia.org/wiki/Expression_index": 0,
+   "https://github.com/pathwaycom/pathway": 0
+  },
+  "sqlite fts5 porter tokenizer": {
+   "https://stackoverflow.com/questions/69604836/how-do-i-use-the-trigram-tokenizer-similarity-option-with-peewee-and-sqlites-ft": 1
+  },
+  "python reverse a string": {
+   "https://stackoverflow.com/questions/931092/how-do-i-reverse-a-string-in-python": 2,
+   "https://stackoverflow.com/questions/379906/how-do-i-parse-a-string-to-a-float-or-int": 0,
+   "https://en.wikipedia.org/wiki/Comparison_of_programming_languages_(string_functions)": 1,
+   "https://en.wikipedia.org/wiki/String_(computer_science)": 0,
+   "https://dbader.org/blog/python-reverse-string#info": 2,
+   "https://news.ycombinator.com/item?id=8558429": 1
+  },
+  "photosynthèse définition simple": {
+   "https://www.projetecolo.com/qu-est-ce-que-la-photosynthese-definition-principe-et-formule-19.html": 2,
+   "https://faire-decouvrir-l-ecologie-aux-enfants.fr/definition-photosynthese/": 2,
+   "https://anouslascience.fr/photosynthese-expliquee-simplement-comprendre-le-mecanisme-etape-par-etape-et-son-role-dans-la-vie-des-plantes/": 2,
+   "https://www.aquaportail.com/dictionnaire/definition/1251/photosynthese": 2,
+   "https://www.growled.fr/blog-lampe-horticole/photosynthese/photosynthese-definition-simple": 2
+  },
+  "reciprocal rank fusion formula": {},
+  "temps de cuisson oeuf dur": {}
+ }
+}

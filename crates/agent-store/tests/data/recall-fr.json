@@ -1,0 +1,513 @@
+{
+ "about": "French recall set (phase 20.3): memories and passages as documents, and questions; `hard` means no content word in common with the gold document.",
+ "documents": [
+  {
+   "id": "d01",
+   "text": "Réponds toujours en français, même quand la question est posée en anglais."
+  },
+  {
+   "id": "d02",
+   "text": "Pour les études immobilières, présenter les montants en FCFA avec l'équivalent en euros entre parenthèses."
+  },
+  {
+   "id": "d03",
+   "text": "Les terrains à Diamniadio se vendent entre 25 000 et 60 000 FCFA le mètre carré selon la proximité de l'autoroute."
+  },
+  {
+   "id": "d04",
+   "text": "À Abidjan, la taxe foncière sur les propriétés bâties est calculée sur la valeur locative cadastrale."
+  },
+  {
+   "id": "d05",
+   "text": "La location meublée en Côte d'Ivoire est imposée comme un revenu foncier lorsqu'elle est occasionnelle, et comme un bénéfice commercial si elle est habituelle."
+  },
+  {
+   "id": "d06",
+   "text": "Au Sénégal, un titre foncier immatriculé protège mieux l'acheteur qu'un simple bail ou une délibération communale."
+  },
+  {
+   "id": "d07",
+   "text": "Le bornage contradictoire par un géomètre assermenté est obligatoire avant toute vente d'une parcelle non lotie."
+  },
+  {
+   "id": "d08",
+   "text": "Le coût de construction à Accra tourne autour de 3 000 à 6 000 cedis le mètre carré pour une finition standard."
+  },
+  {
+   "id": "d09",
+   "text": "Le ciment représente environ le tiers du budget matériaux d'une maison en parpaings en Afrique de l'Ouest."
+  },
+  {
+   "id": "d10",
+   "text": "Décision : le projet Seshat utilise SQLite avec FTS5 pour la mémoire, sans base vectorielle au départ."
+  },
+  {
+   "id": "d11",
+   "text": "Ne jamais valider un commit sans que clippy et les tests passent."
+  },
+  {
+   "id": "d12",
+   "text": "Le propriétaire préfère que les réponses techniques soient courtes, avec le code d'abord et l'explication ensuite."
+  },
+  {
+   "id": "d13",
+   "text": "Erreur de la dernière session : les tests du navigateur échouaient par concurrence de Chrome, il faut les lancer un par un."
+  },
+  {
+   "id": "d14",
+   "text": "L'AppImage sous Ubuntu 24.04 restait sans fenêtre car le trousseau de clés attendait un déverrouillage."
+  },
+  {
+   "id": "d15",
+   "text": "Le rendement locatif brut d'un studio meublé à Dakar se situe entre 7 et 10 pour cent par an."
+  },
+  {
+   "id": "d16",
+   "text": "Il faut vérifier au livre foncier qu'aucune hypothèque ni saisie ne grève le terrain avant de payer l'acompte."
+  },
+  {
+   "id": "d17",
+   "text": "Le notaire sénégalais perçoit environ 5 à 7 pour cent de frais sur une vente immobilière, droits d'enregistrement compris."
+  },
+  {
+   "id": "d18",
+   "text": "La saison des pluies, de juillet à septembre, ralentit les chantiers et fait monter le prix du transport des agrégats."
+  },
+  {
+   "id": "d19",
+   "text": "Pour les graphiques, privilégier un bloc seshat-ui plutôt qu'un fichier Excel quand la personne ne demande pas de fichier."
+  },
+  {
+   "id": "d20",
+   "text": "Le modèle local utilisé pour les titres est un petit modèle quantifié de moins d'un milliard de paramètres."
+  },
+  {
+   "id": "d21",
+   "text": "La personne travaille depuis Cotonou et ses décisions d'investissement visent le Bénin, le Togo et le Sénégal."
+  },
+  {
+   "id": "d22",
+   "text": "Au Bénin, l'achat d'un terrain passe par le Code foncier et domanial, et l'attestation de détention coutumière n'est plus reconnue."
+  },
+  {
+   "id": "d23",
+   "text": "Le coût d'un forage d'eau pour une villa à Lomé se situe autour de 1,5 à 3 millions de FCFA."
+  },
+  {
+   "id": "d24",
+   "text": "Les panneaux solaires sont une alternative aux coupures de courant ; un kit de 3 kW coûte environ 2 millions de FCFA."
+  },
+  {
+   "id": "d25",
+   "text": "Pour le prochain essai, utiliser le modèle gratuit d'OpenRouter avant de passer à GLM."
+  },
+  {
+   "id": "d26",
+   "text": "Toujours journaliser dans le fichier de la phase : la date, ce qui a été fait, et ce qui n'a pas été vérifié."
+  },
+  {
+   "id": "d27",
+   "text": "Windows bloque les installateurs non signés ; la priorité de distribution est donc Linux."
+  },
+  {
+   "id": "d28",
+   "text": "Un terrain agricole converti en terrain à bâtir demande un changement d'affectation auprès de la commune."
+  },
+  {
+   "id": "d29",
+   "text": "La double vente est le risque le plus fréquent : le même lot est cédé à deux acheteurs successifs."
+  },
+  {
+   "id": "d30",
+   "text": "La valeur d'un terrain augmente fortement quand une route ou une gare est annoncée à proximité."
+  },
+  {
+   "id": "d31",
+   "text": "Le propriétaire tient à garder ses clés d'API hors du dépôt, dans le dossier privé ignoré par git."
+  },
+  {
+   "id": "d32",
+   "text": "Pour les calculs financiers (mensualités, taux de rendement), utiliser l'outil calculate plutôt que de calculer de tête."
+  },
+  {
+   "id": "d33",
+   "text": "Un prêt immobilier sur vingt ans à 9 pour cent coûte environ 9 000 FCFA par mois pour chaque million emprunté."
+  },
+  {
+   "id": "d34",
+   "text": "Les promoteurs vendent souvent sur plan ; exiger la garantie d'achèvement et visiter d'autres programmes livrés."
+  },
+  {
+   "id": "d35",
+   "text": "Les inondations à Pikine et Guédiawaye rendent certaines parcelles inconstructibles malgré un titre en règle."
+  },
+  {
+   "id": "d36",
+   "text": "Le panneau de recherche du navigateur interne avait un défilement bloqué pendant que l'agent travaillait ; corrigé."
+  },
+  {
+   "id": "d37",
+   "text": "Le propriétaire veut un seul commit propre au moment de passer le dépôt en public."
+  },
+  {
+   "id": "d38",
+   "text": "Les droits de mutation au Togo sont d'environ 6 pour cent du prix de vente."
+  },
+  {
+   "id": "d39",
+   "text": "L'étude finale doit comporter un plan d'affaires sur dix ans avec trois scénarios : prudent, central et optimiste."
+  },
+  {
+   "id": "d40",
+   "text": "Le taux de change est fixe : 655,957 FCFA pour un euro."
+  },
+  {
+   "id": "d41",
+   "text": "La recette du thieboudienne demande du riz brisé, du poisson frais, des légumes et une sauce tomate bien réduite."
+  },
+  {
+   "id": "d42",
+   "text": "Le match de samedi a fini sur un nul ; l'équipe attend encore sa première victoire à l'extérieur."
+  },
+  {
+   "id": "d43",
+   "text": "Le vol pour Paris part à six heures du matin ; prévoir d'arriver trois heures avant à l'aéroport."
+  },
+  {
+   "id": "d44",
+   "text": "Le médecin a conseillé de marcher trente minutes par jour et de réduire le sel."
+  },
+  {
+   "id": "d45",
+   "text": "Le roman préféré de la personne est un récit sur la colonisation écrit par un auteur sénégalais."
+  },
+  {
+   "id": "d46",
+   "text": "La batterie du téléphone se décharge vite depuis la dernière mise à jour du système."
+  },
+  {
+   "id": "d47",
+   "text": "Le cours de guitare a lieu le mardi soir ; la personne apprend les accords de base."
+  },
+  {
+   "id": "d48",
+   "text": "L'anniversaire de sa sœur tombe le douze mars ; elle aime les gâteaux au citron."
+  },
+  {
+   "id": "d49",
+   "text": "Le café préféré est un expresso serré sans sucre, pris le matin avant de lire ses messages."
+  },
+  {
+   "id": "d50",
+   "text": "Le chat s'appelle Soundiata et déteste les visites chez le vétérinaire."
+  }
+ ],
+ "queries": [
+  {
+   "id": "q01",
+   "text": "Dans quelle langue dois-je écrire mes messages à la personne ?",
+   "gold": "d01",
+   "hard": true
+  },
+  {
+   "id": "q02",
+   "text": "Comment afficher les prix dans les rapports sur l'immobilier ?",
+   "gold": "d02",
+   "hard": true
+  },
+  {
+   "id": "q03",
+   "text": "Combien coûte le mètre carré près de l'axe Dakar-Thiès ?",
+   "gold": "d03",
+   "hard": true
+  },
+  {
+   "id": "q04",
+   "text": "Sur quelle base calcule-t-on l'impôt annuel des maisons ivoiriennes ?",
+   "gold": "d04",
+   "hard": true
+  },
+  {
+   "id": "q05",
+   "text": "Un propriétaire qui loue ses chambres équipées en Côte d'Ivoire paie quelle imposition ?",
+   "gold": "d05",
+   "hard": false
+  },
+  {
+   "id": "q06",
+   "text": "Quel document sécurise le plus l'acquisition d'une parcelle au Sénégal ?",
+   "gold": "d06",
+   "hard": true
+  },
+  {
+   "id": "q07",
+   "text": "Qui doit délimiter le lot avant la cession ?",
+   "gold": "d07",
+   "hard": true
+  },
+  {
+   "id": "q08",
+   "text": "Quel budget prévoir pour bâtir au Ghana ?",
+   "gold": "d08",
+   "hard": true
+  },
+  {
+   "id": "q09",
+   "text": "Quelle part du coût d'une villa en blocs de béton va au liant hydraulique ?",
+   "gold": "d09",
+   "hard": true
+  },
+  {
+   "id": "q10",
+   "text": "Pourquoi n'a-t-on pas mis de vecteurs dans la première version de la mémoire ?",
+   "gold": "d10",
+   "hard": true
+  },
+  {
+   "id": "q11",
+   "text": "Quelles vérifications faire avant de fusionner du code ?",
+   "gold": "d11",
+   "hard": true
+  },
+  {
+   "id": "q12",
+   "text": "Comment la personne aime-t-elle que je présente les solutions de programmation ?",
+   "gold": "d12",
+   "hard": true
+  },
+  {
+   "id": "q13",
+   "text": "Pourquoi les essais automatisés de la fenêtre web étaient-ils instables ?",
+   "gold": "d13",
+   "hard": true
+  },
+  {
+   "id": "q14",
+   "text": "Pourquoi l'application Linux ne s'ouvrait-elle pas sur la dernière version d'Ubuntu ?",
+   "gold": "d14",
+   "hard": true
+  },
+  {
+   "id": "q15",
+   "text": "Quelle rentabilité attendre d'un petit appartement équipé à Dakar ?",
+   "gold": "d15",
+   "hard": true
+  },
+  {
+   "id": "q16",
+   "text": "Que contrôler avant de verser une avance sur une parcelle ?",
+   "gold": "d16",
+   "hard": true
+  },
+  {
+   "id": "q17",
+   "text": "Quels frais prévoir chez l'officier ministériel pour une acquisition au Sénégal ?",
+   "gold": "d17",
+   "hard": true
+  },
+  {
+   "id": "q18",
+   "text": "Quand les chantiers sont-ils au ralenti ?",
+   "gold": "d18",
+   "hard": true
+  },
+  {
+   "id": "q19",
+   "text": "Dois-je produire un tableur ou un composant visuel pour illustrer des chiffres ?",
+   "gold": "d19",
+   "hard": true
+  },
+  {
+   "id": "q20",
+   "text": "Quel type de modèle sert à nommer les conversations ?",
+   "gold": "d20",
+   "hard": false
+  },
+  {
+   "id": "q21",
+   "text": "Dans quels pays la personne envisage-t-elle d'investir ?",
+   "gold": "d21",
+   "hard": true
+  },
+  {
+   "id": "q22",
+   "text": "Un certificat de possession traditionnelle suffit-il pour acquérir au Bénin ?",
+   "gold": "d22",
+   "hard": true
+  },
+  {
+   "id": "q23",
+   "text": "Prix d'un puits creusé mécaniquement pour une maison à Lomé ?",
+   "gold": "d23",
+   "hard": true
+  },
+  {
+   "id": "q24",
+   "text": "Comment s'équiper contre les délestages ?",
+   "gold": "d24",
+   "hard": true
+  },
+  {
+   "id": "q25",
+   "text": "Quel modèle essayer en premier pour les tests réels ?",
+   "gold": "d25",
+   "hard": true
+  },
+  {
+   "id": "q26",
+   "text": "Que doit contenir une entrée du journal de bord ?",
+   "gold": "d26",
+   "hard": true
+  },
+  {
+   "id": "q27",
+   "text": "Pourquoi privilégier un système d'exploitation libre pour la première diffusion ?",
+   "gold": "d27",
+   "hard": true
+  },
+  {
+   "id": "q28",
+   "text": "Que faire pour construire sur une terre cultivée ?",
+   "gold": "d28",
+   "hard": true
+  },
+  {
+   "id": "q29",
+   "text": "Quel est le piège le plus courant lors d'un achat de lotissement ?",
+   "gold": "d29",
+   "hard": true
+  },
+  {
+   "id": "q30",
+   "text": "Qu'est-ce qui fait grimper le prix d'une parcelle ?",
+   "gold": "d30",
+   "hard": true
+  },
+  {
+   "id": "q31",
+   "text": "Où ranger les identifiants secrets des fournisseurs ?",
+   "gold": "d31",
+   "hard": true
+  },
+  {
+   "id": "q32",
+   "text": "Faut-il faire les calculs de remboursement à la main ?",
+   "gold": "d32",
+   "hard": true
+  },
+  {
+   "id": "q33",
+   "text": "Quelle mensualité pour emprunter un million sur deux décennies ?",
+   "gold": "d33",
+   "hard": true
+  },
+  {
+   "id": "q34",
+   "text": "Que demander quand on achète un logement avant sa construction ?",
+   "gold": "d34",
+   "hard": true
+  },
+  {
+   "id": "q35",
+   "text": "Quelles zones de la banlieue dakaroise posent problème d'eau ?",
+   "gold": "d35",
+   "hard": true
+  },
+  {
+   "id": "q36",
+   "text": "Que s'était-il passé avec la zone de défilement dans la fenêtre web intégrée ?",
+   "gold": "d36",
+   "hard": true
+  },
+  {
+   "id": "q37",
+   "text": "Comment doit être l'historique git à la publication ?",
+   "gold": "d37",
+   "hard": true
+  },
+  {
+   "id": "q38",
+   "text": "Quel pourcentage de taxe de transfert au Togo ?",
+   "gold": "d38",
+   "hard": true
+  },
+  {
+   "id": "q39",
+   "text": "Combien de scénarios et sur quel horizon pour le plan financier ?",
+   "gold": "d39",
+   "hard": true
+  },
+  {
+   "id": "q40",
+   "text": "Quelle parité entre la monnaie ouest-africaine et la monnaie européenne ?",
+   "gold": "d40",
+   "hard": true
+  },
+  {
+   "id": "q41",
+   "text": "prix des terrains à Diamniadio",
+   "gold": "d03",
+   "hard": false
+  },
+  {
+   "id": "q42",
+   "text": "risque de double vente d'un lot",
+   "gold": "d29",
+   "hard": false
+  },
+  {
+   "id": "q43",
+   "text": "clippy et tests avant le commit",
+   "gold": "d11",
+   "hard": false
+  },
+  {
+   "id": "q44",
+   "text": "taux de change FCFA euro",
+   "gold": "d40",
+   "hard": false
+  },
+  {
+   "id": "q45",
+   "text": "mensualités d'un prêt immobilier sur vingt ans",
+   "gold": "d33",
+   "hard": false
+  },
+  {
+   "id": "q46",
+   "text": "Soundiata",
+   "gold": "d50",
+   "hard": false
+  },
+  {
+   "id": "q47",
+   "text": "655,957",
+   "gold": "d40",
+   "hard": false
+  },
+  {
+   "id": "q48",
+   "text": "FTS5",
+   "gold": "d10",
+   "hard": false
+  },
+  {
+   "id": "q49",
+   "text": "Pikine Guédiawaye",
+   "gold": "d35",
+   "hard": false
+  },
+  {
+   "id": "q50",
+   "text": "AppImage Ubuntu 24.04",
+   "gold": "d14",
+   "hard": false
+  },
+  {
+   "id": "q51",
+   "text": "OpenRouter GLM",
+   "gold": "d25",
+   "hard": false
+  }
+ ]
+}
