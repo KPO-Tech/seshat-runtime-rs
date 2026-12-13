@@ -21,6 +21,183 @@ app (the SeshatOS frontend in an Electron window) that runs the host in its own 
 > to crates.io yet. The Go runtime ([seshat-runtime](https://github.com/KPO-Tech/seshat-runtime)) remains the runtime
 > SeshatOS ships until the host covers what the apps need.
 
+## Use the library
+
+The crates are not on crates.io yet: depend on them by Git. You need Rust 1.97 or later (edition 2024). Take only the
+crates you use; `Cargo.lock` keeps the commit you built, and `rev = "<commit>"` pins it in the manifest too.
+
+```toml
+[dependencies]
+# The agent loop, the model trait and the message types: enough for a first agent.
+seshat-agent-loop = { git = "https://github.com/KPO-Tech/seshat-runtime-rs" }
+seshat-model-api = { git = "https://github.com/KPO-Tech/seshat-runtime-rs", features = ["openai"] }
+seshat-core-types = { git = "https://github.com/KPO-Tech/seshat-runtime-rs" }
+tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
+
+# For your own tools.
+seshat-agent-tools = { git = "https://github.com/KPO-Tech/seshat-runtime-rs" }
+futures-util = "0.3"
+schemars = "1"
+serde = { version = "1", features = ["derive"] }
+
+# For teams.
+seshat-agent-team = { git = "https://github.com/KPO-Tech/seshat-runtime-rs" }
+seshat-agent-graph = { git = "https://github.com/KPO-Tech/seshat-runtime-rs" }
+```
+
+`seshat-model-api` has one feature per provider API: `openai` (any OpenAI-compatible host: OpenAI, OpenRouter, Ollama,
+llama.cpp, vLLM...), `anthropic`, `gemini` and `codex` (a ChatGPT account). The examples below use a local
+[Ollama](https://ollama.com) (`ollama pull qwen3:8b`), so they need no key.
+
+### A first agent
+
+```rust
+use std::sync::Arc;
+
+use seshat_agent_loop::Agent;
+use seshat_core_types::Message;
+use seshat_model_api::openai::{OpenAiConfig, OpenAiModel};
+use seshat_model_api::CancellationToken;
+
+#[tokio::main]
+async fn main() -> Result<(), Box<dyn std::error::Error>> {
+    // A local Ollama needs no key. For a hosted provider, change the URL and add `.with_api_key(key)`.
+    let config = OpenAiConfig::new("http://localhost:11434/v1", "qwen3:8b");
+    let agent = Agent::builder()
+        .shared_model(Arc::new(OpenAiModel::new(config)?))
+        .instructions("Answer in one sentence.")
+        .build()?;
+
+    let outcome = agent
+        .run(vec![Message::user("What is Rust?")], CancellationToken::new())
+        .await?;
+    println!("{}", outcome.final_text());
+    Ok(())
+}
+```
+
+### An agent with your own tool
+
+The events of a run are streamed: the text as it is written, each tool call, then how it ended.
+
+```rust
+use std::io::Write as _;
+use std::sync::Arc;
+
+use futures_util::StreamExt;
+use schemars::JsonSchema;
+use serde::Deserialize;
+use seshat_agent_loop::{Agent, AgentEvent};
+use seshat_agent_tools::{ToolContext, ToolOutput, ToolRegistry, TypedTool};
+use seshat_core_types::{Event, Message};
+use seshat_model_api::openai::{OpenAiConfig, OpenAiModel};
+use seshat_model_api::CancellationToken;
+
+/// The arguments the model writes; their JSON schema is generated from this type.
+#[derive(Deserialize, JsonSchema)]
+struct StockArgs {
+    /// The reference of the product.
+    reference: String,
+}
+
+struct Stock;
+
+impl TypedTool for Stock {
+    type Args = StockArgs;
+
+    fn name(&self) -> &str {
+        "stock"
+    }
+
+    fn description(&self) -> &str {
+        "Returns how many units of a product are in stock."
+    }
+
+    // A tool that changes nothing runs without asking; the others go through the permission policy.
+    fn read_only(&self) -> bool {
+        true
+    }
+
+    async fn run(&self, args: StockArgs, _ctx: &ToolContext) -> ToolOutput {
+        ToolOutput::text(format!("{}: 12 units", args.reference))
+    }
+}
+
+#[tokio::main]
+async fn main() -> Result<(), Box<dyn std::error::Error>> {
+    let mut tools = ToolRegistry::new();
+    tools.register_typed(Stock)?;
+
+    let config = OpenAiConfig::new("http://localhost:11434/v1", "qwen3:8b");
+    let agent = Agent::builder()
+        .shared_model(Arc::new(OpenAiModel::new(config)?))
+        .tools(tools)
+        .build()?;
+
+    let mut events = agent.stream(
+        vec![Message::user("How many A-42 do we have?")],
+        CancellationToken::new(),
+    );
+    while let Some(event) = events.next().await {
+        match event? {
+            AgentEvent::Step(Event::TextDelta { text }) => {
+                print!("{text}");
+                std::io::stdout().flush()?;
+            }
+            AgentEvent::Step(Event::ToolCallReady { name, input, .. }) => println!("-> {name} {input}"),
+            AgentEvent::Done(outcome) => println!("\n[{:?}]", outcome.stop),
+            _ => {}
+        }
+    }
+    Ok(())
+}
+```
+
+### A team
+
+A lead delegates to members and answers; the team is a graph of steps you can run, stream and resume.
+
+```rust
+use std::sync::Arc;
+
+use seshat_agent_graph::CancellationToken;
+use seshat_agent_loop::Agent;
+use seshat_agent_team::{Member, TeamState, supervisor};
+use seshat_model_api::openai::{OpenAiConfig, OpenAiModel};
+
+#[tokio::main]
+async fn main() -> Result<(), Box<dyn std::error::Error>> {
+    let config = OpenAiConfig::new("http://localhost:11434/v1", "qwen3:8b");
+    let model = Arc::new(OpenAiModel::new(config)?);
+
+    let member = |name: &str, role: &str| -> Result<Member, seshat_core_types::Error> {
+        let agent = Agent::builder().shared_model(model.clone()).instructions(role).build()?;
+        Ok(Member::new(name, role, agent))
+    };
+
+    // A lead that hands the work to its team, then answers.
+    let team = supervisor(
+        member("lead", "You lead the team. Ask a member for help, then answer.")?,
+        [
+            member("researcher", "You find the facts.")?,
+            member("writer", "You write short, clear text.")?,
+        ],
+    )?;
+
+    let outcome = team
+        .compile()?
+        .invoke(TeamState::new("Write two lines about Rust."), CancellationToken::new())
+        .await?;
+    println!("path: {}", outcome.path.join(" -> "));
+    println!("{}", outcome.state.answer().unwrap_or_default());
+    Ok(())
+}
+```
+
+More, runnable from a clone: [`agent.rs`](crates/agent-loop/examples/agent.rs) (a small coding helper with the file
+tools and approvals), the [team patterns](crates/agent-team/examples) and a
+[review graph](crates/agent-graph/examples/review.rs).
+
 ## What is in it
 
 ### The library (`crates/`)
@@ -43,7 +220,7 @@ The crates and their dependency direction are in [docs/architecture.md](docs/arc
 
 | App | State |
 |---|---|
-| `seshat-tui` | The terminal client, on the host: the conversation streamed, in a terminal (phase 19, under way). |
+| [`seshat-tui`](apps/seshat-tui/README.md) | The terminal client, on the host: the conversation streamed, in a terminal (phase 19, under way). |
 | [`seshat-studio`](apps/seshat-studio/README.md) | The desktop app: the SeshatOS React page in an Electron window, over the host run beside it; the agent's browser is inside the window. In progress. |
 | [`seshat-rag`](apps/seshat-rag/README.md) | The Knowledge app (import, extraction, index, search, RAG). Not started. |
 

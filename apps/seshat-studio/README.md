@@ -6,6 +6,16 @@ beside the window as a program, on a free loopback port behind a token, with the
 Why Electron (roadmap 18.29, ADR 0018): the agent's browser is a real Chromium **inside the window** (a `WebContentsView` per tab, drawn by
 Chromium, not pictures), driven by the agent's Playwright server through the app's relay. The Tauri window cannot hold one.
 
+**Status: in progress.** No packaged release yet: build it from this repository (see [Run](#run)).
+
+## What you can do in it
+
+- Talk with an agent, and let it work on the files of a project folder, with your approval for what changes them.
+- Use a hosted model with your own key, or a local one.
+- Watch the agent browse in a real browser inside the window.
+- Extend it with skills, plugins and MCP servers.
+- Set up teams of agents, workflows and automations (still moving).
+
 ## What it is
 
 - `electron/main.mjs`: the window (frameless), the calls the page makes of the machine, the host, the browser view.
