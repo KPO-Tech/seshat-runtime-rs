@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict'
+import { join } from 'node:path'
 import test from 'node:test'
 import { ensureSystemPrograms, findNode } from './systemPrograms.mjs'
 
@@ -39,7 +40,7 @@ test('other systems only say what is missing', async () => {
 })
 
 test('node is found on the path or in its standard folder', () => {
-  assert.equal(findNode({ env: { PATH: 'C:\\x' }, platform: 'win32', exists: (f) => f === 'C:\\x\\node.exe' }), 'C:\\x\\node.exe')
-  assert.ok(findNode({ env: { PATH: '', ProgramFiles: 'C:\\PF' }, platform: 'win32', exists: (f) => f === 'C:\\PF\\nodejs\\node.exe' }))
+  assert.equal(findNode({ env: { PATH: 'C:\\x' }, platform: 'win32', exists: (f) => f === join('C:\\x', 'node.exe') }), join('C:\\x', 'node.exe'))
+  assert.ok(findNode({ env: { PATH: '', ProgramFiles: 'C:\\PF' }, platform: 'win32', exists: (f) => f === join('C:\\PF', 'nodejs', 'node.exe') }))
   assert.equal(findNode({ env: { PATH: '/a' }, platform: 'linux', exists: () => false }), null)
 })

@@ -55,7 +55,7 @@ test('two asks for the same file at once make one conversion', async () => {
 })
 
 test('LibreOffice is looked for where it is installed', () => {
-  const there = 'C:\\Program Files\\LibreOffice\\program\\soffice.exe'
+  const there = join('C:\\Program Files', 'LibreOffice', 'program', 'soffice.exe')
   assert.equal(findSoffice({ env: { ProgramFiles: 'C:\\Program Files' }, platform: 'win32', exists: (p) => p === there }), there)
   assert.equal(findSoffice({ env: {}, platform: 'linux', exists: () => false }), null)
   assert.equal(findSoffice({ env: { SESHAT_SOFFICE: '/x/soffice' }, platform: 'linux', exists: () => true }), '/x/soffice')
