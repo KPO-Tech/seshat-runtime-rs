@@ -69,6 +69,10 @@ pub struct McpServerConfig {
     /// Whether [`Host::mcp_reload`](crate::Host) starts it.
     #[serde(default = "yes")]
     pub enabled: bool,
+    /// Tools of this server, by their own names, that run without asking the person (33.9b). A deny rule, a danger and the
+    /// read-only and plan modes still hold. Empty unless whoever set the server up listed some.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub allowed_tools: Vec<String>,
 }
 
 fn yes() -> bool {
@@ -86,6 +90,7 @@ impl McpServerConfig {
             secret_names: Vec::new(),
             timeout_secs: None,
             enabled: true,
+            allowed_tools: Vec::new(),
         }
     }
 }
@@ -572,6 +577,11 @@ impl McpHub {
             ended
         };
         end_all(ended).await;
+    }
+
+    /// The started server `id`, to call it for the host itself.
+    pub(crate) fn server(&self, id: &str) -> Option<Arc<McpServer>> {
+        lock(self).servers.iter().find(|server| server.name() == id).cloned()
     }
 
     /// The status of the last reload.

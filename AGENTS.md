@@ -62,6 +62,18 @@ Wayland Core is Apache-2.0, like this project, so copying is allowed if its term
   `docs/decisions/` for a lasting choice), then implement.
 - **Ask, do not guess,** when a step is ambiguous or seems wrong. Propose a change to the roadmap instead of drifting.
 
+## Match the references
+
+No easy way out when it is not good for the product. Before building a part that other projects already do (a chart editor, a
+dashboard, a slide editor, an agent behavior):
+
+1. **Study how the references do it**, in their code and, where possible, in the running application.
+2. **Write what we aim for** before any code: what they offer, how they do it, what ours will do, how fast it must be.
+3. **Reach at least their quality**, preferably better, fitted to our needs, with very good performance. Measure it.
+4. **A first version is a step, not the end**: list in the roadmap what is still missing; only the owner drops it.
+
+Code is never copied from a project whose license does not allow it (AGPL, for example): behavior and ideas only.
+
 ## Rust rules
 
 - Toolchain pinned in `rust-toolchain.toml`; edition 2024. Workspace lints: `unsafe_code = "forbid"`, Clippy `all` and

@@ -91,7 +91,7 @@
     },
     "about": {
       "label": "À propos",
-      "description": "Version et origine de Seshat Studio."
+      "description": "Version et origine de {{product}}."
     },
     "cloud": {
       "label": "SeshatCloud",
@@ -143,7 +143,7 @@
     "interfaceLanguage": "Langue de l'interface",
     "notificationsCard": "Notifications",
     "desktop": "Notifications de bureau",
-    "desktopHint": "Affichées si Seshat Studio n'est pas au premier plan.",
+    "desktopHint": "Affichées si {{product}} n'est pas au premier plan.",
     "sound": "Son",
     "toldAboutCard": "Ce qu'on vous signale",
     "tasks": "Tâches",
@@ -403,6 +403,10 @@
     }
   },
   "dataControls": {
+    "analyticsPrivacy": "Le modèle voit les valeurs des résultats",
+    "analyticsPrivacyShape": "Désactivé : le modèle ne reçoit que la forme d'un résultat (colonnes, effectifs, étendues), jamais une valeur. À garder pour des données confidentielles.",
+    "analyticsPrivacyRows": "Activé : le modèle reçoit aussi les premières lignes de chaque résultat. À réserver aux données synthétiques ou non sensibles, avec un modèle de confiance.",
+    "analyticsPrivacyFailed": "Le réglage n'a pas pu être enregistré.",
     "memories": "Supprimer tous les souvenirs",
     "memoriesHint_one": "{{count}} souvenir, quel que soit son état. Impossible à annuler.",
     "memoriesHint_other": "{{count}} souvenirs, quel que soit leur état. Impossible à annuler.",
@@ -448,7 +452,7 @@
   },
   "about": {
     "version": "Version {{version}}",
-    "updateReady": "Seshat Studio {{version}} est prêt à être installé.",
+    "updateReady": "{{product}} {{version}} est prêt à être installé.",
     "checking": "Vérification...",
     "upToDate": "Vous êtes à jour.",
     "checkFailed": "Échec de la vérification.",

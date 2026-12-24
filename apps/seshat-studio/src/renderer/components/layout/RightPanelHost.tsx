@@ -1,5 +1,7 @@
 import { useRef, useState } from 'react'
-import { Book, Code, Computer, DocDetail, FilePdf, FileTextOne, Globe, ListView, Robot, FileWord, FileExcel, Terminal } from '@icon-park/react'
+import { AnalyticsTablePanel } from '@renderer/analytics/AnalyticsTablePanel'
+import { DashboardPanel } from '@renderer/analytics/DashboardPanel'
+import { Book, ChartHistogram, Code, Computer, DocDetail, FilePdf, FileTextOne, Globe, ListView, Robot, FileWord, FileExcel, Terminal } from '@icon-park/react'
 import { DocumentIndexPanel } from '@renderer/pages/knowledge/collections/DocumentIndexPanel'
 import { MarkdownView } from '@renderer/components/ui/MarkdownView'
 import { MIN_CHAT_PANE_WIDTH, sidebarNavWidth, useUIStore } from '@renderer/stores/ui'
@@ -8,6 +10,8 @@ import { ComputerPanel } from '@renderer/components/chat/panels/ComputerPanel'
 import { FilesPanel } from '@renderer/components/chat/panels/FilesPanel'
 import { SubagentPanel } from '@renderer/components/chat/panels/SubagentPanel'
 import { PlanEditorPanel } from '@renderer/components/chat/panels/PlanEditorPanel'
+import { documentViewerFor } from '@renderer/lib/htmlArtifact'
+import { ArtifactDocumentPanel } from '@renderer/components/chat/panels/ArtifactDocumentPanel'
 import { PDFViewerPanel } from '@renderer/components/chat/panels/PDFViewerPanel'
 import { ArtifactPreviewPanel } from '@renderer/components/chat/panels/ArtifactPreviewPanel'
 import { DocxPreviewPanel } from '@renderer/components/chat/panels/DocxPreviewPanel'
@@ -318,6 +322,9 @@ function renderPanelIcon(kind: RightPanelKind) {
       return <Computer size={11} />
     case 'files':
       return <FileTextOne size={11} />
+    case 'analysisTable':
+    case 'analysisDashboard':
+      return <ChartHistogram size={11} />
     case 'knowledge':
       return <Book size={11} />
     case 'plan':
@@ -361,6 +368,10 @@ function renderPanelBody(panel: RightPanelInstance) {
           <MarkdownView sessionId={panel.sessionId}>{panel.markdown}</MarkdownView>
         </MarkedNote>
       )
+    case 'analysisDashboard':
+      return <DashboardPanel project={panel.analyticsProject ?? ''} sessionId={panel.sessionId} />
+    case 'analysisTable':
+      return <AnalyticsTablePanel project={panel.analyticsProject ?? ''} id={panel.analyticsResult ?? ''} />
     case 'browser':
       return <BrowserPanel url={panel.browserUrl} contextId={panel.sessionId ? `session:${panel.sessionId}` : 'chat'} />
     case 'shell':
@@ -396,6 +407,10 @@ function renderPanelBody(panel: RightPanelInstance) {
         <EmptyState title={i18n.t('shell:layout.rightPanelHost.empty.pptx.title')} description={i18n.t('shell:layout.rightPanelHost.empty.pptx.description')} />
       )
     case 'artifact':
+      if (panel.sessionId && panel.artifactPath && documentViewerFor(panel.artifactPath)) {
+        // A document the agent made: faithful through a PDF when LibreOffice is there, the chat's own drawing otherwise.
+        return <ArtifactDocumentPanel sessionId={panel.sessionId} path={panel.artifactPath} filename={panel.title} viewer={documentViewerFor(panel.artifactPath)!} />
+      }
       return panel.sessionId && panel.artifactPath ? (
         <ArtifactPreviewPanel sessionId={panel.sessionId} path={panel.artifactPath} filename={panel.title} />
       ) : (

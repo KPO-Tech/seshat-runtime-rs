@@ -11,7 +11,10 @@ export function useCrosshair(locate: (px: number) => Hover | null) {
     onMove: (event: MouseEvent<SVGRectElement>) => {
       const svg = event.currentTarget.ownerSVGElement
       if (!svg) return
-      setHover(locate(event.clientX - svg.getBoundingClientRect().left))
+      // The pointer is in the screen's pixels: under a CSS zoom they are brought back to the drawing's own.
+      const box = svg.getBoundingClientRect()
+      const scale = box.width / (Number(svg.getAttribute('width')) || box.width || 1) || 1
+      setHover(locate((event.clientX - box.left) / scale))
     },
     onLeave: () => setHover(null)
   }

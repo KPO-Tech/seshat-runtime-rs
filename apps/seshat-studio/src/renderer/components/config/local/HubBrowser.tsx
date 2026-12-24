@@ -119,7 +119,7 @@ export function HubBrowser() {
   const max = Math.max(1, ...(variants ?? []).map((v) => v.size))
 
   return (
-    <div className="grid gap-4">
+    <div className="grid grid-cols-[minmax(0,1fr)] gap-4">
       <form
         className="flex items-center gap-2 rounded-2xl border border-[var(--border-soft)] bg-[var(--surface-panel)] p-2 pl-4 focus-within:border-[var(--accent-primary)]/60"
         onSubmit={(event) => {

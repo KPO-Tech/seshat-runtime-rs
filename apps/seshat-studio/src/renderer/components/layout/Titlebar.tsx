@@ -5,6 +5,7 @@ import { WindowCloseIcon, WindowMaximizeIcon, WindowMinimizeIcon } from '@render
 import { useTranslation } from 'react-i18next'
 import { native } from '@renderer/native'
 import { SYSTEM_BUTTONS, SYSTEM_BUTTONS_WIDTH, useSystemButtons } from './useSystemButtons'
+import { edition } from '@renderer/lib/edition'
 
 type Props = {
   left?: ReactNode
@@ -30,7 +31,7 @@ const systemButtonClass = 'flex h-[34px] w-[42px] cursor-pointer items-center ju
 
 // The app draws its own title bar, so every screen needs its own drag region and room for minimize / maximize / close, which
 // Windows draws over it and the page draws elsewhere.
-export function Titlebar({ left, afterNav, center = 'Seshat Studio', right, onHome, onBack, onForward, bare = false }: Props) {
+export function Titlebar({ left, afterNav, center = edition.name, right, onHome, onBack, onForward, bare = false }: Props) {
   const { t } = useTranslation('shell')
   const bar = useRef<HTMLDivElement>(null)
   useSystemButtons(bar)

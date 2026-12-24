@@ -25,6 +25,7 @@ export function electronNative(bridge: Bridge): Native {
     openLocalPath: async (path) => {
       await call('open_path', { path })
     },
+    convertToPdf: (dataUrl, extension) => call('convert_to_pdf', { dataUrl, extension }),
     showFile: (path) => call('show_file', { path }),
     openExternal: (url) => call('open_external', { url }),
     readFileDataURL: (path) => call('read_file_data_url', { path }),
@@ -40,6 +41,7 @@ export function electronNative(bridge: Bridge): Native {
       readImage: (filePath) => call('read_file_data_url', { path: filePath })
     },
     selectFile: (options?: OpenDialogOptions) => call('select_file', options ?? {}),
+    copyDataFiles: (filePaths, directory) => call('copy_data_files', { filePaths, directory }),
     saveFile: (defaultName, content) => call('save_file', { defaultName, content }),
     dialog: { openDirectory: () => call('select_directory') },
     notify: { show: ({ title, body }) => call('notify_show', { title, body }) },

@@ -55,7 +55,7 @@ export function OllamaPull({ onChanged }: { onChanged: () => void }) {
   }
 
   return (
-    <div className="grid gap-3 rounded-2xl border border-[var(--border-soft)] bg-[var(--surface-panel)] p-4">
+    <div className="grid grid-cols-[minmax(0,1fr)] gap-3 rounded-2xl border border-[var(--border-soft)] bg-[var(--surface-panel)] p-4">
       <form
         className="flex items-center gap-2"
         onSubmit={(event) => {
@@ -87,11 +87,11 @@ export function OllamaPull({ onChanged }: { onChanged: () => void }) {
       </div>
       {error && <p className="m-0 text-[12px] text-[var(--accent-danger)]">{error}</p>}
       {pulls.length > 0 && (
-        <ul className="m-0 grid list-none gap-2 p-0">
+        <ul className="m-0 grid list-none grid-cols-[minmax(0,1fr)] gap-2 p-0">
           {[...pulls].reverse().map((item) => {
             const percent = item.total > 0 ? (item.completed / item.total) * 100 : 0
             return (
-              <li key={item.name} className="grid gap-1.5">
+              <li key={item.name} className="grid grid-cols-[minmax(0,1fr)] gap-1.5">
                 <div className="flex items-center justify-between gap-3 text-[12.5px]">
                   <span className="min-w-0 truncate font-mono text-[var(--text-primary)]">{item.name}</span>
                   <span className="flex shrink-0 items-center gap-2 text-[var(--text-muted)]">

@@ -91,6 +91,8 @@ const LAST_STOP: &str = "last_stop";
 pub const SUBAGENT_SOURCE: &str = "subagent";
 /// The source of a workflow step's session (14.20d1b): its records are its parent's, the run's conversation.
 pub const WORKFLOW_SOURCE: &str = "workflow";
+/// The source of a session begun as an analysis, from a project's input (33.1): it runs as the analyst (33.2).
+pub(crate) const ANALYTICS_SOURCE: &str = "analytics";
 /// The longest title a sub-agent's task gives its session.
 const CHILD_TITLE_CHARS: usize = 120;
 

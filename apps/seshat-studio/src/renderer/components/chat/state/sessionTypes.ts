@@ -26,6 +26,8 @@ export type ChatSession = {
   draftPrompt?: string
   /** The draft is put in the input and left to the person to send, in a conversation with no message too. */
   draftOnly?: boolean
+  // Sent at once even in a conversation already begun (the dashboard's "Propose" button).
+  draftSend?: boolean
   draftAgentSlug?: string
   draftFileIds?: string[]
   draftAttachments?: ChatAttachment[]

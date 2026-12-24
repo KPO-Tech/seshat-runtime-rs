@@ -26,6 +26,9 @@ const workflowCanvas = () => import('@renderer/components/workflows/WorkflowCanv
 const teamsPage = () => import('@renderer/pages/teams').then((m) => ({ Component: m.TeamsPage }))
 const teamDetail = () => import('@renderer/pages/teams/TeamDetail').then((m) => ({ Component: m.TeamDetailPage }))
 const automation = () => import('@renderer/components/automation/AutomationPage').then((m) => ({ Component: m.AutomationPage }))
+const analyticsPage = () => import('@renderer/pages/analytics').then((m) => ({ Component: m.AnalyticsPage }))
+const dashboardsPage = () => import('@renderer/pages/dashboards').then((m) => ({ Component: m.DashboardsPage }))
+const dashboardView = () => import('@renderer/pages/dashboards').then((m) => ({ Component: m.DashboardViewPage }))
 const projects = () => import('@renderer/pages/projects').then((m) => ({ Component: m.ProjectsPage }))
 const projectDetail = () => import('@renderer/pages/projects/detail').then((m) => ({ Component: m.ProjectDetailPage }))
 const store = () => import('@renderer/pages/store').then((m) => ({ Component: m.StorePage }))
@@ -43,14 +46,21 @@ export const router = createHashRouter([
       { path: 'conversation/:id', element: <ConversationRoute /> },
       { path: 'skills', lazy: skills },
       { path: 'skills/:name', lazy: skillDetail },
-      { path: 'plugins', lazy: plugins },
-      { path: 'workflows', lazy: workflows },
-      { path: 'workflows/:id', lazy: workflowCanvas },
-      { path: 'automation', lazy: automation },
-      { path: 'teams', lazy: teamsPage },
-      { path: 'teams/:teamId', lazy: teamDetail },
+      ...(edition.plugins ? [{ path: 'plugins', lazy: plugins }] : []),
+      ...(edition.agentWork
+        ? [
+            { path: 'workflows', lazy: workflows },
+            { path: 'workflows/:id', lazy: workflowCanvas },
+            { path: 'automation', lazy: automation },
+            { path: 'teams', lazy: teamsPage },
+            { path: 'teams/:teamId', lazy: teamDetail }
+          ]
+        : []),
       ...(edition.store ? [{ path: 'store', lazy: store }] : []),
       ...(edition.knowledgeApp ? [{ path: 'knowledge/*', lazy: knowledge }] : []),
+      { path: 'analytics', lazy: analyticsPage },
+      { path: 'dashboards', lazy: dashboardsPage },
+      { path: 'dashboards/:projectId/:boardId', lazy: dashboardView },
       { path: 'projects', lazy: projects },
       { path: 'projects/:projectId', lazy: projectDetail },
       ...(edition.cloud ? [{ path: 'admin/*', lazy: admin }] : [])

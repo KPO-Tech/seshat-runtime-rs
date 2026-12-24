@@ -230,7 +230,7 @@
       "installedSkills": "Installed skills",
       "builtInSkills": "Built-in skills",
       "skills": "Skills",
-      "extendSeshatosWithSpecializedSkills": "Extend Seshat Studio with specialized skills and agents. Each skill can help with a specific task, workflow or domain.",
+      "extendSeshatosWithSpecializedSkills": "Extend {{product}} with specialized skills and agents. Each skill can help with a specific task, workflow or domain.",
       "mySkills": "My skills",
       "useTheSkillsOfClaude": "Use the skills of Claude Code, Codex or a folder",
       "scan": "Scan",

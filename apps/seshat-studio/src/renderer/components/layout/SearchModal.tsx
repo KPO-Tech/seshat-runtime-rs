@@ -1,11 +1,12 @@
 import { useState, useEffect, useRef, useCallback } from 'react'
-import { Search, Sync } from '@icon-park/react'
+import { ChartHistogram, Search, Sync } from '@icon-park/react'
 import { WindowCloseIcon } from '@renderer/components/ui/WindowControlIcon'
 import { api } from '@renderer/api/client'
 import type { SessionSearchResult } from '@renderer/api/types'
 import type { ChatSession } from '@renderer/stores/session'
 import { UNTITLED_SESSION_TITLE } from '@renderer/lib/sessionTitle'
 import { useTranslation } from 'react-i18next'
+import { isAnalysis } from '@renderer/lib/analyticsHome'
 
 function cx(...classes: Array<string | false | null | undefined>) {
   return classes.filter(Boolean).join(' ')
@@ -87,6 +88,8 @@ export function SearchModal({ open, sessions, onClose, onSelect }: Props) {
     }))
 
   const results = query.trim() ? remoteResults : recentResults
+  // Search finds everything: an analysis says that it is one.
+  const analyses = new Set(sessions.filter(isAnalysis).map((session) => session.id))
 
   useEffect(() => {
     if (open) {
@@ -240,6 +243,7 @@ export function SearchModal({ open, sessions, onClose, onSelect }: Props) {
               >
                 <div className="flex min-w-0 flex-1 flex-col gap-0.5">
                   <span className="overflow-hidden text-ellipsis whitespace-nowrap text-[var(--font-size-sm)] font-semibold text-app-text">
+                    {analyses.has(result.id) && <ChartHistogram size={12} className="mr-1.5 inline-block align-[-1px] text-app-text-muted" />}
                     {highlight(result.title, query)}
                   </span>
                   {result.preview && (

@@ -9,6 +9,21 @@ export function isHtmlPath(path: string): boolean {
   return /\.html?$/i.test(path.trim())
 }
 
+/** The chat's own viewer for a document the agent made (a Word, PowerPoint, Excel or PDF file), by its name; null for anything else. */
+export type DocumentViewer = 'pdf' | 'docx' | 'pptx' | 'xlsx'
+export function documentViewerFor(path: string): DocumentViewer | null {
+  const extension = /\.(pdf|docx|pptx|xlsx)$/i.exec(path.trim())?.[1]?.toLowerCase()
+  return (extension as DocumentViewer | undefined) ?? null
+}
+
+/** The place of a document on the computer: the path when it is absolute, else inside the session's folder; undefined when it cannot be told. */
+export function absoluteDocumentPath(path: string, folder: string | undefined): string | undefined {
+  const clean = path.trim()
+  if (/^([a-zA-Z]:[\\/]|\/|\\\\)/.test(clean)) return clean
+  if (!folder || clean.split(/[\\/]+/).includes('..')) return undefined
+  return `${folder.replace(/[\\/]+$/, '')}/${clean.replace(/^\.?[\\/]+/, '')}`
+}
+
 function baseName(path: string): string {
   return path.split(/[/\\]/).filter(Boolean).pop() ?? path
 }
@@ -50,6 +65,28 @@ export function presentedPages(blocks: readonly BlockLike[]): PresentedPage[] {
     const path = payload?.path ?? ''
     if (!path || (payload?.kind !== 'html' && !isHtmlPath(path))) continue
     pages.push({ toolId: block.id, path, title: payload?.title })
+  }
+  return pages
+}
+
+export type LocalPage = { toolId: string; url: string }
+
+const LOOPBACK_URL = /https?:\/\/(?:127\.0\.0\.1|localhost):\d{2,5}\/?/i
+
+/**
+ * The local pages a finished command of a skill announced for the person to use: PPT Master's design confirmation (`confirm_ui`) waits for
+ * the person's answer in a page of its own on 127.0.0.1, which the agent can only point at. Only a command that launches that page counts,
+ * and only the address it printed.
+ */
+export function announcedLocalPages(blocks: readonly BlockLike[]): LocalPage[] {
+  const pages: LocalPage[] = []
+  for (const block of blocks) {
+    if (block.type !== 'tool_use' || !block.id || block._status !== 'completed' || !block._result || block._result.isError) continue
+    const input = (block as { input?: Record<string, unknown> }).input
+    const command = typeof input?.command === 'string' ? input.command : ''
+    if (!/confirm_ui/i.test(command)) continue
+    const url = LOOPBACK_URL.exec(block._result.content)?.[0]
+    if (url) pages.push({ toolId: block.id, url })
   }
   return pages
 }

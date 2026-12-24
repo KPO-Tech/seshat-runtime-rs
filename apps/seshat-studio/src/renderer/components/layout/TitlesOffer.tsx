@@ -59,6 +59,8 @@ export function TitlesOffer() {
           const titles = await fetchTitles()
           const model = titles.models.find((m) => m.id === titles.model)
           if (!titles.enabled || (titles.engine_installed && model?.downloaded)) return
+          // The desktop app installs them by itself at its start (electron/defaultSkills.mjs): no card while that is under way.
+          if (model?.download?.state === 'running' || (await fetchInstall()).state === 'running') return
           const plan = await fetchInstallPlan()
           const option = plan.options.find((o) => o.id === 'cpu') ?? plan.options.find((o) => o.recommended) ?? plan.options[0] ?? null
           if (!alive.current || !option) return

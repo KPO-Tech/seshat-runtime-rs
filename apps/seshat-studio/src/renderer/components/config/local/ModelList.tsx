@@ -77,9 +77,9 @@ export function ModelList({ models, server, onChanged, empty }: Props) {
   if (models.length === 0) return <p className="m-0 rounded-2xl border border-dashed border-[var(--border-soft)] px-4 py-6 text-center text-[13px] text-[var(--text-muted)]">{empty}</p>
 
   return (
-    <div className="grid gap-2">
+    <div className="grid grid-cols-[minmax(0,1fr)] gap-2">
       {error && <p className="m-0 text-[12px] text-[var(--accent-danger)]">{error}</p>}
-      <ul className="m-0 grid list-none gap-2 p-0">
+      <ul className="m-0 grid list-none grid-cols-[minmax(0,1fr)] gap-2 p-0">
         {models.map((model) => {
           const active = Boolean(server?.running && server.model_id === model.file?.split('/').pop())
           const running = model.running || active

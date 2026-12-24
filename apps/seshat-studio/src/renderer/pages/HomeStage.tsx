@@ -2,6 +2,7 @@ import type { ReactNode } from 'react'
 import { ChartHistogram, Code, FileText, Globe } from '@icon-park/react'
 import { SeshatLogo } from '@renderer/components/brand/SeshatLogo'
 import { useTranslation } from 'react-i18next'
+import { edition } from '@renderer/lib/edition'
 
 // Studio's start page (14.17c): the logo, the question, the input in the middle, a few ways to begin under it. The recent
 // conversations are the sidebar's, so the page does not repeat them.
@@ -24,23 +25,26 @@ export function HomeHeader() {
 
 type Start = { id: string; icon: ReactNode }
 
-const STARTS: Start[] = [
+const ALL_STARTS: Start[] = [
   { id: 'code', icon: <Code theme="outline" size={18} /> },
   { id: 'data', icon: <ChartHistogram theme="outline" size={18} /> },
   { id: 'research', icon: <Globe theme="outline" size={18} /> },
   { id: 'files', icon: <FileText theme="outline" size={18} /> }
 ]
 
+// Seshat Analytics asks about data and files only (phase 32, A4).
+const STARTS = edition.id === 'analytics' ? ALL_STARTS.filter((start) => start.id === 'data' || start.id === 'files') : ALL_STARTS
+
 /**
  * A few ways to begin. Each only fills the input with the beginning of a request, in the person's language, to finish
  * in their own words; nothing starts until they send it.
  */
-export function HomeStarts({ onPick }: { onPick: (prompt: string) => void }) {
+export function HomeStarts({ onPick }: { onPick: (prompt: string, id: string) => void }) {
   const { t } = useTranslation('shell')
   return (
     <div className="home-starts">
       {STARTS.map((start) => (
-        <button key={start.id} type="button" className="home-start" onClick={() => onPick(t(`pages.homeStage.starts.${start.id}.prompt`))}>
+        <button key={start.id} type="button" className="home-start" onClick={() => onPick(t(`pages.homeStage.starts.${start.id}.prompt`), start.id)}>
           <span className="home-start-icon">{start.icon}</span>
           <span>{t(`pages.homeStage.starts.${start.id}.label`)}</span>
         </button>

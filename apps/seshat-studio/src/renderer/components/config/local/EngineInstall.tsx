@@ -65,7 +65,7 @@ export function LlamaInstall({ onInstalled }: { onInstalled: () => void }) {
   if (running && status) {
     const percent = status.total > 0 ? (status.downloaded / status.total) * 100 : 0
     return (
-      <div className="grid gap-2">
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-2">
         <div className="h-2 overflow-hidden rounded-full bg-[var(--border-soft)]">
           <div className="h-full rounded-full bg-[var(--accent-primary)] transition-[width] duration-500" style={{ width: `${status.step === 'downloading' ? Math.max(1, percent) : 100}%` }} />
         </div>
@@ -84,7 +84,7 @@ export function LlamaInstall({ onInstalled }: { onInstalled: () => void }) {
 
   const selected = plan.options.find((o) => o.id === choice)
   return (
-    <div className="grid gap-2">
+    <div className="grid grid-cols-[minmax(0,1fr)] gap-2">
       {(error || status?.state === 'failed') && <p className="m-0 text-[12px] leading-5 text-[var(--accent-danger)]">{error ?? status?.error}</p>}
       <div className="flex flex-wrap items-center gap-2">
         {plan.options.map((option) => (

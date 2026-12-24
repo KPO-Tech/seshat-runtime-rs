@@ -81,7 +81,7 @@
       "needsRuntime": "Needs runtime",
       "unavailable": "Unavailable",
       "nativeReady": "Native OCR is ready for local scanned PDFs.",
-      "noBuiltInReader": "This version of Seshat Studio has no built-in reader for scanned documents (the macOS version does not have it yet). The optional Indra reader can read them.",
+      "noBuiltInReader": "This version of {{product}} has no built-in reader for scanned documents (the macOS version does not have it yet). The optional Indra reader can read them.",
       "downloadFirst": "Download the models before starting native OCR.",
       "modelsPresent": "The models are present. Start native OCR to read scanned PDFs on this computer.",
       "downloading": "Downloading...",

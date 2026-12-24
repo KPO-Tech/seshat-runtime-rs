@@ -8,7 +8,7 @@
 //! - **A stable prefix and a dynamic suffix.** [`Prompt::stable`] is the same bytes for the same profile, surface and
 //!   tools; [`Prompt::dynamic`] carries what changes from turn to turn (runtime context, project instructions, the stage
 //!   overlay, memory). A provider's prompt cache can hold the first.
-//! - **A profile and a surface.** [`Profile::Code`] or [`Profile::Chat`] for what the agent is for, [`Surface::Terminal`]
+//! - **A profile and a surface.** [`Profile::Code`], [`Profile::Chat`] or [`Profile::Analyst`] for what the agent is for, [`Surface::Terminal`]
 //!   or [`Surface::Window`] for how the answer is formatted.
 //!
 //! The crate reads no clock, no environment and no file: the host passes the date, the platform and the project

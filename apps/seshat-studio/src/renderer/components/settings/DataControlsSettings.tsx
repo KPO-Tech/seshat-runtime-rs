@@ -3,6 +3,8 @@ import { useTranslation } from 'react-i18next'
 import { api } from '@renderer/api/client'
 import { useMemoryRequests } from '@renderer/stores/memoryRequests'
 import { useUIStore } from '@renderer/stores/ui'
+import { edition } from '@renderer/lib/edition'
+import { AnalyticsPrivacyCard } from './AnalyticsPrivacyCard'
 import { ActionButton, Notice, SettingRow, SettingsCard, SettingsPage, StatusBadge } from './kit'
 
 const UNAVAILABLE = ['settings:dataControls.clearCache', 'settings:dataControls.deleteConversations', 'settings:dataControls.clearConnectors']
@@ -64,6 +66,8 @@ export function DataControlsSettings() {
     <SettingsPage id="data-controls">
       {error && <Notice tone="error">{error}</Notice>}
       {deleted !== null && <Notice tone="ok">{t('dataControls.memoriesDeleted', { count: deleted })}</Notice>}
+
+      {edition.id === 'analytics' && <AnalyticsPrivacyCard />}
 
       <SettingsCard>
         <SettingRow title={t('dataControls.approvals')} hint={approvalCount > 0 ? t('dataControls.approvalsHint', { count: approvalCount }) : t('dataControls.approvalsNone')}>

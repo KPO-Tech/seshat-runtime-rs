@@ -53,18 +53,19 @@ export function useConversationSessionLoad({
     const draftAgentSlug = session.draftAgentSlug
     const draftFileIds = session.draftFileIds
     const draftAttachments = session.draftAttachments
-    updateSession(session.id, { draftPrompt: undefined, draftOnly: undefined, draftAgentSlug: undefined, draftFileIds: undefined, draftAttachments: undefined })
+    const draftSend = session.draftSend
+    updateSession(session.id, { draftPrompt: undefined, draftOnly: undefined, draftSend: undefined, draftAgentSlug: undefined, draftFileIds: undefined, draftAttachments: undefined })
     if (session.draftOnly) {
       // After what the person had begun to write, which stays.
       setInputValue((written) => (written.trim() ? `${written}\n\n${draft}` : draft))
       return
     }
-    if (session.messages.length === 0) {
+    if (session.messages.length === 0 || draftSend) {
       void sendMessage(draft, { fileIds: draftFileIds, attachments: draftAttachments, agentSlug: draftAgentSlug })
       return
     }
     setInputValue(draft)
-  }, [sendMessage, session?.draftPrompt, session?.draftOnly, session?.draftAgentSlug, session?.draftFileIds, session?.draftAttachments, session?.id, session?.messages.length, setInputValue, updateSession])
+  }, [sendMessage, session?.draftPrompt, session?.draftOnly, session?.draftSend, session?.draftAgentSlug, session?.draftFileIds, session?.draftAttachments, session?.id, session?.messages.length, setInputValue, updateSession])
 
   useEffect(() => {
     if (!sessionId) return

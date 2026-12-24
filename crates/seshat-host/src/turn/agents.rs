@@ -57,7 +57,25 @@ fn yes() -> bool {
     true
 }
 
+/// The slug of the built-in analyst preset (33.2): what a session begun as an analysis runs as.
+pub(crate) const ANALYST_SLUG: &str = "analyst";
+
 impl AgentPreset {
+    /// The analyst: no text of its own (its prompt is the analyst profile of the prompt crate), the analysis engine as the only MCP
+    /// server, every other tool of the host as the person has them. A preset stored under the same slug replaces it.
+    #[must_use]
+    pub fn analyst() -> Self {
+        let mut preset = Self::new(ANALYST_SLUG, "Analyst");
+        preset.mcp_servers = vec!["analytics".to_owned()];
+        preset
+    }
+
+    /// Whether this is the analyst, by its slug (a stored override keeps it).
+    #[must_use]
+    pub fn is_analyst(&self) -> bool {
+        self.slug == ANALYST_SLUG
+    }
+
     /// An enabled preset with a slug and a name and nothing else (set the fields after).
     #[must_use]
     pub fn new(slug: impl Into<String>, name: impl Into<String>) -> Self {

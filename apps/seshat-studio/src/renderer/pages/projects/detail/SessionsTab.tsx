@@ -4,6 +4,8 @@ import { deleteSession } from '@renderer/lib/deleteSession'
 import { UNTITLED_SESSION_TITLE } from '@renderer/lib/sessionTitle'
 import { relativeTime } from '@renderer/lib/projectsView'
 import { useSessionStore, type ChatSession } from '@renderer/stores/session'
+import { ChartHistogram } from '@icon-park/react'
+import { isAnalysis } from '@renderer/lib/analyticsHome'
 import { Delete, Edit, Plus } from '../icons'
 import { useTranslation } from 'react-i18next'
 
@@ -88,7 +90,14 @@ export function SessionsTab({ sessions, activeId, now, onOpen, onNewChat, onDele
                 />
               ) : (
                 <button type="button" onClick={() => onOpen(session.id)} className="flex min-w-0 flex-1 cursor-pointer items-center justify-between gap-3 border-0 bg-transparent p-0 text-left">
-                  <span className="truncate text-[13px] text-[var(--text-primary)]">{session.title || UNTITLED_SESSION_TITLE}</span>
+                  <span className="flex min-w-0 items-center gap-2">
+                    {isAnalysis(session) && (
+                      <span className="shrink-0 text-[var(--text-muted)]" title={t('pages.analytics.analysisTooltip')}>
+                        <ChartHistogram size={13} />
+                      </span>
+                    )}
+                    <span className="truncate text-[13px] text-[var(--text-primary)]">{session.title || UNTITLED_SESSION_TITLE}</span>
+                  </span>
                   <span className="shrink-0 text-[11.5px] text-[var(--text-muted)]">{relativeTime(session.updatedAt || session.createdAt, now)}</span>
                 </button>
               )}

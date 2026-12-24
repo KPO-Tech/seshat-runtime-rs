@@ -20,6 +20,24 @@
       "description": "A titled part of the answer, collapsible when it is long."
     },
     {
+      "name": "Tabs",
+      "group": "Layout",
+      "signature": "Tabs(tabs: [Tab])",
+      "description": "Alternative views of the same subject."
+    },
+    {
+      "name": "Tab",
+      "group": "Layout",
+      "signature": "Tab(label: text, children: [Component])",
+      "description": "One tab of Tabs."
+    },
+    {
+      "name": "Accordion",
+      "group": "Layout",
+      "signature": "Accordion(items: [Section])",
+      "description": "Several Sections of which one opens at a time."
+    },
+    {
       "name": "Separator",
       "group": "Layout",
       "signature": "Separator()",
@@ -214,14 +232,38 @@
     {
       "name": "Histogram",
       "group": "Charts",
-      "signature": "Histogram(values: [number], bins?: number, title?: text, xLabel?: text, tone?: tone)",
+      "signature": "Histogram(values: [number], bins?: number, title?: text, xLabel?: text, tone?: tone, density?: true|false, markers?: true|false)",
       "description": "The distribution of a list of values, in equal bins: the spread of a measure (a residual, a feature, a weight)."
     },
     {
       "name": "Heatmap",
       "group": "Charts",
-      "signature": "Heatmap(rows: [text], cols: [text], values: [[number]], title?: text, tone?: tone, decimals?: number)",
+      "signature": "Heatmap(rows: [text], cols: [text], values: [[number]], title?: text, tone?: tone, decimals?: number, diverging?: true|false, center?: number)",
       "description": "A grid of numbers shaded by value: a confusion matrix, a correlation matrix, an attention map."
+    },
+    {
+      "name": "BoxPlot",
+      "group": "Charts",
+      "signature": "BoxPlot(groups: [text], values: [[number]], title?: text, xLabel?: text, yLabel?: text, unit?: text, tone?: tone)",
+      "description": "The distribution of a measure in several groups: box from the first to the third quartile, the median as a bar, whiskers, the far values as dots, the mean as a white dot. For comparing groups (cost by department, delay by facility)."
+    },
+    {
+      "name": "ECDF",
+      "group": "Charts",
+      "signature": "ECDF(series: [Series], title?: text, xLabel?: text, yLabel?: text)",
+      "description": "The cumulative distribution of one or several series: for each value, the share of values at or below it. Reads medians, percentiles and gaps between groups better than a histogram."
+    },
+    {
+      "name": "QQPlot",
+      "group": "Charts",
+      "signature": "QQPlot(values: [number], title?: text, xLabel?: text, yLabel?: text, tone?: tone)",
+      "description": "A normal Q-Q plot: the values against what a normal distribution would give; points on the dashed line mean a normal shape, a bend means skew or heavy tails."
+    },
+    {
+      "name": "ErrorBars",
+      "group": "Charts",
+      "signature": "ErrorBars(labels: [text], values: [number], lows: [number], highs: [number], title?: text, xLabel?: text, unit?: text, reference?: number, tone?: tone)",
+      "description": "Estimates with their uncertainty, one line each: a rate and its confidence interval, a mean and its error bar. reference draws a vertical guide (a target, the national rate)."
     },
     {
       "name": "Architecture",

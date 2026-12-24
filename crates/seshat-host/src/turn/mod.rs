@@ -85,6 +85,7 @@ fn turn_policy(
     state: &SessionState,
     preset: Option<&AgentPreset>,
     own_cards: &[String],
+    unasked: &[String],
     kept_apart: &[PathBuf],
     work_dir: &Path,
 ) -> Policy {
@@ -125,7 +126,11 @@ fn turn_policy(
                 let asking = policy
                     .allow(crate::permissions::outside::RUN_OUTSIDE_SANDBOX)
                     .allow(crate::permissions::permissions_tool::REQUEST_PERMISSIONS);
-                own_cards.iter().fold(asking, |policy, tool| policy.allow(tool))
+                // The tools a server's settings list (33.9b) are allowed by a rule: unlike a card's own, the guard still sees them.
+                own_cards
+                    .iter()
+                    .chain(unasked)
+                    .fold(asking, |policy, tool| policy.allow(tool))
             }
         })
         .read_only_while(&state.plan.switch());
@@ -1022,6 +1027,9 @@ impl Host {
         request: &TurnRequest,
     ) -> seshat_core_types::Result<(Option<AgentPreset>, Option<crate::teams::roles::Role>)> {
         let Some((team_id, id)) = &request.role else {
+            if request.agent.is_none() {
+                return Ok((self.analysis_preset(request).await?, None));
+            }
             return Ok((self.resolve_preset(request)?, None));
         };
         let project = match (&request.project, &request.session) {
@@ -1050,6 +1058,23 @@ impl Host {
         self.check_role_place(&role)?;
         role.runnable()?;
         Ok((Some(role.to_preset()), Some(role)))
+    }
+
+    /// The analyst, when the request asks for no agent and its session was begun as an analysis (33.2): the preset stored under the
+    /// analyst's slug when there is an enabled one, else the built-in.
+    async fn analysis_preset(&self, request: &TurnRequest) -> seshat_core_types::Result<Option<AgentPreset>> {
+        let Some(session) = &request.session else {
+            return Ok(None);
+        };
+        let source = self.sessions.meta(session).await?.and_then(|meta| meta.source);
+        if source.as_deref() != Some(crate::store::sessions::ANALYTICS_SOURCE) {
+            return Ok(None);
+        }
+        let stored = self.agents().get(crate::turn::agents::ANALYST_SLUG)?;
+        Ok(Some(match stored {
+            Some(preset) if preset.enabled => preset,
+            _ => AgentPreset::analyst(),
+        }))
     }
 
     /// The preset a request runs as: it must exist and be enabled.
@@ -1481,7 +1506,18 @@ impl Host {
         let hooks = Hooks::new(&self.settings).runner(dir.to_path_buf())?;
         refuse_when_elevated(request.mode, running_elevated())?;
         refuse_full_unless_enabled(request.mode, self.full_access_enabled())?;
-        let policy = turn_policy(request, state, preset, &own_cards, &self.kept_apart(), dir);
+        let unasked: Vec<String> = self
+            .mcp()
+            .list()?
+            .iter()
+            .flat_map(|server| {
+                server
+                    .allowed_tools
+                    .iter()
+                    .map(move |tool| format!("mcp__{}__{tool}", server.id))
+            })
+            .collect();
+        let policy = turn_policy(request, state, preset, &own_cards, &unasked, &self.kept_apart(), dir);
         let budget = self.context_budget(request, selection);
         let limits = self.turn_limits(request, preset);
         let options = self.turn_options(selection);
@@ -1898,7 +1934,13 @@ impl Host {
         memory: Option<&str>,
     ) -> PromptInput {
         let mut input = PromptInput::new();
-        input.profile = if in_project { Profile::Code } else { Profile::Chat };
+        input.profile = if preset.is_some_and(AgentPreset::is_analyst) {
+            Profile::Analyst
+        } else if in_project {
+            Profile::Code
+        } else {
+            Profile::Chat
+        };
         input.surface = Surface::Window;
         input.model = selection.map(|s| s.model.clone()).unwrap_or_default();
         input.provider = selection.map(|s| s.provider.clone()).unwrap_or_default();

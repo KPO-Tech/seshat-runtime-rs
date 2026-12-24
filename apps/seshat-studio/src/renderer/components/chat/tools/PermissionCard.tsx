@@ -30,10 +30,14 @@ type Props = {
 // onApprove/onDeny props threaded down from Conversation.tsx's
 // handlePermissionDecision (which POSTs to /permissions/{tool_use_id}) —
 // does not make its own API call, to avoid a second, divergent approval path.
+const ASKED_BY_MODE = 'the mode asks before tools that change things'
+
 export function PermissionCard({ tool, onApprove, onDeny }: Props) {
   const { t } = useTranslation('chat')
   const rememberApproval = useUIStore((s) => s.rememberApproval)
-  const description = tool._approval?.description || fallbackApprovalDescription(tool)
+  const said = tool._approval?.description || fallbackApprovalDescription(tool)
+  // The engine words its reasons in English: the one the usual mode gives is said in the reader's language.
+  const description = said === ASKED_BY_MODE ? t('chat.tools.permissionCard.modeAsks') : said
   // The person approves by reading: hidden and direction-changing characters are shown as «U+XXXX».
   const target = callTarget(tool)
   const snippet = revealHidden(commandSnippet(tool, target?.key))

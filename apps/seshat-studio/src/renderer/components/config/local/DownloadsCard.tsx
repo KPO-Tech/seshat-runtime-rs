@@ -88,7 +88,7 @@ export function DownloadsCard({ server, onChanged }: Props) {
   }
 
   return (
-    <div className="grid gap-3">
+    <div className="grid grid-cols-[minmax(0,1fr)] gap-3">
       {[...items].reverse().map((item) => {
         const percent = item.total > 0 ? (item.downloaded / item.total) * 100 : 0
         const rate = speeds[item.id] ?? 0

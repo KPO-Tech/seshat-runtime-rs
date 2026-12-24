@@ -81,7 +81,7 @@
       "needsRuntime": "Moteur requis",
       "unavailable": "Indisponible",
       "nativeReady": "OCR natif prêt pour les PDF scannés locaux.",
-      "noBuiltInReader": "Cette version de Seshat Studio n'a pas de lecteur intégré pour les documents numérisés (la version macOS n'en dispose pas encore). Le lecteur optionnel Indra peut les lire.",
+      "noBuiltInReader": "Cette version de {{product}} n'a pas de lecteur intégré pour les documents numérisés (la version macOS n'en dispose pas encore). Le lecteur optionnel Indra peut les lire.",
       "downloadFirst": "Téléchargez les modèles avant l'OCR natif.",
       "modelsPresent": "Les modèles sont présents. Démarrez la reconnaissance native pour lire les PDF numérisés sur cet ordinateur.",
       "downloading": "Téléchargement...",

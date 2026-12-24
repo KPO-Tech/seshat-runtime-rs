@@ -86,6 +86,21 @@ pub fn entries() -> Vec<SkillRepoEntry> {
         .needs(["Python 3.10+"])
         .skills(["ppt-master"]),
         SkillRepoEntry::new(
+            "anthropic-skills",
+            "https://github.com/anthropics/skills",
+            "Write and edit Word documents and PDF files.",
+        )
+        .at("c82f95bc9d46711013adb11f692bcd915f559ce0")
+        .category("Documents")
+        .needs(["Python 3.10+", "Node.js"])
+        .python_packages(["pypdf", "pdfplumber", "reportlab", "pillow", "lxml", "defusedxml"])
+        .command(CommandNeed::new(
+            "LibreOffice",
+            ["soffice", "libreoffice"],
+            "Without it the Word skill cannot check its pages or make a PDF: install LibreOffice, then restart the app.",
+        ))
+        .skills(["docx", "pdf"]),
+        SkillRepoEntry::new(
             "latex-document-skill",
             "https://github.com/ndpvt-web/latex-document-skill",
             "Write LaTeX documents and turn them into PDF.",

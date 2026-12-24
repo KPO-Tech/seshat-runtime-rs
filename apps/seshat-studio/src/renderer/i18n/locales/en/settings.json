@@ -91,7 +91,7 @@
     },
     "about": {
       "label": "About",
-      "description": "Version and origin of Seshat Studio."
+      "description": "Version and origin of {{product}}."
     },
     "cloud": {
       "label": "SeshatCloud",
@@ -143,7 +143,7 @@
     "interfaceLanguage": "Interface language",
     "notificationsCard": "Notifications",
     "desktop": "Desktop notifications",
-    "desktopHint": "Shown only when Seshat Studio is not the window in front.",
+    "desktopHint": "Shown only when {{product}} is not the window in front.",
     "sound": "Sound",
     "toldAboutCard": "What to be told about",
     "tasks": "Tasks",
@@ -403,6 +403,10 @@
     }
   },
   "dataControls": {
+    "analyticsPrivacy": "The model sees the values of results",
+    "analyticsPrivacyShape": "Off: the model receives only the shape of a result (columns, counts, ranges), never a value. Keep it for confidential data.",
+    "analyticsPrivacyRows": "On: the model also receives the first rows of each result. Only for synthetic or non-sensitive data, with a model you trust.",
+    "analyticsPrivacyFailed": "The setting could not be saved.",
     "memories": "Delete all memories",
     "memoriesHint_one": "{{count}} memory, whatever its status. This cannot be undone.",
     "memoriesHint_other": "{{count}} memories, whatever their status. This cannot be undone.",
@@ -448,7 +452,7 @@
   },
   "about": {
     "version": "Version {{version}}",
-    "updateReady": "Seshat Studio {{version}} is ready to install.",
+    "updateReady": "{{product}} {{version}} is ready to install.",
     "checking": "Checking...",
     "upToDate": "You have the latest version.",
     "checkFailed": "The check failed.",

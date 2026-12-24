@@ -34,6 +34,8 @@ import type { AnswerExtras } from './answerExtras'
 import { useTranslation } from 'react-i18next'
 import { foldSteps, isToolResultOnly, shownBlocks } from './turns'
 import { WorkedForGroup } from './WorkedForGroup'
+import { AnalyticsResultView, analyticsQueries } from '@renderer/analytics'
+import { DashboardNote } from '@renderer/analytics/DashboardNote'
 import { ToolRunGroup } from './ToolRunGroup'
 import { isInterruptedTurnNote } from '@renderer/lib/interruptedTurnNote'
 
@@ -257,6 +259,15 @@ export const MessageItem = memo(function MessageItem({ message, sessionId, isFir
   const copyText = isUser ? writtenText : copyableMarkdown(writtenText)
 
   const renderItems = groupBlocks(shown, message.id ?? 'msg')
+  // The results of the analytics engine this turn computed: drawn in the answer, not left in the folded steps (phase 32).
+  const turnTools = [
+    ...foldedSteps.flatMap((step) => (step.kind === 'tools' ? step.items.flatMap((item) => (item.kind === 'tool' ? [item.tool] : [])) : [])),
+    ...renderItems.flatMap((item) => (item.kind === 'quiet-group' ? item.items.flatMap((entry) => (entry.kind === 'tool' ? [entry.tool] : [])) : [])),
+  ]
+  const analytics = analyticsQueries(turnTools)
+  // The last change to the dashboard of the turn: one button to open it.
+  const boards = turnTools.filter((tool) => tool.name === 'mcp__analytics__dashboard' && tool._result && !tool._result.isError).slice(-1)
+
 
   return (
     <div
@@ -297,6 +308,13 @@ export const MessageItem = memo(function MessageItem({ message, sessionId, isFir
             )}
           </WorkedForGroup>
         )}
+
+        {analytics.map((tool) => (
+          <AnalyticsResultView key={tool.id} result={tool._result} sessionId={sessionId} />
+        ))}
+        {boards.map((tool) => (
+          <DashboardNote key={tool.id} tool={tool} result={tool._result} status={tool._status ?? 'completed'} sessionId={sessionId} />
+        ))}
 
         {attachments.length > 0 && (
           <div className="flex max-w-full flex-nowrap gap-2 overflow-x-auto justify-end px-0.5 py-[5px]">

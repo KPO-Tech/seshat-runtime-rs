@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="51.88 40.88 408.24 408.24" role="img" aria-label="Seshat Analytics">
+<defs>
+<linearGradient id="dark" x1="0" y1="0" x2="1" y2="1">
+  <stop offset="0" stop-color="#F6E8D8"/>
+  <stop offset="1" stop-color="#E3CDB4"/>
+</linearGradient>
+<linearGradient id="orange" x1="0" y1="0" x2="1" y2="1">
+  <stop offset="0" stop-color="#FF9B50"/>
+  <stop offset="0.48" stop-color="#EA7828"/>
+  <stop offset="1" stop-color="#C45A1F"/>
+</linearGradient>
+</defs>
+<path d="M 89 338 C 59 271 76 172 133 116 C 170 78 213 65 256 65 C 300 65 346 83 381 120 C 436 178 452 272 423 339" fill="none" stroke="url(#dark)" stroke-width="17" stroke-linecap="round"/>
+<rect x="150" y="300" width="42" height="100" rx="8" fill="url(#orange)"/>
+<rect x="206" y="252" width="42" height="148" rx="8" fill="url(#orange)"/>
+<rect x="262" y="206" width="42" height="194" rx="8" fill="url(#orange)"/>
+<rect x="318" y="160" width="42" height="240" rx="8" fill="url(#orange)"/>
+<path d="M 150 262 L 206 214 L 262 170 L 330 112" fill="none" stroke="url(#dark)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="330" cy="112" r="13" fill="url(#orange)"/>
+</svg>

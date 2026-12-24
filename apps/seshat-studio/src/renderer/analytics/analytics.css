@@ -1,0 +1,65 @@
+/* A query cell of the analysis (33.3b) is as wide as a message and the composer, no wider: its edges are the column's edges, and a table
+   wider than that scrolls sideways inside it. */
+.analytics-bleed {
+  max-width: 100%;
+  min-width: 0;
+}
+
+/* A dashboard being edited: the handles of the chosen tile and the guides it falls on. */
+.dashboard-edit .tile-handle {
+  position: absolute;
+  z-index: 4;
+  width: 8px;
+  height: 8px;
+  border: 1px solid var(--accent-primary);
+  background: #fff;
+}
+.dashboard-edit .tile-guide {
+  position: absolute;
+  z-index: 1000;
+  pointer-events: none;
+  background: var(--accent-primary);
+}
+
+/* The page of a dashboard and the desk around it: the sheet has to be told from the window at a glance, in both themes. */
+.dashboard-desk {
+  background: color-mix(in srgb, var(--surface-root) 55%, #000);
+}
+.dashboard-sheet {
+  background: var(--surface-root);
+  outline: 1px solid var(--border-strong);
+  box-shadow: 0 10px 36px rgb(0 0 0 / 35%);
+}
+:root[data-theme='light'] .dashboard-desk {
+  background: color-mix(in srgb, var(--surface-root) 88%, #000);
+}
+:root[data-theme='light'] .dashboard-sheet {
+  box-shadow: 0 8px 28px rgb(0 0 0 / 16%);
+}
+
+/* A white page, as on a slide, whatever the theme of the application. The colour utilities are named again: theirs were worked out
+   on the root. */
+.dashboard-paper-white {
+  --surface-root: #ffffff;
+  --surface-panel: #ffffff;
+  --surface-muted: #eef2f8;
+  --border-soft: #dfe4ec;
+  --border-strong: #c6cedb;
+  --text-primary: #0c182e;
+  --text-secondary: #4f5a6b;
+  --text-muted: #5d6676;
+  --text-faint: #8a93a3;
+  --accent-text: #94542f;
+  --surface-hover: rgba(12, 24, 46, 0.05);
+  --surface-menu: rgba(255, 255, 255, 0.98);
+  --color-app-bg: #ffffff;
+  --color-app-surface: #ffffff;
+  --color-app-surface-elevated: #eef2f8;
+  --color-app-border: #c6cedb;
+  --color-app-border-subtle: #dfe4ec;
+  --color-app-text: #0c182e;
+  --color-app-text-secondary: #4f5a6b;
+  --color-app-text-muted: #5d6676;
+  color: #0c182e;
+  color-scheme: light;
+}

@@ -37,6 +37,9 @@ export function Axes({ area, size, xLabel, yLabel, y, x, categories, origin, hor
   const bottom = area.top + area.height
   const yFormat = y.format ?? formatTick
   const xFormat = x?.format ?? formatTick
+  // Along a narrow axis, one category in so many is named, so that the names never run into each other (about 6.2 px a letter).
+  const longest = Math.max(0, ...(categories ?? []).map((category) => category.label.length))
+  const every = horizontal || !categories?.length ? 1 : Math.max(1, Math.ceil((longest * 6.2 + 8) / (area.width / categories.length)))
   return (
     <g>
       {y.ticks.map((tick) => {
@@ -63,7 +66,7 @@ export function Axes({ area, size, xLabel, yLabel, y, x, categories, origin, hor
           </g>
         )
       })}
-      {categories?.map((category, index) => (
+      {categories?.map((category, index) => index % every === 0 && (
         <text
           key={index}
           x={horizontal ? area.left - 6 : category.at}

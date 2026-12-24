@@ -13,9 +13,12 @@
     "test:watch": "vitest",
     "ui-catalog": "node scripts/ui-catalog.mjs",
     "web": "vite",
-    "dist": "electron-builder",
-    "pack": "electron-builder --dir",
-    "test:shell": "node --test electron/desktop-env.test.mjs electron/cdp-relay.test.mjs electron/browser.test.mjs electron/host.test.mjs electron/titlebar.test.mjs"
+    "dist": "node scripts/stage-uv.mjs && electron-builder",
+    "build:analytics": "node scripts/dist-analytics.mjs build",
+    "dist:analytics": "node scripts/dist-analytics.mjs dist",
+    "pack:analytics": "node scripts/dist-analytics.mjs pack",
+    "pack": "node scripts/stage-uv.mjs && electron-builder --dir",
+    "test:shell": "node --test electron/desktop-env.test.mjs electron/cdp-relay.test.mjs electron/browser.test.mjs electron/host.test.mjs electron/titlebar.test.mjs electron/edition.test.mjs electron/defaultSkills.test.mjs electron/pdfPreview.test.mjs electron/analyticsEnv.test.mjs electron/systemPrograms.test.mjs electron/dataFiles.test.mjs"
   },
   "dependencies": {
     "@icon-park/react": "^1.4.2",
@@ -98,6 +101,21 @@
       {
         "from": "host",
         "to": "host"
+      },
+      {
+        "from": "uv-bin",
+        "to": "uv"
+      },
+      {
+        "from": "../../sidecars/analytics-engine",
+        "to": "analytics-engine",
+        "filter": [
+          "analytics_engine/**/*.py",
+          "serve.py",
+          "pyproject.toml",
+          "skills/**/*",
+          "!**/__pycache__/**"
+        ]
       }
     ],
     "win": {

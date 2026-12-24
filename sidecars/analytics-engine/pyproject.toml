@@ -1,0 +1,26 @@
+[project]
+name = "seshat-analytics-engine"
+version = "0.1.0"
+description = "Data-analysis tools for the Seshat agent, served over MCP (stdio). It calls no model."
+requires-python = ">=3.11"
+license = "Apache-2.0"
+dependencies = [
+    "duckdb>=1.1",
+    "pandas>=2.2",
+    "numpy>=1.26",
+    "openpyxl>=3.1",
+    "scipy>=1.13",
+    "matplotlib>=3.8",
+    "python-docx>=1.1",
+    "python-pptx>=1.0",
+]
+
+[project.scripts]
+seshat-analytics-engine = "analytics_engine.server:main"
+
+[build-system]
+requires = ["setuptools>=75"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["analytics_engine"]

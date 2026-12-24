@@ -26,6 +26,13 @@ export function useSessionPanelToggles(sessionId?: string) {
     else openRightPanel({ kind: 'github', title: 'GitHub', sessionId })
   }, [closeRightPanel, githubOpen, openRightPanel, sessionId])
 
+  // The dashboard of an analysis; the panel finds the project from the conversation's folder.
+  const dashboardOpen = useUIStore((s) => s.rightColumns.some((c) => c.panels.some((p) => p.kind === 'analysisDashboard' && p.sessionId === sessionId)))
+  const toggleDashboard = useCallback(() => {
+    if (dashboardOpen) closeRightPanel(rightPanelId('analysisDashboard', sessionId))
+    else openRightPanel({ kind: 'analysisDashboard', title: t('chat.analytics.dashboardName'), sessionId })
+  }, [closeRightPanel, dashboardOpen, openRightPanel, sessionId, t])
+
   const filesOpen = useUIStore((s) => s.rightColumns.some((c) => c.panels.some((p) => p.kind === 'files' && p.sessionId === sessionId)))
   const toggleFiles = useCallback(() => {
     if (filesOpen) closeRightPanel(rightPanelId('files', sessionId))
@@ -47,5 +54,5 @@ export function useSessionPanelToggles(sessionId?: string) {
     else openRightPanel({ kind: 'shell', title: t('hooks.useSessionPanelToggles.terminal'), sessionId })
   }, [terminalOpen, closeRightPanel, openRightPanel, sessionId])
 
-  return { computerOpen, filesOpen, browserOpen, terminalOpen, githubOpen, toggleComputer, toggleFiles, toggleBrowser, toggleTerminal, toggleGitHub }
+  return { computerOpen, filesOpen, browserOpen, terminalOpen, githubOpen, dashboardOpen, toggleDashboard, toggleComputer, toggleFiles, toggleBrowser, toggleTerminal, toggleGitHub }
 }

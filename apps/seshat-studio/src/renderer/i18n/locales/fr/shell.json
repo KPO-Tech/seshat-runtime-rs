@@ -7,7 +7,7 @@
     "backendStatus": {
       "restarting": "Le service local s'est arrêté. Redémarrage…",
       "ready": "Le service local est revenu.",
-      "failed": "Le service local ne redémarre pas. Relancez Seshat Studio.",
+      "failed": "Le service local ne redémarre pas. Relancez {{product}}.",
       "dismiss": "Masquer"
     },
     "imageLightbox": {
@@ -101,11 +101,13 @@
         "copied": "Copié",
         "copyAsMarkdown": "Copier en Markdown",
         "delete": "Supprimer",
-        "noRecentChats": "Aucun chat récent"
+        "noRecentChats": "Aucun chat récent",
+        "analyses": "Analyses"
       },
       "sidebar": {
         "home": "Accueil",
         "newTask": "Nouvelle tâche",
+        "analytics": "Analytics",
         "search": "Rechercher",
         "skills": "Skills",
         "plugins": "Plugins",
@@ -116,11 +118,13 @@
         "store": "Boutique",
         "resizeSidebar": "Redimensionner les tâches",
         "keepTasks": "Garder les tâches affichées",
-        "collapseTasks": "Replier les tâches"
+        "collapseTasks": "Replier les tâches",
+        "dashboards": "Tableaux de bord",
+        "newAnalysis": "Nouvelle analyse"
       },
       "sidebarFooterMenu": {
         "seshatMenu": "Menu Seshat",
-        "seshatos": "Seshat Studio",
+        "seshatos": "{{product}}",
         "settings": "Réglages",
         "generativeUi": "UI générative",
         "whatSNew": "Nouveautés",
@@ -161,7 +165,7 @@
       "restarting": "Redémarrage…",
       "restartAndInstall": "Redémarrer et installer",
       "later": "Plus tard",
-      "ready": "Seshat Studio {{version}} est prêt. Redémarrez pour l'installer."
+      "ready": "{{product}} {{version}} est prêt. Redémarrez pour l'installer."
     },
     "errorBoundary": {
       "somethingWentWrong": "Une erreur s'est produite",
@@ -232,21 +236,21 @@
     },
     "setupWizard": {
       "connectAModel": "Connecter un modèle",
-      "seshatosAnswersThroughAModel": "Seshat Studio répond grâce à un modèle. Utilisez un fournisseur cloud avec votre propre clé, ou un fournisseur local comme Ollama. Vous pourrez en ajouter d'autres plus tard dans la configuration.",
+      "seshatosAnswersThroughAModel": "{{product}} répond grâce à un modèle. Utilisez un fournisseur cloud avec votre propre clé, ou un fournisseur local comme Ollama. Vous pourrez en ajouter d'autres plus tard dans la configuration.",
       "skipTheSetup": "Passer la configuration",
       "continue": "Continuer",
       "skipForNow": "Plus tard",
       "back": "Retour",
       "setUpYourLocalModels": "Configurer vos modèles locaux",
-      "downloadWhatSeshatosNeedsTo": "Téléchargez ce dont Seshat Studio a besoin pour lire des documents, nommer des conversations et vous écouter. Tout s'exécute sur votre ordinateur.",
+      "downloadWhatSeshatosNeedsTo": "Téléchargez ce dont {{product}} a besoin pour lire des documents, nommer des conversations et vous écouter. Tout s'exécute sur votre ordinateur.",
       "settingThingsUp": "Préparation en cours",
       "almostThere": "Presque prêt",
       "youReAllSet": "Tout est prêt",
-      "somethingCouldNotBeDownloaded": "Quelque chose n'a pas pu être téléchargé. Vous pouvez réessayer maintenant, ou plus tard dans la configuration. Seshat Studio fonctionne sans.",
+      "somethingCouldNotBeDownloaded": "Quelque chose n'a pas pu être téléchargé. Vous pouvez réessayer maintenant, ou plus tard dans la configuration. {{product}} fonctionne sans.",
       "everythingYouChoseIsReady": "Tout ce que vous avez choisi est prêt. Vous pourrez le modifier plus tard dans la configuration.",
       "tryingAgain": "Nouvel essai",
       "tryAgain": "Réessayer",
-      "openSeshatos": "Ouvrir Seshat Studio",
+      "openSeshatos": "Ouvrir {{product}}",
       "downloadAndContinue": "Télécharger et continuer ({{size}})",
       "allAtOnce": "Tout se télécharge en même temps, donc cela dure aussi longtemps que le plus gros.",
       "fewMinutes": "Cela prend quelques minutes, selon votre connexion.",
@@ -268,8 +272,9 @@
     "appearanceIntro": {
       "seshat": "Seshat",
       "os": " Studio",
-      "welcomeToSeshatos": "Bienvenue dans Seshat Studio",
+      "welcomeToSeshatos": "Bienvenue dans {{product}}",
       "anAiWorkspaceForResearch": "Espace IA pour recherche, création et automatisation.",
+      "analyticsTagline": "Analysez vos données en posant des questions : tableaux, graphiques et rapports.",
       "chooseYourAppearance": "Choisissez votre apparence",
       "pickAThemeThatSuits": "Choisissez un thème qui vous convient. Vous pourrez le changer plus tard dans les réglages.",
       "theme": "Thème",
@@ -286,7 +291,10 @@
       "hintShine": "Clair et chaleureux"
     },
     "introSteps": {
-      "steps": "Étapes"
+      "steps": "Étapes",
+      "appearance": "Apparence",
+      "getStarted": "Pour commencer",
+      "models": "Modèles"
     }
   },
   "whatsnew": {
@@ -348,7 +356,7 @@
       },
       "skills": {
         "title": "Skills d'un catalogue",
-        "text": "Installez-les avec la progression affichée, lisez leurs fichiers comme un projet, et ajoutez des skills qui demandent un correctif ou un Python à eux : Seshat Studio les prépare."
+        "text": "Installez-les avec la progression affichée, lisez leurs fichiers comme un projet, et ajoutez des skills qui demandent un correctif ou un Python à eux : {{product}} les prépare."
       },
       "changes": {
         "title": "Suivez les pull requests de l'agent",
@@ -365,7 +373,7 @@
       "back": "Retour",
       "next": "Suivant",
       "gotIt": "Compris",
-      "title": "Nouveautés de Seshat Studio {{version}}",
+      "title": "Nouveautés de {{product}} {{version}}",
       "newIn": "Nouveau en {{version}}"
     }
   },
@@ -383,7 +391,7 @@
   },
   "brand": {
     "seshatLogo": {
-      "seshatos": "Seshat Studio"
+      "seshatos": "{{product}}"
     }
   },
   "pages": {
@@ -854,9 +862,48 @@
         "active": "Actif {{when}}"
       }
     },
+    "analytics": {
+      "title": "Analytics",
+      "subtitle": "Posez des questions à vos données : tableaux, graphiques et rapports.",
+      "askPlaceholder": "Que voulez-vous savoir de ces données ?",
+      "modeLabel": "Discussion ou analyse",
+      "modeChat": "Discussion",
+      "modeAnalysis": "Analyse",
+      "analysisTooltip": "Analyse",
+      "inChip": "Dans",
+      "chooseProject": "Choisir un projet",
+      "linkFolder": "Lier un dossier…",
+      "greyedHint": "Choisissez le projet dans lequel poser la question. Un projet est un dossier avec vos données.",
+      "chooseOrLink": "Choisir ou lier un dossier",
+      "addData": "Ajouter des données",
+      "sendFiles": "Envoyer des fichiers",
+      "sendFilesTooltip": "Copier des fichiers de données (CSV, Excel, Parquet) dans le projet",
+      "linkFolderTooltip": "Utiliser un dossier comme projet",
+      "copied_one": "{{count}} fichier ajouté au projet.",
+      "copied_other": "{{count}} fichiers ajoutés au projet.",
+      "skippedType": "{{names}} : pas un fichier de données (CSV, Excel ou Parquet).",
+      "skippedFailed": "{{names}} : copie impossible.",
+      "noProjectToSend": "Choisissez d'abord un projet.",
+      "headingLead": "Que voulez-vous",
+      "headingAccent": "savoir",
+      "headingEnd": " ?",
+      "logoAlt": "Seshat Analytics",
+      "brandName": "Seshat Analytics",
+      "recent": "Analyses récentes",
+      "inProject": "dans",
+      "starts": {
+        "describe": "Décrire les données",
+        "describePrompt": "Décris ces données : les tables, les colonnes et ce qui ressort. ",
+        "problems": "Repérer les problèmes",
+        "problemsPrompt": "Vérifie la qualité de ces données : valeurs manquantes, doublons, valeurs étranges. ",
+        "compare": "Comparer des groupes",
+        "comparePrompt": "Compare les groupes de ces données selon "
+      }
+    },
     "home": {
       "summarizeAFile": "Résumer un fichier",
       "analyzeData": "Analyser données",
+      "analyzeFolderPrompt": "Analyse les données de ce dossier. ",
       "searchTheWeb": "Chercher sur le web",
       "brainstormIdeas": "Trouver des idées",
       "writeCode": "Écrire du code",
@@ -869,7 +916,7 @@
       "yourAiWorkspace": "Votre espace IA",
       "workingOn": "travaillons-nous",
       "researchCreateAnalyzeAndAutomate": "Recherchez, créez, analysez et automatisez avec l'IA, le tout dans un seul espace de travail.",
-      "whatSetsSeshatosApart": "Ce qui distingue Seshat Studio",
+      "whatSetsSeshatosApart": "Ce qui distingue {{product}}",
       "thePowerOfSeshat": "La puissance de Seshat",
       "os": " Studio",
       "aUnifiedEnvironmentForKnowledge": "Un environnement unifié pour les connaissances, les documents, les agents IA et l'automatisation.",
@@ -924,11 +971,53 @@
       "syncYourWorkspaceAcrossDevices": "Synchronisez votre espace entre appareils.",
       "cloudAccountsArenTAvailable": "Les comptes cloud ne sont pas encore disponibles dans cette version. Utilisez « Continuer sur cet ordinateur » pour l'instant.",
       "contactUsForEnterpriseUse": "Contactez-nous pour l'entreprise"
+    },
+    "dashboards": {
+      "title": "Tableaux de bord",
+      "subtitle": "Suivez vos chiffres : un tableau par sujet, dans chaque projet d'analyse.",
+      "all": "Tous",
+      "favorites": "Favoris",
+      "empty": "Aucun tableau de bord. Créez-en un, ou épinglez un résultat d'une analyse.",
+      "tiles_one": "{{count}} tuile",
+      "tiles_other": "{{count}} tuiles",
+      "untitled": "Tableau {{board}}",
+      "new": "Tableau de bord",
+      "newIn": "Nouveau tableau dans le projet",
+      "noProject": "Commencez par une analyse : un tableau appartient à un projet.",
+      "search": "Rechercher…",
+      "noMatch": "Aucun tableau ne correspond.",
+      "sort": "Trier",
+      "sortRecent": "Récemment modifiés",
+      "sortOldest": "Les plus anciens",
+      "sortName": "Par nom",
+      "project": "Projet",
+      "allProjects": "Tous les projets",
+      "favoritesOnly": "Favoris seulement",
+      "favorite": "Ajouter aux favoris",
+      "unfavorite": "Retirer des favoris",
+      "viewCards": "En cartes",
+      "viewList": "En liste",
+      "select": "Sélectionner",
+      "cancelSelect": "Annuler",
+      "selectOne": "Sélectionner {{title}}",
+      "deleteSelected_one": "Supprimer {{count}}",
+      "deleteSelected_other": "Supprimer {{count}}",
+      "actions": "Actions",
+      "rename": "Renommer",
+      "duplicate": "Dupliquer",
+      "copyOf": "Copie de {{title}}",
+      "delete": "Supprimer",
+      "confirmDelete": "Supprimer le tableau « {{title}} » ?",
+      "confirmDeleteMany_one": "Supprimer {{count}} tableau ?",
+      "confirmDeleteMany_other": "Supprimer {{count}} tableaux ?",
+      "columnName": "Nom",
+      "columnTiles": "Tuiles",
+      "columnModified": "Modifié"
     }
   },
   "app": {
-    "startingSeshatos": "Démarrage de Seshat Studio",
-    "seshatosCouldNotStartIts": "Seshat Studio n'a pas pu démarrer son moteur local.",
+    "startingSeshatos": "Démarrage de {{product}}",
+    "seshatosCouldNotStartIts": "{{product}} n'a pas pu démarrer son moteur local.",
     "tryAgain": "Réessayer"
   }
 }

@@ -19,6 +19,7 @@ import { JsonToolView } from './renderers/JsonToolView'
 import { ListDirectoryToolView } from './renderers/ListDirectoryToolView'
 import { MathToolView } from './renderers/MathToolView'
 import { McpToolView } from './renderers/McpToolView'
+import { AnalyticsResultNote, analyticsStepLabel, isResultTool } from '@renderer/analytics'
 import { NotebookToolView } from './renderers/NotebookToolView'
 import { PatchToolView } from './renderers/PatchToolView'
 import { ProseToolView } from './renderers/ProseToolView'
@@ -502,7 +503,7 @@ export function toolSnippet(tool: ToolUseBlock): string {
 }
 
 export function toolSoloLabel(tool: ToolUseBlock): string | null {
-  return getEntry(tool.name)?.soloLabel?.(tool) ?? null
+  return analyticsStepLabel(tool) ?? getEntry(tool.name)?.soloLabel?.(tool) ?? null
 }
 
 // Full-card body dispatch, used by both ToolBlock (full card) and
@@ -512,6 +513,8 @@ export function toolSoloLabel(tool: ToolUseBlock): string | null {
 // registry lookup, same as toolLabel above.
 export function renderToolBody(props: ToolViewProps, onSubmitPrompt?: ToolBlockProps['onSubmitPrompt']) {
   const { tool } = props
+  // The analytics engine's results are drawn in the answer, from the host, not from the model (phase 32): the step only points to it.
+  if (isResultTool(tool.name) && props.result && !props.result.isError) return <AnalyticsResultNote {...props} />
   if (tool.name.startsWith('mcp__') || tool.name === 'mcp') {
     return <McpToolView {...props} />
   }

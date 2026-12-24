@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import { useLocation, useNavigate } from 'react-router'
-import { AlarmClock, ApplicationOne, Branch, Browser, FolderClose, History, LeftBar, Peoples, Pin, Plus, Puzzle, Search, Workbench } from '@icon-park/react'
+import { AlarmClock, ApplicationOne, Branch, Browser, ChartHistogram, DashboardOne, FolderClose, History, LeftBar, Peoples, Pin, Plus, Puzzle, Search, Workbench } from '@icon-park/react'
 import { SearchModal } from '@renderer/components/layout/SearchModal'
 import { SessionHistoryModal } from '@renderer/components/layout/SessionHistoryModal'
 import { edition } from '@renderer/lib/edition'
@@ -13,6 +13,7 @@ import { TaskProgress } from './TaskProgress'
 import { KnowledgeNav } from '@renderer/pages/knowledge/components/KnowledgeNav'
 import { SidebarItem } from './SidebarItem'
 import { listProjects, normalizeProjectPath, resolveProjectContextPath, selectRecentSessions } from '@renderer/lib/projects'
+import { isAnalysis } from '@renderer/lib/analyticsHome'
 import { useProjectsStore } from '@renderer/stores/projects'
 import { useTranslation } from 'react-i18next'
 
@@ -62,10 +63,15 @@ export function Sidebar() {
     const wanted = normalizeProjectPath(projectContextPath).toLowerCase()
     return listProjects(storedProjects, sessions).find((project) => project.rootPath.toLowerCase() === wanted)
   }, [projectContextPath, sessions, storedProjects])
-  const recentSessions = useMemo(() => selectRecentSessions(sessions, projectContextPath), [sessions, projectContextPath])
-  const scopedSessions = useMemo(() => selectRecentSessions(sessions, projectContextPath, Number.MAX_SAFE_INTEGER), [sessions, projectContextPath])
-  // What the tasks belong to: the open project, or Home.
-  const scopeLabel = currentProject?.name ?? t('layout.sidebar.sidebar.home')
+  // In Analytics (its pages, or an analysis that is open) the panel is about analyses; everywhere else, about conversations.
+  const conversationId = pathname.match(/^\/conversation\/([^/]+)/)?.[1]
+  const inAnalytics =
+    pathname.startsWith('/analytics') || pathname.startsWith('/dashboards') || sessions.some((session) => session.id === conversationId && isAnalysis(session))
+  const kind = inAnalytics ? 'analysis' : 'chat'
+  const recentSessions = useMemo(() => selectRecentSessions(sessions, projectContextPath, 12, kind), [sessions, projectContextPath, kind])
+  const scopedSessions = useMemo(() => selectRecentSessions(sessions, projectContextPath, Number.MAX_SAFE_INTEGER, kind), [sessions, projectContextPath, kind])
+  // What the tasks belong to: Analytics, the open project, or Home.
+  const scopeLabel = inAnalytics ? t('layout.sidebar.sidebar.analytics') : (currentProject?.name ?? t('layout.sidebar.sidebar.home'))
 
   useEffect(() => {
     function onKeyDown(event: KeyboardEvent) {
@@ -94,6 +100,13 @@ export function Sidebar() {
   function goHome() {
     setSidebarCollapsed(false)
     navigate(projectContextPath ? `/?project=${encodeURIComponent(projectContextPath)}` : '/')
+    setActive(null)
+  }
+
+  // The panel's own button begins what the panel lists.
+  function newInPanel() {
+    if (!inAnalytics) return goHome()
+    navigate('/analytics')
     setActive(null)
   }
 
@@ -143,15 +156,8 @@ export function Sidebar() {
             <div className="w-full" onPointerEnter={(event) => event.pointerType === 'mouse' && collapsed && peek.enter()} onPointerLeave={peek.leave}>
               <SidebarItem icon={<Plus theme="outline" size={16} />} label={t('layout.sidebar.sidebar.newTask')} collapsed quiet={collapsed} active={pathname === '/' && !activeId} onClick={goHome} />
             </div>
-            <SidebarItem icon={<Search theme="outline" size={16} />} label={t('layout.sidebar.sidebar.search')} collapsed onClick={() => setSearchOpen(true)} />
-            {/* What the agents do: scheduled tasks, teams, workflows. Then a line, and what they are given and where they work. */}
-            <SidebarItem icon={<AlarmClock theme="outline" size={16} />} label={t('layout.sidebar.sidebar.automation')} collapsed active={item('/automation')} onClick={() => navigate('/automation')} />
-            <SidebarItem icon={<Peoples theme="outline" size={16} />} label={t('layout.sidebar.sidebar.teams')} collapsed active={item('/teams')} onClick={() => navigate('/teams')} />
-            <SidebarItem icon={<Branch theme="outline" size={16} />} label={t('layout.sidebar.sidebar.workflows')} collapsed active={item('/workflows')} onClick={() => navigate('/workflows')} />
-            <div className="my-3 h-px w-[27px] bg-[rgba(255,255,255,0.10)]" aria-hidden="true" />
-            {/* The same entries everywhere: what a project changes is the list of tasks beside the rail, not the way around the app. */}
-            <SidebarItem icon={<ApplicationOne theme="outline" size={16} />} label={t('layout.sidebar.sidebar.skills')} collapsed active={item('/skills')} onClick={() => navigate('/skills')} />
-            <SidebarItem icon={<Puzzle theme="outline" size={16} />} label={t('layout.sidebar.sidebar.plugins')} collapsed active={item('/plugins')} onClick={() => navigate('/plugins')} />
+            <SidebarItem icon={<ChartHistogram theme="outline" size={16} />} label={t('layout.sidebar.sidebar.analytics')} collapsed active={item('/analytics')} onClick={() => navigate('/analytics')} />
+            <SidebarItem icon={<DashboardOne theme="outline" size={16} />} label={t('layout.sidebar.sidebar.dashboards')} collapsed active={item('/dashboards')} onClick={() => navigate('/dashboards')} />
             <SidebarItem icon={<Workbench theme="outline" size={16} />} label={t('layout.sidebar.sidebar.projects')} collapsed active={pathname === '/projects'} onClick={() => navigate('/projects')} />
             {currentProject && (
               <SidebarItem
@@ -162,6 +168,22 @@ export function Sidebar() {
                 active={pathname === `/projects/${encodeURIComponent(currentProject.id)}`}
                 onClick={() => navigate(`/projects/${encodeURIComponent(currentProject.id)}`)}
               />
+            )}
+            <SidebarItem icon={<Search theme="outline" size={16} />} label={t('layout.sidebar.sidebar.search')} collapsed onClick={() => setSearchOpen(true)} />
+            {/* What the agents do: teams, then scheduled tasks (not working yet, greyed) and workflows (hidden for now). Then a line, and what they are given. */}
+            {edition.agentWork && (
+              <>
+                <SidebarItem icon={<Peoples theme="outline" size={16} />} label={t('layout.sidebar.sidebar.teams')} collapsed active={item('/teams')} onClick={() => navigate('/teams')} />
+                <SidebarItem icon={<AlarmClock theme="outline" size={16} />} label={t('layout.sidebar.sidebar.automation')} collapsed disabled onClick={() => navigate('/automation')} />
+                {edition.workflows && (
+                  <SidebarItem icon={<Branch theme="outline" size={16} />} label={t('layout.sidebar.sidebar.workflows')} collapsed active={item('/workflows')} onClick={() => navigate('/workflows')} />
+                )}
+                <div className="my-3 h-px w-[27px] bg-[rgba(255,255,255,0.10)]" aria-hidden="true" />
+              </>
+            )}
+            <SidebarItem icon={<ApplicationOne theme="outline" size={16} />} label={t('layout.sidebar.sidebar.skills')} collapsed active={item('/skills')} onClick={() => navigate('/skills')} />
+            {edition.plugins && (
+              <SidebarItem icon={<Puzzle theme="outline" size={16} />} label={t('layout.sidebar.sidebar.plugins')} collapsed active={item('/plugins')} onClick={() => navigate('/plugins')} />
             )}
           </div>
         )}
@@ -223,15 +245,15 @@ export function Sidebar() {
             {/* Starting a task is what the list is for: the button sits right over it. */}
             <button
               type="button"
-              onClick={goHome}
+              onClick={newInPanel}
               className="mt-3 flex shrink-0 cursor-pointer items-center gap-2 rounded-lg border border-solid border-[var(--border-soft)] bg-transparent px-2.5 py-1.5 text-left text-[13px] font-medium text-[var(--text-primary)] transition-colors duration-150 hover:bg-[var(--surface-hover)]"
             >
               <Plus theme="outline" size={15} />
-              {t('layout.sidebar.sidebar.newTask')}
+              {t(inAnalytics ? 'layout.sidebar.sidebar.newAnalysis' : 'layout.sidebar.sidebar.newTask')}
             </button>
             {/* The section under the header, in the small capitals the panel has always used for it. */}
             <div className="mb-1 mt-2 shrink-0 text-[10px] font-bold uppercase tracking-[0.05em] text-[var(--text-muted)]">
-              {t('layout.sidebar.recentSessions.tasks')}
+              {t(inAnalytics ? 'layout.sidebar.recentSessions.analyses' : 'layout.sidebar.recentSessions.tasks')}
             </div>
             <TaskProgress collapsed={false} />
             <RecentSessions sessions={recentSessions} onOpenSession={openSession} />
@@ -253,7 +275,7 @@ export function Sidebar() {
       <SessionHistoryModal
         open={historyOpen}
         sessions={scopedSessions}
-        scopeLabel={projectContextPath ? 'project' : 'Home'}
+        scopeLabel={inAnalytics ? scopeLabel : projectContextPath ? 'project' : 'Home'}
         onClose={() => setHistoryOpen(false)}
         onOpenSession={openSession}
         onDeleted={handleHistoryDeleted}

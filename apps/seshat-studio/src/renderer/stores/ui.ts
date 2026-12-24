@@ -11,7 +11,7 @@ const MAX_TURN_DURATIONS = 200
 let focusRequests = 0
 
 type Theme = 'light' | 'dark'
-export type RightPanelKind = 'markdown' | 'subagent' | 'browser' | 'shell' | 'computer' | 'files' | 'knowledge' | 'plan' | 'pdf' | 'artifact' | 'docx' | 'xlsx' | 'pptx' | 'workflowStep' | 'github'
+export type RightPanelKind = 'markdown' | 'subagent' | 'browser' | 'shell' | 'computer' | 'files' | 'knowledge' | 'plan' | 'pdf' | 'artifact' | 'docx' | 'xlsx' | 'pptx' | 'workflowStep' | 'github' | 'analysisTable' | 'analysisDashboard'
 // auto = Smart, bypass = Autonomous (it still asks about dangers), full = Full access (turned on in the settings first, 27.4).
 export type UIPermissionMode = 'onRequest' | 'auto' | 'bypass' | 'full'
 
@@ -45,6 +45,9 @@ type RightPanelFields = {
   // The workflow run and the index of its step record (`<run>#<index>`), for a step's own panel - not a sub-agent's call.
   workflowStepKey?: string
   planId?: string
+  // A stored result of the analytics engine and the project it belongs to, for the table viewer (phase 33, 33.3b).
+  analyticsProject?: string
+  analyticsResult?: string
   // Which tool call the Computer or Files panel should focus on open - set
   // when a tool row is clicked from the chat transcript instead of
   // expanding inline (see ToolLineItem.tsx).
@@ -67,8 +70,8 @@ export type RightPanelPayload = Partial<RightPanelFields> & { kind: RightPanelKi
 // already open) updates it in place instead of pushing a duplicate.
 export type RightPanelInstance = RightPanelFields & { id: string; openedAt: number }
 
-export function buildRightPanelId(panel: { kind: RightPanelKind; sessionId?: string; planId?: string; subagentToolUseId?: string; workflowStepKey?: string; documentFileId?: string; artifactPath?: string }): string {
-  return `${panel.kind}:${panel.sessionId ?? ''}:${panel.planId ?? panel.subagentToolUseId ?? panel.workflowStepKey ?? panel.documentFileId ?? panel.artifactPath ?? ''}`
+export function buildRightPanelId(panel: { kind: RightPanelKind; sessionId?: string; planId?: string; subagentToolUseId?: string; workflowStepKey?: string; documentFileId?: string; artifactPath?: string; analyticsProject?: string; analyticsResult?: string }): string {
+  return `${panel.kind}:${panel.sessionId ?? ''}:${panel.planId ?? panel.subagentToolUseId ?? panel.workflowStepKey ?? panel.documentFileId ?? panel.artifactPath ?? (panel.analyticsResult ? `${panel.analyticsProject ?? ''}/${panel.analyticsResult}` : '')}`
 }
 
 // A column of 1-2 vertically-stacked panels. Never stored empty - a column
@@ -99,7 +102,7 @@ function isRightPanelPinned(p: RightPanelInstance): boolean {
 // panel. Keeps a document's own space "yours" across however many you open
 // in a row, while something like Computer a user deliberately kept
 // open stays put instead of being silently evicted to make room.
-const DOCUMENT_PANEL_KINDS: ReadonlySet<RightPanelKind> = new Set(['pdf', 'docx', 'xlsx', 'pptx', 'markdown', 'plan', 'artifact'])
+const DOCUMENT_PANEL_KINDS: ReadonlySet<RightPanelKind> = new Set(['pdf', 'docx', 'xlsx', 'pptx', 'markdown', 'plan', 'artifact', 'analysisTable', 'analysisDashboard'])
 const READABLE_PANEL_KINDS: ReadonlySet<RightPanelKind> = new Set(['browser', 'shell', 'files', 'github', ...DOCUMENT_PANEL_KINDS])
 
 const RIGHT_PANEL_STACK_LIMIT = 1
@@ -223,6 +226,8 @@ function isWorkspaceColumn(column: { panels: { kind: RightPanelKind }[] }): bool
 function defaultRightPanelWidth(kind: RightPanelKind, windowWidth: number, sidebarCollapsed: boolean, readable = false): number {
   const sidebarWidth = sidebarNavWidth(currentSidebarWidth, sidebarCollapsed)
   const available = Math.max(0, windowWidth - sidebarWidth)
+  // A dashboard is a grid to look at whole: it opens as wide as a panel can be dragged.
+  if (kind === 'analysisDashboard') return clampRightPanelWidth(Number.POSITIVE_INFINITY, windowWidth, sidebarCollapsed, 1)
   const preferred = readable || READABLE_PANEL_KINDS.has(kind)
     ? available * 0.5
     : windowWidth * RIGHT_PANEL_WIDTH_RATIO

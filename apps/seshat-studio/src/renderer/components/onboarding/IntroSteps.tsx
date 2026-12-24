@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next'
-const STEPS = ['Appearance', 'Get started', 'Models']
+const STEPS = ['appearance', 'getStarted', 'models'] as const
 
 /** Where the person is in the first screens: the ones passed are filled, the current one is named in orange, the others wait. */
 export function IntroSteps({ current }: { current: number }) {
@@ -25,7 +25,7 @@ export function IntroSteps({ current }: { current: number }) {
                   index + 1
                 )}
               </span>
-              <span className={`text-[15px] ${active ? 'font-medium text-[var(--accent-text)]' : 'text-[var(--text-muted)]'}`}>{label}</span>
+              <span className={`text-[15px] ${active ? 'font-medium text-[var(--accent-text)]' : 'text-[var(--text-muted)]'}`}>{t(`onboarding.introSteps.${label}`)}</span>
             </span>
             {index < STEPS.length - 1 && <span className="h-px w-[72px] bg-[var(--border-strong)]" aria-hidden="true" />}
           </li>
