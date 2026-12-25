@@ -133,6 +133,15 @@ function Table({ props }: ComponentProps) {
 
   const onSort = (index: number) => setSort((current) => (current?.index === index ? { index, down: !current.down } : { index, down: false }))
 
+  // A shifted table reads as a true one (a decimal comma written as a number splits into two cells): better no table.
+  if (model.overflow) {
+    return (
+      <div role="alert" className="my-3 rounded-lg border border-app-border-subtle bg-app-surface px-3.5 py-2.5 text-[13px] text-app-text-secondary">
+        {t('chat.richblocks.view.components.data.shifted')}
+      </div>
+    )
+  }
+
   return (
     <Expandable label={typeof props.caption === 'string' ? props.caption : t('chat.richblocks.view.components.data.table')} force={model.rows.length > LONG_TABLE || model.leaves.length > WIDE_TABLE} scrollX className="my-3 overflow-hidden rounded-lg border border-app-border-subtle">
       <table className={`w-full border-collapse ${expanded || props.compact !== true ? 'text-[13px]' : 'text-[12px]'}`}>

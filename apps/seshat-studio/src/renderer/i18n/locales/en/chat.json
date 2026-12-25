@@ -455,7 +455,8 @@
             "scatterChart": "Scatter chart"
           },
           "data": {
-            "table": "Table"
+            "table": "Table",
+            "shifted": "This table is not shown: some rows have more values than columns, so its figures would be shifted. Ask the agent to redo it."
           },
           "plot": {
             "aPlotNeedsXminBelow": "A plot needs xmin below xmax.",

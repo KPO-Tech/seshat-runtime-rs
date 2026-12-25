@@ -166,6 +166,9 @@ time (`AGENTS.md`); the owner confirms each step's design before code.
   something the person wrote). It is marked as a note of the host, so the page does not draw it. A turn nobody limited goes
   on by itself, with a note the person does not see (`Limits::continuations`, 0 in the library), then wraps up: four
   times, 500 calls in all (the owner, 2026-12-25; twice at first).
+- [x] **33.22 A shifted table is not drawn** (found 2026-12-25 in a trial: the model wrote `2,60` as a number in a table of
+  the answer, the comma split it into two cells and every column after moved, with nothing said). A table with a row
+  longer than its columns shows a notice instead, and the model is told to write decimals with a dot.
 - [ ] **33.4 The Data page**: tables, import, preview, columns (type, missing, meaning, mask), data memory, quality profile, visibility level.
 - [ ] **33.5 The visibility levels and the data permission card**: open / on request, the card, "always allow in this project", the cloud notice.
 - [ ] **33.6 The Reports editor**: document with embedded charts and tables linked to results; export through the skills.

@@ -455,7 +455,8 @@
             "scatterChart": "Nuage de points"
           },
           "data": {
-            "table": "Tableau"
+            "table": "Tableau",
+            "shifted": "Ce tableau n'est pas affiché : des lignes ont plus de valeurs que de colonnes, les chiffres seraient décalés. Demandez à l'agent de le refaire."
           },
           "plot": {
             "aPlotNeedsXminBelow": "Un tracé exige xmin < xmax.",

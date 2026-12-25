@@ -35,6 +35,8 @@ export type TableModel = {
   rows: BodyRow[]
   /** True when the table has merged cells or rows that are not plain lists: it cannot be sorted. */
   complex: boolean
+  /** True when a row has more values than there are columns: what is drawn would sit under the wrong headings. */
+  overflow: boolean
 }
 
 const asAlign = (value: unknown, fallback: Align): Align => (value === 'left' || value === 'right' || value === 'center' ? value : fallback)
@@ -92,11 +94,12 @@ function asCell(value: unknown): { content: unknown; tone?: string; bold: boolea
  * Places the cells of the rows on the columns the way an HTML table does: a cell with a rowspan takes its column in the rows
  * below, so those rows leave it out. A cell that would run past the last column is cut at it.
  */
-function placeRows(rowsProp: unknown, leaves: LeafColumn[]): { rows: BodyRow[]; complex: boolean } {
+function placeRows(rowsProp: unknown, leaves: LeafColumn[]): { rows: BodyRow[]; complex: boolean; overflow: boolean } {
   const columnCount = Math.max(1, leaves.length)
   const rows: BodyRow[] = []
   const taken: number[] = Array.from({ length: columnCount }, () => 0)
   let complex = false
+  let overflow = false
 
   for (const entry of Array.isArray(rowsProp) ? rowsProp : []) {
     const isRow = isNode(entry) && entry.name === 'Row'
@@ -113,7 +116,10 @@ function placeRows(rowsProp: unknown, leaves: LeafColumn[]): { rows: BodyRow[]; 
       let column = 0
       for (const item of source) {
         while (column < columnCount && taken[column] > 0) column++
-        if (column >= columnCount) break
+        if (column >= columnCount) {
+          overflow = true
+          break
+        }
         const cell = asCell(item)
         const colSpan = Math.min(cell.colSpan, columnCount - column)
         if (colSpan > 1 || cell.rowSpan > 1) complex = true
@@ -125,11 +131,11 @@ function placeRows(rowsProp: unknown, leaves: LeafColumn[]): { rows: BodyRow[]; 
     for (let c = 0; c < columnCount; c++) if (taken[c] > 0) taken[c]--
     rows.push({ kind, tone, cells, source })
   }
-  return { rows, complex }
+  return { rows, complex, overflow: overflow && leaves.length > 0 }
 }
 
 export function buildTableModel(columns: unknown, rows: unknown): TableModel {
   const { leaves, headerRows } = buildHeader(columns)
   const placed = placeRows(rows, leaves)
-  return { leaves, headerRows, rows: placed.rows, complex: placed.complex || headerRows.length > 1 }
+  return { leaves, headerRows, rows: placed.rows, complex: placed.complex || headerRows.length > 1, overflow: placed.overflow }
 }
