@@ -9,6 +9,8 @@ export type Native = {
     getVersion: () => Promise<string>
     openPath: (p: string) => Promise<void>
     openLocalPath: (p: string) => Promise<void>
+    /** A PDF of a Word or PowerPoint file given as a data URL, made by LibreOffice when the machine has it (the Electron shell only). */
+    convertToPdf?: (dataUrl: string, extension: string) => Promise<{ ok: true; dataUrl: string } | { ok: false; reason: 'no-libreoffice' | 'unsupported' | 'too-large' | 'failed' }>
     openTerminal?: (p: string) => Promise<void>
     showFile: (p: string) => Promise<void>
     readFileDataURL: (p: string) => Promise<string>
@@ -27,6 +29,8 @@ export type Native = {
     openMail?: (draft: { to?: string; subject?: string; body?: string }) => Promise<void>
     setLanguage?: (code: string) => Promise<void>
     selectFile: (opts?: OpenDialogOptions) => Promise<OpenDialogResult>
+    /** Copies data files into a project's folder (never over one that is there): what was copied and what was left out. */
+    copyDataFiles?: (filePaths: string[], directory: string) => Promise<{ copied: string[]; skipped: Array<{ name: string; reason: 'type' | 'failed' }> }>
     saveFile: (defaultName: string, content: string) => Promise<{ canceled: boolean; filePath?: string }>
     dialog: {
       openDirectory: () => Promise<OpenDialogResult>

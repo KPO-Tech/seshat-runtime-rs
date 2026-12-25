@@ -5,10 +5,10 @@ import { toolCategory } from './toolDisplay'
  * What a step of a run is about, for grouping and for the chips of a run's header. Coarser than a tool's category (read, edit, search,
  * bash...): the reader asks "what did it do?", and the answer is "searched the web, ran agents, wrote files", not a list of tool names.
  */
-export type ToolFamily = 'memory' | 'files' | 'web' | 'browser' | 'commands' | 'board' | 'agents' | 'other'
+export type ToolFamily = 'memory' | 'files' | 'web' | 'browser' | 'commands' | 'board' | 'agents' | 'analysis' | 'other'
 
 /** The order the chips of a header are drawn in: how a piece of work usually goes (recall, look, act, delegate). */
-export const FAMILY_ORDER: ToolFamily[] = ['memory', 'web', 'browser', 'files', 'commands', 'board', 'agents', 'other']
+export const FAMILY_ORDER: ToolFamily[] = ['memory', 'web', 'browser', 'files', 'commands', 'board', 'agents', 'analysis', 'other']
 
 // The tools that start or answer a sub-agent are one thing for the reader: the agent. Waiting for it, listing the agents and closing one
 // are controls, with no line of their own - they are folded into the agent they are about.
@@ -28,6 +28,8 @@ export function familyOf(name: string): ToolFamily {
   if (AGENT_WORK.has(name) || AGENT_CONTROLS.has(name)) return 'agents'
   // The browser's tools, whether the app's own or a Playwright server's (`mcp__playwright__browser_click`).
   if (name.startsWith('browser_') || name.includes('__browser_')) return 'browser'
+  // The data-analysis engine's tools (phase 32): one family, so a run of them reads "Data analysis 12", not "Other 12".
+  if (name.startsWith('mcp__analytics__')) return 'analysis'
   if (isBoardTool(name)) return 'board'
   if (WEB_TOOLS.has(name)) return 'web'
   if (name.startsWith('memory_') || name.startsWith('session_') || name === 'conversation_search') return 'memory'

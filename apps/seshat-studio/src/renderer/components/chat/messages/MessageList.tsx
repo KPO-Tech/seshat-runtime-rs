@@ -1,4 +1,4 @@
-import { memo, useEffect, useMemo } from 'react'
+import { memo, useEffect, useMemo, useRef } from 'react'
 import type { Message } from '@renderer/api/types'
 import type { ChatAttachment } from '@renderer/stores/session'
 import { changedFilesByTurnEnd } from '@renderer/lib/changedFiles'
@@ -76,6 +76,15 @@ export const MessageList = memo(function MessageList({
   const { t } = useTranslation('chat')
   // Virtual list: only the rows near the viewport are drawn.
   const { scrollRef, rowVirtualizer, away, scrollToBottom } = useConversationScroll({ messageCount: messages.length, following: isStreaming || Boolean(followEnd) })
+  // A message the person has just sent is shown, even when they had scrolled up: the answer, and any card it asks for, come after it. A
+  // message sent from a button elsewhere (a dashboard's "propose") would otherwise run out of sight.
+  const lastAsked = messages.findLast((message) => message.role === 'user')?.id
+  const askedRef = useRef(lastAsked)
+  useEffect(() => {
+    const before = askedRef.current
+    askedRef.current = lastAsked
+    if (before && lastAsked && before !== lastAsked) scrollToBottom()
+  }, [lastAsked, scrollToBottom])
   // The runtime writes a message per step. The consecutive ones that hold nothing but
   // calls are drawn as one row, so their calls read as a single run.
   const rows = useMemo(() => listRows(messages), [messages])

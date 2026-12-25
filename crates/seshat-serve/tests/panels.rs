@@ -698,3 +698,58 @@ async fn the_token_activity_answers_today_and_the_days() {
         .await;
     assert_eq!(refused.status(), StatusCode::UNAUTHORIZED);
 }
+
+#[tokio::test]
+async fn a_stored_analysis_result_is_served_to_a_page_with_the_token_and_nothing_else() {
+    let server = start(None).await;
+    let results = server.host.analytics_dir().join("abc123").join("results");
+    std::fs::create_dir_all(&results).unwrap();
+    std::fs::write(results.join("r_1.json"), r#"{"id":"r_1","rows":[["Cotonou",3]]}"#).unwrap();
+    std::fs::write(server.dir.path().join("data").join("secrets.json"), "{}").unwrap();
+
+    let response = server
+        .send(Method::GET, "/analytics/results/abc123/r_1", true, None, None)
+        .await;
+    assert_eq!(response.status(), StatusCode::OK);
+    assert_eq!(response.headers()[CONTENT_TYPE], "application/json");
+    assert_eq!(
+        response.headers()["cache-control"],
+        "no-store",
+        "no copy of the person's data is kept"
+    );
+    assert_eq!(response.text().await.unwrap(), r#"{"id":"r_1","rows":[["Cotonou",3]]}"#);
+
+    let without = server
+        .send(Method::GET, "/analytics/results/abc123/r_1", false, None, None)
+        .await;
+    assert_eq!(without.status(), StatusCode::UNAUTHORIZED, "behind the token");
+
+    let (missing, _) = server.json(Method::GET, "/analytics/results/abc123/r_9", None).await;
+    assert_eq!(missing, StatusCode::NOT_FOUND);
+    for path in [
+        "/analytics/results/abc123/..%2F..%2Fsecrets",
+        "/analytics/results/..%2F..%2F/r_1",
+        "/analytics/results/abc123/r_1.json",
+        "/analytics/results/abc123/secrets",
+    ] {
+        let (status, body) = server.json(Method::GET, path, None).await;
+        assert!(
+            status == StatusCode::BAD_REQUEST || status == StatusCode::NOT_FOUND,
+            "{path}: {status} {body}"
+        );
+    }
+}
+
+#[tokio::test]
+async fn the_agent_s_file_route_does_not_reach_the_analysis_results() {
+    let server = start(None).await;
+    let (session, _) = server.session().await;
+    let results = server.host.analytics_dir().join("abc123").join("results");
+    std::fs::create_dir_all(&results).unwrap();
+    std::fs::write(results.join("r_1.json"), "cells").unwrap();
+    let absolute = results.join("r_1.json").display().to_string();
+    let response = server
+        .send(Method::GET, &artifact_path(&session, &absolute), true, None, None)
+        .await;
+    assert_eq!(response.status(), StatusCode::NOT_FOUND);
+}

@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { api } from '@renderer/api/client'
 import { SeshatLogo } from '@renderer/components/brand/SeshatLogo'
 import { ActionButton, SettingRow, SettingsCard, SettingsPage, StatusBadge } from './kit'
+import { edition } from '@renderer/lib/edition'
 import { native } from '@renderer/native'
 
 type UpdateState = { kind: 'idle' } | { kind: 'checking' } | { kind: 'current' } | { kind: 'ready'; version: string } | { kind: 'failed'; message: string }
@@ -72,7 +73,7 @@ export function AboutSettings() {
           <div className="flex min-w-0 items-center gap-4">
             <SeshatLogo size={52} />
             <div className="min-w-0">
-              <div className="text-[16px] font-semibold text-[var(--text-primary)]">Seshat Studio</div>
+              <div className="text-[16px] font-semibold text-[var(--text-primary)]">{edition.name}</div>
               <div className="mt-0.5 text-[12.5px] text-[var(--text-muted)]">{updateLine ?? t('about.version', { version })}</div>
             </div>
           </div>

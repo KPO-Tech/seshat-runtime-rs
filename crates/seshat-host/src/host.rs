@@ -390,10 +390,17 @@ impl Host {
         &self.data_dir
     }
 
-    /// The files of the data folder that hold secrets, or the key they are sealed with: neither commands nor the file
-    /// tools read them, whatever the person's list of protected folders says.
-    pub(crate) fn secret_files(&self) -> [PathBuf; 3] {
-        ["secrets.json", SEALING_KEY_FILE, "chatgpt.json"].map(|name| {
+    /// The files of the data folder that hold secrets, or the key they are sealed with, and the folder of the analytics
+    /// engine, which holds the cells of the person's data (phase 32): neither commands nor the file tools read them,
+    /// whatever the person's list of protected folders says.
+    pub(crate) fn secret_files(&self) -> [PathBuf; 4] {
+        [
+            "secrets.json",
+            SEALING_KEY_FILE,
+            "chatgpt.json",
+            crate::analytics::ANALYTICS_DIR,
+        ]
+        .map(|name| {
             let file = self.data_dir.join(name);
             // Absolute: a relative one would be taken from each session's working directory.
             std::path::absolute(&file).unwrap_or(file)

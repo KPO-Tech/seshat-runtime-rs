@@ -2,6 +2,7 @@
 //! (ADR 0008, step 14.8).
 
 mod agents;
+mod analytics;
 mod app;
 mod automation;
 mod boards;

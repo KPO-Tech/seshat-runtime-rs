@@ -1,5 +1,5 @@
 import { useMemo, useState, type ReactNode } from 'react'
-import { Brain, Browser, Column, Down, Earth, FolderOpen, Robot, Terminal, Time, Tool } from '@icon-park/react'
+import { Brain, Browser, ChartHistogram, Column, Down, Earth, FolderOpen, Robot, Terminal, Time, Tool } from '@icon-park/react'
 import { useTranslation } from 'react-i18next'
 import { useStepDetail } from '@renderer/lib/stepDetail'
 import { useUIStore } from '@renderer/stores/ui'
@@ -28,6 +28,7 @@ const FAMILY_ICON: Record<ToolFamily, ReactNode> = {
   commands: <Terminal size={12} />,
   board: <Column size={12} />,
   agents: <Robot size={12} />,
+  analysis: <ChartHistogram size={12} />,
   other: <Tool size={12} />
 }
 
@@ -235,6 +236,8 @@ function familyLabel(family: ToolFamily, t: (key: string, options?: Record<strin
       return t('chat.messages.toolRun.family.board')
     case 'agents':
       return t('chat.messages.toolRun.family.agents')
+    case 'analysis':
+      return t('chat.messages.toolRun.family.analysis')
     default:
       return t('chat.messages.toolRun.family.other')
   }

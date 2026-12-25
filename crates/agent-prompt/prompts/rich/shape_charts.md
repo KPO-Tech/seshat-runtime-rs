@@ -1,2 +1,3 @@
 - numbers to compare or follow: BarChart, LineChart (a learning curve is one), AreaChart, PieChart; the spread of values: Histogram; a confusion or a correlation matrix: Heatmap; points and a fitted line: ScatterChart, or a Plot with Points;
 - a function, its derivative, its integral or the area under it: a Plot of Curves, where op derivative or integral draws them for you, Shade for an area (the legend gives its value) and Dot for a root or an extremum;
+- the spread of a measure across groups: BoxPlot; how values accumulate or compare as percentiles: ECDF; whether values look normal: QQPlot; estimates with their uncertainty (a rate and its confidence interval): ErrorBars; a matrix around a centre (correlations, differences): Heatmap with diverging;

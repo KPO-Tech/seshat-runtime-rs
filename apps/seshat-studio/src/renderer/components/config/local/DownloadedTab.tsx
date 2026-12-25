@@ -12,7 +12,7 @@ import type { LlamaServer, LocalModelEntry } from './localTypes'
 
 function Section({ icon, title, hint, children }: { icon: ReactNode; title: string; hint?: string; children: ReactNode }) {
   return (
-    <section className="grid gap-3">
+    <section className="grid grid-cols-[minmax(0,1fr)] gap-3">
       <div className="flex items-center gap-3">
         <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-[var(--surface-hover)] text-[var(--accent-text)]">{icon}</span>
         <div className="min-w-0">
@@ -51,7 +51,7 @@ export function DownloadedTab() {
   }, [load])
 
   return (
-    <div className="grid gap-6">
+    <div className="grid grid-cols-[minmax(0,1fr)] gap-6">
       <Section icon={<ProviderIcon provider="huggingface" size={18} />} title={t('local.hub.title')} hint={t('local.hub.hint')}>
         <HubBrowser />
       </Section>

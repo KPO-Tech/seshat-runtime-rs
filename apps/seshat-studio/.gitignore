@@ -3,3 +3,5 @@ dist/
 *.log
 release/
 host/
+release-analytics/
+uv-bin/

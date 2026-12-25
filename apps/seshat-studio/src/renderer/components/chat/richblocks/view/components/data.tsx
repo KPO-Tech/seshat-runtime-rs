@@ -7,11 +7,17 @@ import { Expandable, useExpanded } from '../expand/Expandable'
 import { hasMarkdown, MarkdownText } from '../text/MarkdownText'
 import { buildTableModel, type Align, type BodyCell, type BodyRow, type HeaderCell } from '../table/tableModel'
 import { TONES, toneOrNull } from '../tones'
+import i18n from 'i18next'
 import { useTranslation } from 'react-i18next'
+
+/** A number as the person reads it: grouped by the language of the app (`1 645` in French), not the system's. */
+export function localeNumber(value: number): string {
+  return value.toLocaleString(i18n.language || undefined)
+}
 
 function formatCell(value: unknown, kind: string): string {
   if (typeof value === 'number') {
-    return kind === 'percent' ? `${value.toLocaleString()}%` : value.toLocaleString()
+    return kind === 'percent' ? `${localeNumber(value)}%` : localeNumber(value)
   }
   return String(value)
 }
@@ -156,7 +162,7 @@ function Metric({ props }: ComponentProps) {
     <div className={`flex min-w-[8rem] flex-1 flex-col gap-0.5 rounded-lg border px-3.5 py-2.5 ${tone ? TONES[tone].box : 'border-app-border-subtle bg-app-surface'}`}>
       <div className="text-xs text-app-text-muted">{String(props.label)}</div>
       <div className={`text-[22px] font-semibold leading-tight ${tone && tone !== 'neutral' ? TONES[tone].accent : 'text-app-text'}`}>
-        {typeof props.value === 'number' ? props.value.toLocaleString() : String(props.value)}
+        {typeof props.value === 'number' ? localeNumber(props.value) : String(props.value)}
       </div>
       {(props.delta !== undefined || typeof props.note === 'string') && (
         <div className="flex items-center gap-1.5 text-xs">

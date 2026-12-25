@@ -18,6 +18,7 @@ describe('familyOf', () => {
       ['board_read', 'board_add_card', 'board_update_card', 'board_move_card', 'board_add_milestone', 'board_update_milestone', 'board_set_brief'].every((name) => familyOf(name) === 'board'),
     ).toBe(true)
     expect(familyOf('present_artifact')).toBe('other')
+    expect(['mcp__analytics__query', 'mcp__analytics__import_files'].map(familyOf)).toEqual(['analysis', 'analysis'])
   })
 
   it('knows the controls over an agent', () => {

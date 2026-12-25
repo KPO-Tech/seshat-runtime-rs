@@ -159,10 +159,10 @@ export function EnginesSection() {
   const listed = chosen ? models.filter((m) => m.engines.some((e) => e === chosen.id)) : []
 
   return (
-    <div className="grid gap-4">
+    <div className="grid grid-cols-[minmax(0,1fr)] gap-4">
       <HardwareStrip machine={hardware?.machine ?? null} gpus={hardware?.gpus ?? []} />
 
-      <section className="grid gap-3">
+      <section className="grid grid-cols-[minmax(0,1fr)] gap-3">
         <div>
           <h2 className="m-0 text-[15px] font-semibold text-[var(--text-primary)]">{t('local.engines.title')}</h2>
           <p className="m-0 mt-0.5 text-[12px] text-[var(--text-muted)]">{t('local.engines.hint.all')}</p>
@@ -175,10 +175,10 @@ export function EnginesSection() {
           </div>
         )}
         {chosen && (
-          <div className="grid gap-2">
+          <div className="grid grid-cols-[minmax(0,1fr)] gap-2">
             <h3 className="m-0 text-[13px] font-semibold text-[var(--text-secondary)]">{t('local.engines.modelsOf', { name: chosen.name })}</h3>
             {chosen.id === 'vllm' ? (
-              <ul className="m-0 grid list-none gap-1 p-0">
+              <ul className="m-0 grid list-none grid-cols-[minmax(0,1fr)] gap-1 p-0">
                 {chosen.models.length === 0 && <li className="text-[12px] text-[var(--text-muted)]">{t('local.engines.noModels')}</li>}
                 {chosen.models.map((model) => (
                   <li key={model.name} className="flex items-center justify-between gap-3 rounded-xl border border-[var(--border-soft)] bg-[var(--surface-panel)] px-3 py-2 text-[13px]">

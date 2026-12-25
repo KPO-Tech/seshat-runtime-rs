@@ -7,7 +7,7 @@
     "backendStatus": {
       "restarting": "The local service stopped. Starting it again…",
       "ready": "The local service is back.",
-      "failed": "The local service could not start again. Restart Seshat Studio.",
+      "failed": "The local service could not start again. Restart {{product}}.",
       "dismiss": "Hide"
     },
     "imageLightbox": {
@@ -101,11 +101,13 @@
         "copied": "Copied",
         "copyAsMarkdown": "Copy as Markdown",
         "delete": "Delete",
-        "noRecentChats": "No recent chats"
+        "noRecentChats": "No recent chats",
+        "analyses": "Analyses"
       },
       "sidebar": {
         "home": "Home",
         "newTask": "New task",
+        "analytics": "Analytics",
         "search": "Search",
         "skills": "Skills",
         "plugins": "Plugins",
@@ -116,11 +118,13 @@
         "store": "Store",
         "resizeSidebar": "Resize the tasks panel",
         "keepTasks": "Keep the tasks open",
-        "collapseTasks": "Fold the tasks panel"
+        "collapseTasks": "Fold the tasks panel",
+        "dashboards": "Dashboards",
+        "newAnalysis": "New analysis"
       },
       "sidebarFooterMenu": {
         "seshatMenu": "Seshat menu",
-        "seshatos": "Seshat Studio",
+        "seshatos": "{{product}}",
         "settings": "Settings",
         "generativeUi": "Generative UI",
         "whatSNew": "What's new",
@@ -161,7 +165,7 @@
       "restarting": "Restarting…",
       "restartAndInstall": "Restart and install",
       "later": "Later",
-      "ready": "Seshat Studio {{version}} is ready. Restart to install it."
+      "ready": "{{product}} {{version}} is ready. Restart to install it."
     },
     "errorBoundary": {
       "somethingWentWrong": "Something went wrong",
@@ -232,21 +236,21 @@
     },
     "setupWizard": {
       "connectAModel": "Connect a model",
-      "seshatosAnswersThroughAModel": "Seshat Studio answers through a model. Use a cloud provider with your own key, or a local one such as Ollama. You can add more later in Config.",
+      "seshatosAnswersThroughAModel": "{{product}} answers through a model. Use a cloud provider with your own key, or a local one such as Ollama. You can add more later in Config.",
       "skipTheSetup": "Skip the setup",
       "continue": "Continue",
       "skipForNow": "Skip for now",
       "back": "Back",
       "setUpYourLocalModels": "Set up your local models",
-      "downloadWhatSeshatosNeedsTo": "Download what Seshat Studio needs to read documents, name conversations and listen to you. It all runs on your computer.",
+      "downloadWhatSeshatosNeedsTo": "Download what {{product}} needs to read documents, name conversations and listen to you. It all runs on your computer.",
       "settingThingsUp": "Setting things up",
       "almostThere": "Almost there",
       "youReAllSet": "You're all set",
-      "somethingCouldNotBeDownloaded": "Something could not be downloaded. You can try again now, or later in Config. Seshat Studio works without it.",
+      "somethingCouldNotBeDownloaded": "Something could not be downloaded. You can try again now, or later in Config. {{product}} works without it.",
       "everythingYouChoseIsReady": "Everything you chose is ready. You can change any of it later in Config.",
       "tryingAgain": "Trying again",
       "tryAgain": "Try again",
-      "openSeshatos": "Open Seshat Studio",
+      "openSeshatos": "Open {{product}}",
       "downloadAndContinue": "Download and continue ({{size}})",
       "allAtOnce": "Everything downloads at the same time, so it takes as long as the biggest one.",
       "fewMinutes": "This takes a few minutes, depending on your connection.",
@@ -268,8 +272,9 @@
     "appearanceIntro": {
       "seshat": "Seshat",
       "os": " Studio",
-      "welcomeToSeshatos": "Welcome to Seshat Studio",
+      "welcomeToSeshatos": "Welcome to {{product}}",
       "anAiWorkspaceForResearch": "An AI workspace for research, creation and automation.",
+      "analyticsTagline": "Analyze your data by asking questions: tables, charts and reports.",
       "chooseYourAppearance": "Choose your appearance",
       "pickAThemeThatSuits": "Pick a theme that suits you. You can change it later in Settings.",
       "theme": "Theme",
@@ -286,7 +291,10 @@
       "hintShine": "Light and warm"
     },
     "introSteps": {
-      "steps": "Steps"
+      "steps": "Steps",
+      "appearance": "Appearance",
+      "getStarted": "Get started",
+      "models": "Models"
     }
   },
   "whatsnew": {
@@ -348,7 +356,7 @@
       },
       "skills": {
         "title": "Skills from a catalog",
-        "text": "Install them with the progress shown, read their files like a project, and add skills that need a fix or a Python of their own: Seshat Studio prepares them."
+        "text": "Install them with the progress shown, read their files like a project, and add skills that need a fix or a Python of their own: {{product}} prepares them."
       },
       "changes": {
         "title": "Follow the pull requests the agent opens",
@@ -365,7 +373,7 @@
       "back": "Back",
       "next": "Next",
       "gotIt": "Got it",
-      "title": "What's new in Seshat Studio {{version}}",
+      "title": "What's new in {{product}} {{version}}",
       "newIn": "New in {{version}}"
     }
   },
@@ -383,7 +391,7 @@
   },
   "brand": {
     "seshatLogo": {
-      "seshatos": "Seshat Studio"
+      "seshatos": "{{product}}"
     }
   },
   "pages": {
@@ -854,9 +862,48 @@
         "active": "Active {{when}}"
       }
     },
+    "analytics": {
+      "title": "Analytics",
+      "subtitle": "Ask questions of your data and get tables, charts and reports.",
+      "askPlaceholder": "What do you want to know about this data?",
+      "modeLabel": "Conversation or analysis",
+      "modeChat": "Chat",
+      "modeAnalysis": "Analysis",
+      "analysisTooltip": "Analysis",
+      "inChip": "In",
+      "chooseProject": "Choose a project",
+      "linkFolder": "Link a folder…",
+      "greyedHint": "Choose the project to ask in. A project is a folder with your data.",
+      "chooseOrLink": "Choose or link a folder",
+      "addData": "Add data",
+      "sendFiles": "Send files",
+      "sendFilesTooltip": "Copy data files (CSV, Excel, Parquet) into the project",
+      "linkFolderTooltip": "Use a folder as a project",
+      "copied_one": "{{count}} file added to the project.",
+      "copied_other": "{{count}} files added to the project.",
+      "skippedType": "{{names}}: not a data file (CSV, Excel or Parquet).",
+      "skippedFailed": "{{names}}: could not be copied.",
+      "noProjectToSend": "Choose a project first.",
+      "headingLead": "What do you want to",
+      "headingAccent": "know",
+      "headingEnd": "?",
+      "logoAlt": "Seshat Analytics",
+      "brandName": "Seshat Analytics",
+      "recent": "Recent analyses",
+      "inProject": "in",
+      "starts": {
+        "describe": "Describe the data",
+        "describePrompt": "Describe these data: the tables, the columns and what stands out. ",
+        "problems": "Find problems",
+        "problemsPrompt": "Check the quality of these data: missing values, duplicates, odd values. ",
+        "compare": "Compare groups",
+        "comparePrompt": "Compare the groups in these data on "
+      }
+    },
     "home": {
       "summarizeAFile": "Summarize a file",
       "analyzeData": "Analyze data",
+      "analyzeFolderPrompt": "Analyze the data in this folder. ",
       "searchTheWeb": "Search the web",
       "brainstormIdeas": "Brainstorm ideas",
       "writeCode": "Write code",
@@ -869,7 +916,7 @@
       "yourAiWorkspace": "Your AI Workspace",
       "workingOn": "working on",
       "researchCreateAnalyzeAndAutomate": "Research, create, analyze and automate with AI, all in one workspace.",
-      "whatSetsSeshatosApart": "What sets Seshat Studio apart",
+      "whatSetsSeshatosApart": "What sets {{product}} apart",
       "thePowerOfSeshat": "The power of Seshat",
       "os": " Studio",
       "aUnifiedEnvironmentForKnowledge": "A unified environment for knowledge, documents, AI agents and automation.",
@@ -924,11 +971,53 @@
       "syncYourWorkspaceAcrossDevices": "Sync your workspace across devices.",
       "cloudAccountsArenTAvailable": "Cloud accounts aren't available in this build yet. Use \"Continue on this computer\" for now.",
       "contactUsForEnterpriseUse": "Contact us for enterprise use"
+    },
+    "dashboards": {
+      "title": "Dashboards",
+      "subtitle": "Follow your figures: a dashboard per subject, in each analysis project.",
+      "all": "All",
+      "favorites": "Favourites",
+      "empty": "No dashboard yet. Make one, or pin a result of an analysis.",
+      "tiles_one": "{{count}} tile",
+      "tiles_other": "{{count}} tiles",
+      "untitled": "Dashboard {{board}}",
+      "new": "Dashboard",
+      "newIn": "New dashboard in project",
+      "noProject": "Start with an analysis: a dashboard belongs to a project.",
+      "search": "Search…",
+      "noMatch": "No dashboard matches.",
+      "sort": "Sort",
+      "sortRecent": "Recently modified",
+      "sortOldest": "Least recently modified",
+      "sortName": "Alphabetical",
+      "project": "Project",
+      "allProjects": "All projects",
+      "favoritesOnly": "Favorites only",
+      "favorite": "Add to favorites",
+      "unfavorite": "Remove from favorites",
+      "viewCards": "As cards",
+      "viewList": "As a list",
+      "select": "Select",
+      "cancelSelect": "Cancel",
+      "selectOne": "Select {{title}}",
+      "deleteSelected_one": "Delete {{count}}",
+      "deleteSelected_other": "Delete {{count}}",
+      "actions": "Actions",
+      "rename": "Rename",
+      "duplicate": "Duplicate",
+      "copyOf": "Copy of {{title}}",
+      "delete": "Delete",
+      "confirmDelete": "Delete the dashboard “{{title}}”?",
+      "confirmDeleteMany_one": "Delete {{count}} dashboard?",
+      "confirmDeleteMany_other": "Delete {{count}} dashboards?",
+      "columnName": "Name",
+      "columnTiles": "Tiles",
+      "columnModified": "Modified"
     }
   },
   "app": {
-    "startingSeshatos": "Starting Seshat Studio",
-    "seshatosCouldNotStartIts": "Seshat Studio could not start its local engine.",
+    "startingSeshatos": "Starting {{product}}",
+    "seshatosCouldNotStartIts": "{{product}} could not start its local engine.",
     "tryAgain": "Try again"
   }
 }

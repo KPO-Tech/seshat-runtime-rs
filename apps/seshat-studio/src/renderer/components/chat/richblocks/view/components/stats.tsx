@@ -6,6 +6,7 @@ import { Expandable } from '../expand/Expandable'
 import { finite, numbers, strings, text } from '../charts/readers'
 import { formatTick, linear, niceDomain, niceTicks } from '../charts/scale'
 import { seriesAccent } from '../charts/seriesTone'
+import { kde, quantile } from '../charts/statistics'
 import { useTranslation } from 'react-i18next'
 
 function Empty({ what }: { what: string }) {
@@ -34,23 +35,45 @@ function Histogram({ props }: ComponentProps) {
   const bins = histogramBins(values, finite(props.bins))
   if (bins.length === 0) return <Empty what="A histogram needs numbers." />
   const top = Math.max(...bins.map((bin) => bin.count))
-  const [yLow, yHigh] = niceDomain(0, top, 5)
   const accent = seriesAccent(0, props.tone)
+  const data = values.filter(Number.isFinite)
+  const mean = data.reduce((sum, v) => sum + v, 0) / (data.length || 1)
+  const median = quantile([...data].sort((a, b) => a - b), 0.5)
+  // The density is drawn on the scale of the counts: its area is that of the bars.
+  const binWidth = bins[bins.length - 1].to - bins[0].from
+  const curve = props.density === true ? kde(data, bins[0].from, bins[bins.length - 1].to).map(([cx, d]): [number, number] => [cx, d * data.length * (binWidth / bins.length)]) : []
 
   return (
     <ChartShell title={text(props.title)}>
       {(size) => {
-        const area = plotArea(size, { xLabel: text(props.xLabel), yLabel: 'Count' })
+        const [yLow, yHigh] = niceDomain(0, Math.max(top, ...curve.map(([, d]) => d)), 5)
+        const area = plotArea(size, { xLabel: text(props.xLabel), yLabel: t('chat.analytics.histogramCount') })
         const x = linear([bins[0].from, bins[bins.length - 1].to], [area.left, area.left + area.width])
         const y = linear([yLow, yHigh], [area.top + area.height, area.top])
         return (
           <svg width={size.width} height={size.height} role="img" aria-label={text(props.title) ?? t('chat.richblocks.view.components.stats.histogram')}>
-            <Axes area={area} size={size} xLabel={text(props.xLabel)} yLabel="Count" x={{ scale: x, ticks: niceTicks(bins[0].from, bins[bins.length - 1].to, 8) }} y={{ scale: y, ticks: niceTicks(yLow, yHigh, 5) }} />
+            <Axes area={area} size={size} xLabel={text(props.xLabel)} yLabel={t('chat.analytics.histogramCount')} x={{ scale: x, ticks: niceTicks(bins[0].from, bins[bins.length - 1].to, 8) }} y={{ scale: y, ticks: niceTicks(yLow, yHigh, 5) }} />
             {bins.map((bin, i) => (
               <rect key={i} x={x(bin.from) + 0.5} y={y(bin.count)} width={Math.max(0, x(bin.to) - x(bin.from) - 1)} height={Math.max(0, y(0) - y(bin.count))} fill="currentColor" className={accent} opacity="0.85">
                 <title>{t('chat.richblocks.view.components.stats.binTitle', { from: formatTick(Number(bin.from.toPrecision(4))), to: formatTick(Number(bin.to.toPrecision(4))), count: bin.count })}</title>
               </rect>
             ))}
+            {props.density === true && curve.length > 0 && (
+              <path d={curve.map(([cx, cy], i) => `${i === 0 ? 'M' : 'L'}${x(cx).toFixed(1)} ${y(cy).toFixed(1)}`).join(' ')} className="stroke-app-text" fill="none" strokeWidth="1.8" opacity="0.8" />
+            )}
+            {props.markers === true && (
+              <g>
+                {[
+                  { at: mean, label: 'mean', dash: '5 4' },
+                  { at: median, label: 'median', dash: '2 3' }
+                ].map((marker) => (
+                  <g key={marker.label} className="stroke-app-text-secondary">
+                    <line x1={x(marker.at)} x2={x(marker.at)} y1={area.top} y2={area.top + area.height} strokeWidth="1.5" strokeDasharray={marker.dash} />
+                    <title>{`${marker.label}: ${formatTick(Number(marker.at.toPrecision(4)))}`}</title>
+                  </g>
+                ))}
+              </g>
+            )}
           </svg>
         )
       }}
@@ -76,6 +99,12 @@ function Heatmap({ props }: ComponentProps) {
   const max = Math.max(...flat)
   const decimals = Math.max(0, Math.min(6, Math.round(finite(props.decimals) ?? (flat.every(Number.isInteger) ? 0 : 2))))
   const accent = seriesAccent(0, props.tone)
+  // Diverging: two tones either side of a centre (0 by default), shaded by the distance from it, the same reach on both sides.
+  const diverging = props.diverging === true
+  const centre = finite(props.center) ?? 0
+  const reach = Math.max(Math.abs(max - centre), Math.abs(min - centre)) || 1
+  const negative = seriesAccent(4)
+  const positive = seriesAccent(0, props.tone)
 
   return (
     <Expandable label={text(props.title) ?? t('chat.richblocks.view.components.stats.heatmap')} mode="download" className="my-3">
@@ -94,8 +123,8 @@ function Heatmap({ props }: ComponentProps) {
               return (
                 <span
                   key={c}
-                  className={`flex min-h-[2rem] items-center justify-center rounded-md text-[12px] font-medium tabular-nums text-app-text ${accent}`}
-                  style={{ backgroundColor: `color-mix(in srgb, currentColor ${shadeOf(value, min, max)}%, transparent)` }}
+                  className={`flex min-h-[2rem] items-center justify-center rounded-md text-[12px] font-medium tabular-nums text-app-text ${diverging ? (value < centre ? negative : positive) : accent}`}
+                  style={{ backgroundColor: `color-mix(in srgb, currentColor ${diverging ? shadeOf(centre + Math.abs(value - centre), centre, centre + reach) : shadeOf(value, min, max)}%, transparent)` }}
                   title={`${row} / ${cols[c]}: ${Number.isFinite(value) ? value : 'no value'}`}
                 >
                   <span className="text-app-text">{Number.isFinite(value) ? value.toFixed(decimals) : ''}</span>

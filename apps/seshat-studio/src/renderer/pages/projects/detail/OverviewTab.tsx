@@ -1,9 +1,11 @@
-import type { ReactNode } from 'react'
+import { useState, type ReactNode } from 'react'
 import { UNTITLED_SESSION_TITLE } from '@renderer/lib/sessionTitle'
 import type { ProjectSummary } from '@renderer/lib/projects'
 import { relativeTime } from '@renderer/lib/projectsView'
 import type { ChatSession } from '@renderer/stores/session'
 import { NewChat, type NewChatSuggestion } from '@renderer/pages/Home'
+import { ChartHistogram } from '@icon-park/react'
+import { ANALYTICS_SOURCE, isAnalysis } from '@renderer/lib/analyticsHome'
 import { BookOpen, FileText, Folder, Play, Search, Time } from '../icons'
 import { TagList } from '../ProjectCard'
 import { BriefCard } from './BriefCard'
@@ -33,6 +35,8 @@ const SUGGESTIONS: NewChatSuggestion[] = [
 
 const LISTED = 8
 
+type Mode = 'chat' | 'analysis'
+
 function Card({ title, action, children }: { title: string; action?: ReactNode; children: ReactNode }) {
   return (
     <section className="rounded-xl border border-[var(--border-soft)] bg-[var(--surface-panel)] p-4">
@@ -52,13 +56,45 @@ function Card({ title, action, children }: { title: string; action?: ReactNode; 
 export function OverviewTab({ project, briefProjectId, sessions, streaming, now, autoFocus, onOpenSession, onViewAll, onEdit }: Props) {
   const { t } = useTranslation('shell')
   const listed = sessions.slice(0, LISTED)
+  // What the input begins: an ordinary conversation, or an analysis (a session the host marks "analytics", phase 33).
+  const [mode, setMode] = useState<Mode>('chat')
+  const analysisStarts: NewChatSuggestion[] = [
+    { icon: <ChartHistogram size={14} />, label: t('pages.analytics.starts.describe'), prompt: t('pages.analytics.starts.describePrompt') },
+    { icon: <ChartHistogram size={14} />, label: t('pages.analytics.starts.problems'), prompt: t('pages.analytics.starts.problemsPrompt') },
+    { icon: <ChartHistogram size={14} />, label: t('pages.analytics.starts.compare'), prompt: t('pages.analytics.starts.comparePrompt') }
+  ]
   return (
     <div className="no-scrollbar flex min-w-0 flex-1 flex-col gap-3 overflow-y-auto">
       {briefProjectId && <BriefCard key={briefProjectId} projectId={briefProjectId} />}
       {briefProjectId && <MethodRow key={`method-${briefProjectId}`} projectId={briefProjectId} />}
 
-      <Card title={t('pages.projects.detail.overviewTab.askAboutThisProject')}>
-        <NewChat variant="project" fixedProjectPath={project.rootPath} placeholder={t('pages.projects.detail.overviewTab.askAboutThisProject2')} suggestions={SUGGESTIONS} autoFocus={autoFocus} />
+      <Card
+        title={t('pages.projects.detail.overviewTab.askAboutThisProject')}
+        action={
+          <div role="group" aria-label={t('pages.analytics.modeLabel')} className="flex rounded-lg bg-[var(--surface-muted)] p-0.5">
+            {(['chat', 'analysis'] as const).map((item) => (
+              <button
+                key={item}
+                type="button"
+                aria-pressed={mode === item}
+                onClick={() => setMode(item)}
+                className={`cursor-pointer rounded-md border-0 px-2.5 py-1 text-[12px] font-medium ${mode === item ? 'bg-[var(--surface-panel)] text-[var(--text-primary)]' : 'bg-transparent text-[var(--text-muted)] hover:text-[var(--text-primary)]'}`}
+              >
+                {t(item === 'chat' ? 'pages.analytics.modeChat' : 'pages.analytics.modeAnalysis')}
+              </button>
+            ))}
+          </div>
+        }
+      >
+        <NewChat
+          key={mode}
+          variant="project"
+          fixedProjectPath={project.rootPath}
+          source={mode === 'analysis' ? ANALYTICS_SOURCE : undefined}
+          placeholder={mode === 'analysis' ? t('pages.analytics.askPlaceholder') : t('pages.projects.detail.overviewTab.askAboutThisProject2')}
+          suggestions={mode === 'analysis' ? analysisStarts : SUGGESTIONS}
+          autoFocus={autoFocus}
+        />
       </Card>
 
       {(project.description || project.tags.length > 0) && (
@@ -92,7 +128,7 @@ export function OverviewTab({ project, briefProjectId, sessions, streaming, now,
             <button key={session.id} type="button" onClick={() => onOpenSession(session.id)} className="flex w-full cursor-pointer items-center justify-between gap-3 rounded-md border-0 bg-transparent px-1.5 py-1.5 text-left hover:bg-[var(--surface-hover)]">
               <span className="flex min-w-0 items-center gap-2">
                 <span className="shrink-0 text-[var(--text-muted)]">
-                  <Time size={13} />
+                  {isAnalysis(session) ? <ChartHistogram size={13} /> : <Time size={13} />}
                 </span>
                 <span className="truncate text-[13px] text-[var(--text-primary)]">{session.title || UNTITLED_SESSION_TITLE}</span>
                 {streaming[session.id] && (

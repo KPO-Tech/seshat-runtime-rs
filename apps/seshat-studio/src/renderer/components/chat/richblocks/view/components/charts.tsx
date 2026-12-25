@@ -51,7 +51,7 @@ function BarChart({ props }: ComponentProps) {
   const [low, high] = valueRange(series, stacked, true)
 
   return (
-    <ChartShell title={text(props.title)} legend={legendOf(series, 'box')} ratio={horizontal ? Math.min(0.9, 0.12 * labels.length + 0.2) : 0.5} minHeight={horizontal ? 160 : 220}>
+    <ChartShell title={text(props.title)} legend={legendOf(series, 'box')} ratio={horizontal ? Math.min(0.9, 0.12 * labels.length + 0.2) : 0.5} minHeight={horizontal ? 160 : 220} least={horizontal ? labels.length * 15 + 30 : 0}>
       {(size) => {
         const area = plotArea(size, { xLabel: text(props.xLabel), yLabel: text(props.yLabel), left: horizontal ? Math.min(140, 8 + Math.max(...labels.map((label) => label.length)) * 6.2) : 44 })
         const band = (horizontal ? area.height : area.width) / labels.length

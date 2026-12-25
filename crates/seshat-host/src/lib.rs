@@ -19,6 +19,7 @@
 
 mod permissions;
 pub use permissions::always_places::AlwaysPlace;
+mod analytics;
 mod automation;
 mod extensions;
 mod github;

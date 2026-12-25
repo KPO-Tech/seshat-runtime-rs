@@ -9,6 +9,7 @@ import { themeById } from '@renderer/lib/themes'
 import { AccentSwatches } from './AccentSwatches'
 import { IntroBackdrop } from './IntroBackdrop'
 import { IntroSteps } from './IntroSteps'
+import { edition } from '@renderer/lib/edition'
 import { useTranslation } from 'react-i18next'
 
 // Four of the themes, one per mood; the others are in Settings > Appearance. A dark one becomes the main dark theme and a light one the
@@ -56,10 +57,18 @@ export function AppearanceIntro({ onContinue }: { onContinue: () => void }) {
         <div className="flex flex-col items-center text-center">
           <SeshatLogo size={52} />
           <div className="text-[34px] font-semibold leading-tight tracking-[-0.01em]">
-            {t('onboarding.appearanceIntro.seshat')}<span className="text-[var(--accent-text)]">{t('onboarding.appearanceIntro.os')}</span>
+            {edition.id === 'analytics' ? (
+              <>
+                {edition.name.split(' ')[0]} <span className="text-[var(--accent-text)]">{edition.name.split(' ').slice(1).join(' ')}</span>
+              </>
+            ) : (
+              <>
+                {t('onboarding.appearanceIntro.seshat')}<span className="text-[var(--accent-text)]">{t('onboarding.appearanceIntro.os')}</span>
+              </>
+            )}
           </div>
           <h1 className="m-0 mt-4 text-[30px] font-semibold leading-tight">{t('onboarding.appearanceIntro.welcomeToSeshatos')}</h1>
-          <p className="m-0 mt-2 text-[15px] text-[var(--text-secondary)]">{t('onboarding.appearanceIntro.anAiWorkspaceForResearch')}</p>
+          <p className="m-0 mt-2 text-[15px] text-[var(--text-secondary)]">{t(edition.id === 'analytics' ? 'onboarding.appearanceIntro.analyticsTagline' : 'onboarding.appearanceIntro.anAiWorkspaceForResearch')}</p>
         </div>
 
         <div className="mt-5">

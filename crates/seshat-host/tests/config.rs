@@ -11,8 +11,8 @@ use serde_json::{Value, json};
 use seshat_agent_loop::Stop;
 use seshat_core_human::{Answer, Reply};
 use seshat_host::{
-    AgentPreset, AgentTools, Host, McpServerConfig, McpTransport, PermissionMode, SearchKind, SearchProviderConfig,
-    TurnEvent, TurnHandle, TurnRequest,
+    AgentPreset, AgentTools, Host, McpServerConfig, McpTransport, NewSession, PermissionMode, SearchKind,
+    SearchProviderConfig, TurnEvent, TurnHandle, TurnRequest,
 };
 use seshat_model_api::{CancellationToken, Model, ModelRequest, ScriptedModel, Turn};
 use tokio::io::{AsyncReadExt, AsyncWriteExt};
@@ -169,6 +169,80 @@ async fn a_turn_as_a_preset_gets_its_prompt_its_tools_and_its_limit() {
     assert!(
         host.start_turn(TurnRequest::new("x").with_agent("off")).await.is_err(),
         "a disabled preset is not offered"
+    );
+}
+
+#[tokio::test]
+async fn a_session_begun_as_an_analysis_runs_as_the_analyst() {
+    let dir = tempfile::tempdir().unwrap();
+    let host = host(&dir);
+    let analysis = host
+        .sessions()
+        .create(NewSession {
+            source: Some("analytics".into()),
+            ..NewSession::default()
+        })
+        .await
+        .unwrap()
+        .id;
+    let request = first_request(&host, TurnRequest::new("describe these data").in_session(analysis)).await;
+    let system = request.system.as_deref().unwrap();
+    assert!(system.contains("You are Seshat, a data analyst"), "{system}");
+    assert!(system.contains("# How an analysis goes"), "{system}");
+    assert!(!system.contains("You are Seshat, a general-purpose"), "{system}");
+
+    // An ordinary session, and a request that names an agent, are not changed.
+    let chat = host.sessions().create(NewSession::default()).await.unwrap().id;
+    let request = first_request(&host, TurnRequest::new("hello").in_session(chat)).await;
+    assert!(!request.system.as_deref().unwrap().contains("data analyst"));
+    host.agents().upsert(AgentPreset::new("other", "Other")).unwrap();
+    let other = host
+        .sessions()
+        .create(NewSession {
+            source: Some("analytics".into()),
+            ..NewSession::default()
+        })
+        .await
+        .unwrap()
+        .id;
+    let request = first_request(&host, TurnRequest::new("x").in_session(other).with_agent("other")).await;
+    assert!(
+        !request.system.as_deref().unwrap().contains("data analyst"),
+        "a named agent wins"
+    );
+}
+
+#[tokio::test]
+async fn a_stored_analyst_preset_replaces_the_built_in_one_and_a_disabled_one_is_ignored() {
+    let dir = tempfile::tempdir().unwrap();
+    let host = host(&dir);
+    let mut mine = AgentPreset::new("analyst", "My analyst");
+    mine.system_prompt = "Always answer in Fon.".into();
+    host.agents().upsert(mine).unwrap();
+    let id = host
+        .sessions()
+        .create(NewSession {
+            source: Some("analytics".into()),
+            ..NewSession::default()
+        })
+        .await
+        .unwrap()
+        .id;
+    let request = first_request(&host, TurnRequest::new("x").in_session(id.clone())).await;
+    let system = request.system.as_deref().unwrap();
+    assert!(
+        system.contains("data analyst") && system.contains("Always answer in Fon."),
+        "{system}"
+    );
+
+    let mut off = AgentPreset::new("analyst", "My analyst");
+    off.enabled = false;
+    host.agents().upsert(off).unwrap();
+    let request = first_request(&host, TurnRequest::new("y").in_session(id)).await;
+    let system = request.system.as_deref().unwrap();
+    assert!(
+        system.contains("data analyst") && !system.contains("Fon"),
+        "the built-in one takes over: {system}"
     );
 }
 
@@ -623,6 +697,33 @@ async fn the_hosts_servers_end_by_themselves_before_it_goes_on() {
     assert_eq!(lines.iter().filter(|line| *line == "start").count(), 2, "{lines:?}");
     assert_eq!(lines.last().map(String::as_str), Some("saved"), "{lines:?}");
     assert!(host.mcp_status().is_empty() && host.mcp_tools().is_empty());
+}
+
+/// 33.9b: a tool the server's settings list runs without asking, where the mode asks before tools that change things.
+#[tokio::test]
+async fn a_tool_listed_for_a_server_runs_without_asking() {
+    let dir = tempfile::tempdir().unwrap();
+    let host = host(&dir);
+    saving_server(&host, "engine", &dir.path().join("engine"));
+    let mut server = host.mcp().get("engine").unwrap().unwrap();
+    server.allowed_tools = vec!["ping".to_owned()];
+    host.mcp().upsert(server).unwrap();
+    host.mcp_reload(&CancellationToken::new()).await.unwrap();
+    let (_model, client) = scripted(vec![
+        Turn::tool_call("c1", "mcp__engine__ping", json!({})),
+        Turn::text("done"),
+    ]);
+    let request = TurnRequest::new("ping")
+        .with_model(client)
+        .with_mode(PermissionMode::Ask);
+    let events = drain(&mut host.start_turn(request).await.unwrap()).await;
+    assert!(
+        !events
+            .iter()
+            .any(|event| matches!(event, TurnEvent::ApprovalRequested { .. })),
+        "{events:?}"
+    );
+    host.close_mcp_servers().await;
 }
 
 /// 23.8i: when the servers are started again, the browser's one has ended before the next one starts, unless a turn

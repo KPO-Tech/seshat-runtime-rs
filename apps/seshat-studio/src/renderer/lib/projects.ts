@@ -1,5 +1,6 @@
 import type { ChatSession } from '@renderer/stores/session'
 import type { HostProject } from '@renderer/stores/projects'
+import { isAnalysis } from '@renderer/lib/analyticsHome'
 
 // The colours a project can take, for the tile of its card. The first one follows the accent of the theme.
 export const PROJECT_COLORS = ['orange', 'blue', 'purple', 'green', 'yellow', 'gray'] as const
@@ -87,10 +88,14 @@ export function findStoredProject(stored: HostProject[], id: string): HostProjec
 
 // Chat sessions for the Recents list: no knowledge one-offs, and only
 // those of the current project (or the ones outside any project).
-export function selectRecentSessions(sessions: ChatSession[], projectContextPath: string | null, limit = 12): ChatSession[] {
+// `kind` keeps conversations and analyses apart (phase 33): the tasks panel shows one or the other, a project's page both. Analyses are
+// listed from every project: Analytics is one place.
+export function selectRecentSessions(sessions: ChatSession[], projectContextPath: string | null, limit = 12, kind: 'all' | 'chat' | 'analysis' = 'all'): ChatSession[] {
   return sessions
     .filter((s) => s.source !== 'knowledge' && !s.source?.startsWith('workflow:'))
+    .filter((s) => kind === 'all' || isAnalysis(s) === (kind === 'analysis'))
     .filter((s) => {
+      if (kind === 'analysis') return true
       if (!projectContextPath) return !s.projectPath
       return normalizeProjectPath(s.projectPath ?? '').toLowerCase() === normalizeProjectPath(projectContextPath).toLowerCase()
     })

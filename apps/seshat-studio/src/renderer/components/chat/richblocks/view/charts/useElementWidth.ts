@@ -8,7 +8,8 @@ export function useElementWidth<T extends HTMLElement>(initial = 640): [RefObjec
   useLayoutEffect(() => {
     const el = ref.current
     if (!el) return
-    const measure = () => setWidth(Math.max(0, Math.floor(el.getBoundingClientRect().width)))
+    // The layout width, not the drawn one: under a CSS zoom (a presented dashboard) the two differ, and the chart is drawn in the first.
+    const measure = () => setWidth(Math.max(0, Math.floor(el.clientWidth || el.getBoundingClientRect().width)))
     measure()
     if (typeof ResizeObserver === 'undefined') return
     const observer = new ResizeObserver(measure)

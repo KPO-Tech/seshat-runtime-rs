@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { AttachmentTypeIcon } from '@renderer/components/AttachmentTypeIcon'
 import { api } from '@renderer/api/client'
 import { useUIStore } from '@renderer/stores/ui'
-import { htmlArtifactPanel, isHtmlPath } from '@renderer/lib/htmlArtifact'
+import { documentViewerFor, htmlArtifactPanel, isHtmlPath } from '@renderer/lib/htmlArtifact'
 import { MediaDownload } from './MediaDownload'
 import { cachedSource, loadSource, rememberSize, sourceKey } from './artifactSourceCache'
 import { YouTubeEmbed } from './YouTubeEmbed'
@@ -97,6 +97,9 @@ export function ArtifactMedia({ sessionId, payload }: { sessionId?: string; payl
 
   const path = payload.path
   if (sessionId && path && (payload.kind === 'html' || isHtmlPath(path))) {
+    return <FileCard payload={payload} onOpen={() => openRightPanel(htmlArtifactPanel(sessionId, path, payload.title))} />
+  }
+  if (sessionId && path && documentViewerFor(path)) {
     return <FileCard payload={payload} onOpen={() => openRightPanel(htmlArtifactPanel(sessionId, path, payload.title))} />
   }
   if (!playable) return <FileCard payload={payload} note={payload.kind === 'video' ? t('chat.messages.artifactMedia.tooLarge') : undefined} />

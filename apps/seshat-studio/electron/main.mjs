@@ -2,6 +2,7 @@
 // makes of the machine (`src/renderer/native/types.ts` is the list; `electron.ts` is the page's side of each).
 import { app, BrowserWindow, dialog, ipcMain, Notification, screen, session, shell, WebContentsView } from 'electron'
 import { spawn } from 'node:child_process'
+import { existsSync, readFileSync } from 'node:fs'
 import { writeFile } from 'node:fs/promises'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -9,14 +10,30 @@ import { startHost, hostProgram } from './host.mjs'
 import { createBrowser } from './browser.mjs'
 import { startCdpRelay } from './cdp-relay.mjs'
 import * as files from './files.mjs'
+import { copyDataFiles } from './dataFiles.mjs'
 import { createTerminals } from './terminal.mjs'
 import { createTitleBar } from './titlebar.mjs'
 import { fixPath } from './desktop-env.mjs'
+import { editionId, productName, repointEngine, seedAnalytics } from './edition.mjs'
+import { ensureDefaultSkills, hostApi } from './defaultSkills.mjs'
+import { ensureSystemPrograms } from './systemPrograms.mjs'
+import { convertToPdf, warmUpPreview } from './pdfPreview.mjs'
+import { ensureAnalyticsEnv, findUv } from './analyticsEnv.mjs'
 
 // Before anything starts: a program started from the desktop has a short PATH (what the host and everything it runs inherit).
 fixPath()
 
 const here = dirname(fileURLToPath(import.meta.url))
+// The edition (phase 32): the general Studio or Seshat Analytics, from the installer's package.json (SESHAT_EDITION in development).
+const packageJson = (() => {
+  try {
+    return JSON.parse(readFileSync(join(here, '..', 'package.json'), 'utf8'))
+  } catch {
+    return {}
+  }
+})()
+const edition = editionId({ packageJson })
+const appName = productName(edition)
 const rendererUrl = process.env.ELECTRON_RENDERER_URL
 let host = null
 let relay = null
@@ -52,7 +69,7 @@ function createWindow() {
     show: false,
     ...titleBar.options(),
     backgroundColor: '#1e2128',
-    title: 'Seshat Studio',
+    title: appName,
     webPreferences: { preload: join(here, 'preload.cjs'), contextIsolation: true, sandbox: true, nodeIntegration: false, spellcheck: false }
   })
   mainWindow.once('ready-to-show', () => {
@@ -82,6 +99,7 @@ function registerCalls() {
   on('backend', () => backend)
   on('app_version', () => app.getVersion())
   on('open_path', ({ path }) => shell.openPath(path))
+  on('convert_to_pdf', ({ dataUrl, extension }) => convertToPdf({ dataUrl, extension, cacheDir: join(app.getPath('userData'), 'pdf-preview') }))
   on('show_file', ({ path }) => shell.showItemInFolder(path))
   on('open_external', ({ url }) => shell.openExternal(url))
   on('read_file_data_url', ({ path }) => files.readFileDataUrl(path))
@@ -106,6 +124,7 @@ function registerCalls() {
     const chosen = await dialog.showOpenDialog(mainWindow, { title, defaultPath, filters, properties: properties?.length ? properties : ['openFile'] })
     return { canceled: chosen.canceled, filePaths: chosen.filePaths }
   })
+  on('copy_data_files', ({ filePaths, directory }) => copyDataFiles(filePaths, directory))
   on('select_directory', async () => {
     const chosen = await dialog.showOpenDialog(mainWindow, { properties: ['openDirectory'] })
     return { canceled: chosen.canceled, filePaths: chosen.filePaths }
@@ -172,6 +191,13 @@ app.whenReady().then(async () => {
       tabs: embedded.agent,
       version: { chrome: process.versions.chrome, userAgent: app.userAgentFallback, v8: process.versions.v8 }
     })
+    // The data-analysis engine and the analyst skill are put in place before the host reads its settings (once; see edition.mjs). Studio has
+    // them as the Analytics edition does (phase 33, 33.2c): the analysis of a project runs on them. The demonstration edition keeps `shape`.
+    const engineDir = process.env.SESHAT_ANALYTICS_ENGINE || (process.resourcesPath && app.isPackaged ? join(process.resourcesPath, 'analytics-engine') : join(here, '..', '..', '..', 'sidecars', 'analytics-engine'))
+    if (existsSync(engineDir)) {
+      seedAnalytics({ dataDir, engineDir, privacy: edition === 'analytics' ? 'shape' : 'rows' })
+      repointEngine({ dataDir, engineDir })
+    }
     host = await startHost({
       dataDir,
       program: hostProgram(process.resourcesPath ? join(process.resourcesPath, 'host') : undefined),
@@ -181,12 +207,35 @@ app.whenReady().then(async () => {
         SESHAT_BROWSER_ENGINE: relay.engineUrl,
         // The keys go to the system's credential store under the app's own name (the one the Tauri app used, so the keys already there are found); on another data folder (a trial) the service names that
         // folder instead (the host's default), so a trial never touches the real keys.
-        ...(process.env.SESHAT_STUDIO_DATA ? {} : { SESHAT_KEYCHAIN_SERVICE: 'Seshat Studio' })
+        ...(process.env.SESHAT_STUDIO_DATA ? {} : { SESHAT_KEYCHAIN_SERVICE: appName })
       }
     })
     backend = { origin: host.origin, token: host.token }
+    // The skills everyone needs (decks, documents) come by themselves, in the background; a failure waits for the next start.
+    // Seshat Analytics: the engine's Python environment is made in the background at the first start (uv, shipped with the app), then the
+    // host starts the engine by reloading its servers. A development run on a named Python (SESHAT_ANALYTICS_PYTHON) makes nothing.
+    if (existsSync(engineDir) && !process.env.SESHAT_ANALYTICS_PYTHON) {
+      const api = hostApi(backend)
+      void ensureAnalyticsEnv({ dataDir, engineDir, uv: findUv({ resourcesPath: process.resourcesPath }), log: (line) => console.log(line) }).then(async (result) => {
+        console.log(`analysis engine environment: ${result}`)
+        if (result === 'made') await api.post('/mcp/reload', {}).catch(() => undefined)
+        // No uv at all is a development run without it: nothing to tell the person.
+        if (result.startsWith('failed') && result !== 'failed:no-uv' && Notification.isSupported()) {
+          new Notification({ title: appName, body: 'The analysis engine could not be prepared. Check the internet connection and restart the app.' }).show()
+        }
+      })
+    }
+    if (!process.env.SESHAT_NO_DEFAULT_SKILLS) {
+      // The programs of the system the skills need (LibreOffice, Node.js) first: they are what the skills' scripts run on.
+      void ensureSystemPrograms({ log: (line) => console.log(line) }).then(() => ensureDefaultSkills({ api: hostApi(backend), log: (line) => console.log(line) }))
+    }
+    // LibreOffice builds its profile on first use (about ten seconds): do it now, in the background, so the first report preview is quick.
+    // After the programs step when that one runs, so a LibreOffice just installed is found.
+    void (process.env.SESHAT_NO_DEFAULT_SKILLS ? Promise.resolve() : ensureSystemPrograms({ log: () => {} }))
+      .then(() => warmUpPreview({ cacheDir: join(app.getPath('userData'), 'pdf-preview') }))
+      .then((warm) => console.log(`preview warm-up: ${warm ? 'ready' : 'skipped'}`))
   } catch (error) {
-    dialog.showErrorBox('Seshat Studio', String(error?.message ?? error))
+    dialog.showErrorBox(appName, String(error?.message ?? error))
     app.quit()
     return
   }

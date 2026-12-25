@@ -2,6 +2,17 @@
 // Knowledge platform and the community Store are other products, so they are not in it. The flags stay (a few screens
 // ask for them), fixed.
 export type Edition = {
+  // Which build this is: the general Studio, or Seshat Analytics (phase 32), the same app with a smaller home, its own name and the
+  // data-analysis engine and skill put in place at first start. Chosen when the page is built (VITE_SESHAT_EDITION=analytics).
+  id: 'studio' | 'analytics'
+  // The name of the product, in the title bar and the window.
+  name: string
+  // What the agents do by themselves: scheduled tasks, teams, workflows. Off in Analytics: one person asking questions of data.
+  agentWork: boolean
+  // The workflows entry in the rail. Off for now (the page and its code stay): decided with the owner 2026-12-21, to remove later or bring back.
+  workflows: boolean
+  // The plugins page.
+  plugins: boolean
   // Welcome screen with log in / create account. Off: the app opens the host's local session by itself.
   accounts: boolean
   // Pairing with a SeshatCloud (config section, admin page, organization connectors, catalogs and policies).
@@ -22,7 +33,14 @@ export type Edition = {
   storage: boolean
 }
 
+const analytics = import.meta.env.VITE_SESHAT_EDITION === 'analytics'
+
 export const edition: Edition = {
+  id: analytics ? 'analytics' : 'studio',
+  name: analytics ? 'Seshat Analytics' : 'Seshat Studio',
+  agentWork: !analytics,
+  workflows: false,
+  plugins: !analytics,
   accounts: false,
   cloud: false,
   knowledge: false,

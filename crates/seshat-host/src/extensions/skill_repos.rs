@@ -35,6 +35,8 @@ const HOSTS: [&str; 2] = ["github.com", "gitlab.com"];
 const DOWNLOAD_LIMIT: Duration = Duration::from_mins(30);
 /// What an archive may hold: these keep a hostile or broken one from filling the disk.
 const ARCHIVE_BYTES: u64 = 300 * 1024 * 1024;
+/// How many times git is tried before the archive is (a cut connection leaves nothing to resume).
+const GIT_ATTEMPTS: u32 = 3;
 const UNPACKED_BYTES: u64 = 1024 * 1024 * 1024;
 const ARCHIVE_FILES: usize = 50_000;
 /// Hidden folders where repositories keep skills for other tools, read as well (the loader skips hidden folders).
@@ -640,7 +642,30 @@ impl Download {
 
     async fn download(&self, report: &TaskReporter) -> Result<(), String> {
         if git_available().await {
-            return self.clone_with_git(report).await;
+            // A slow or cut line (a server closing the connection half way: "early EOF") ends a git download with nothing kept, and git
+            // cannot resume: the download is made again from nothing, then tried as GitHub's archive before the task fails.
+            let mut last = String::new();
+            for attempt in 1..=GIT_ATTEMPTS {
+                if attempt > 1 {
+                    report.detail(&format!(
+                        "The connection dropped, trying again ({attempt} of {GIT_ATTEMPTS})"
+                    ));
+                    let _ = remove_tree(&self.staging);
+                }
+                match self.clone_with_git(report).await {
+                    Ok(()) => return Ok(()),
+                    Err(error) => last = error,
+                }
+            }
+            let _ = remove_tree(&self.staging);
+            let Some((owner, repo)) = &self.github else {
+                return Err(last);
+            };
+            report.detail("git kept failing, downloading the archive instead");
+            return self
+                .download_archive(owner, repo, report)
+                .await
+                .map_err(|error| format!("{last}; then the archive: {error}"));
         }
         let Some((owner, repo)) = &self.github else {
             return Err("git is needed to download a repository that is not on GitHub".to_owned());

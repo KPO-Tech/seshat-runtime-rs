@@ -1,4 +1,5 @@
-import type { ReactNode } from 'react'
+import { useContext, type ReactNode } from 'react'
+import { ChartFitContext } from './chartFit'
 import { Expandable } from '../expand/Expandable'
 import { useElementWidth } from './useElementWidth'
 import { useTranslation } from 'react-i18next'
@@ -12,6 +13,8 @@ type Props = {
   ratio?: number
   minHeight?: number
   maxHeight?: number
+  /** The height below which the drawing cannot be read (a bar per line of text): a holder of fixed height then scrolls. */
+  least?: number
   children: (size: { width: number; height: number }) => ReactNode
 }
 
@@ -25,12 +28,14 @@ function Swatch({ item }: { item: LegendItem }) {
   )
 }
 
-function ChartFigure({ title, legend, ratio = 0.5, minHeight = 220, maxHeight = 400, children }: Props) {
+function ChartFigure({ title, legend, ratio = 0.5, minHeight = 220, maxHeight = 400, least = 0, children }: Props) {
   const [ref, width] = useElementWidth<HTMLDivElement>()
-  const height = Math.round(Math.min(maxHeight, Math.max(minHeight, width * ratio)))
+  const fit = useContext(ChartFitContext)
+  const keys = legend && legend.length > 0
+  const height = fit === null ? Math.round(Math.min(maxHeight, Math.max(minHeight, width * ratio))) : Math.max(80, least, fit - (keys ? 22 : 0))
   return (
-    <figure className="m-0 rounded-lg border border-app-border-subtle bg-app-surface p-3">
-      {title && <figcaption className="mb-1.5 text-[13px] font-semibold text-app-text">{title}</figcaption>}
+    <figure className={fit === null ? 'm-0 rounded-lg border border-app-border-subtle bg-app-surface p-3' : 'm-0'}>
+      {title && fit === null && <figcaption className="mb-1.5 text-[13px] font-semibold text-app-text">{title}</figcaption>}
       {legend && legend.length > 0 && (
         <ul className="m-0 mb-1.5 flex list-none flex-wrap gap-x-3.5 gap-y-1 p-0 text-[11.5px] text-app-text-secondary">
           {legend.map((item, index) => (
@@ -52,6 +57,7 @@ function ChartFigure({ title, legend, ratio = 0.5, minHeight = 220, maxHeight = 
 /** The frame of a chart: a title, a legend, and a drawing area that is told its width and gives back an SVG of that size. It can be saved as an image. */
 export function ChartShell(props: Props) {
   const { t } = useTranslation('chat')
+  if (useContext(ChartFitContext) !== null) return <ChartFigure {...props} />
   return (
     <Expandable label={props.title ?? t('chat.richblocks.view.charts.chartShell.chart')} mode="download" className="my-3">
       <ChartFigure {...props} />

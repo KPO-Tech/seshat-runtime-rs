@@ -166,6 +166,7 @@ pub fn router(host: Arc<Host>, config: ServeConfig) -> Router {
         .route("/sessions/{id}/compact", post(compact))
         .route("/permissions/{id}", post(permission))
         .route("/prompts/{id}", post(prompt_answer))
+        .merge(crate::analytics::routes())
         .merge(crate::settings::routes())
         .merge(crate::files::routes())
         .merge(crate::skills::routes())

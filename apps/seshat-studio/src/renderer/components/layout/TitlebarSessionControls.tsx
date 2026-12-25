@@ -1,11 +1,13 @@
 import { useEffect, useRef, useState } from 'react'
-import { Computer, FileText, Github, Globe, Shield, Terminal } from '@icon-park/react'
+import { ChartHistogram, Computer, FileText, Github, Globe, Shield, Terminal } from '@icon-park/react'
 import { api } from '@renderer/api/client'
 import { IconButton } from '@renderer/components/ui/IconButton'
 import { SelectorMenu, type SelectorOption } from '@renderer/components/ui/SelectorPill'
 import { useSessionPanelToggles } from '@renderer/hooks/useSessionPanelToggles'
 import { useUIStore, type UIPermissionMode } from '@renderer/stores/ui'
 import { useDialogsStore } from '@renderer/stores/dialogs'
+import { useSessionStore } from '@renderer/stores/session'
+import { isAnalysis } from '@renderer/lib/analyticsHome'
 import { useTranslation } from 'react-i18next'
 
 // "auto" (Smart) asks about what its rules cannot place; "bypass" (Autonomous) works without asking all the time but still asks, each
@@ -38,8 +40,10 @@ export function TitlebarSessionControls({ conversationId, variant = 'chat' }: { 
   const setPermissionMode = useUIStore((s) => s.setPermissionMode)
   const fullAccessEnabled = useUIStore((s) => s.fullAccessEnabled)
   const setFullAccessEnabled = useUIStore((s) => s.setFullAccessEnabled)
-  const { computerOpen, filesOpen, browserOpen, terminalOpen, githubOpen, toggleComputer, toggleFiles, toggleBrowser, toggleTerminal, toggleGitHub } =
+  const { computerOpen, filesOpen, browserOpen, terminalOpen, githubOpen, toggleComputer, toggleFiles, toggleBrowser, toggleTerminal, toggleGitHub, dashboardOpen, toggleDashboard } =
     useSessionPanelToggles(conversationId ?? undefined)
+  const analysis = useSessionStore((s) => s.sessions.some((session) => session.id === conversationId && isAnalysis(session) && !!session.projectPath))
+  const { t: tChat } = useTranslation('chat')
   const [permissionOpen, setPermissionOpen] = useState(false)
   const rootRef = useRef<HTMLDivElement>(null)
 
@@ -84,6 +88,7 @@ export function TitlebarSessionControls({ conversationId, variant = 'chat' }: { 
     <div className="flex items-center gap-0.5" ref={rootRef}>
       {conversationId && (
         <>
+          {variant === 'chat' && analysis && <IconButton icon={<ChartHistogram size={14} />} variant="ghost" size={26} title={tChat('chat.analytics.dashboardName')} active={dashboardOpen} onClick={toggleDashboard} />}
           {variant === 'chat' && <IconButton icon={<Computer size={14} />} variant="ghost" size={26} title={t('layout.titlebarSessionControls.session')} active={computerOpen} onClick={toggleComputer} />}
           {variant === 'chat' && <IconButton icon={<FileText size={14} />} variant="ghost" size={26} title={t('layout.titlebarSessionControls.files')} active={filesOpen} onClick={toggleFiles} />}
           <IconButton icon={<Globe size={14} />} variant="ghost" size={26} title={t('layout.titlebarSessionControls.browser')} active={browserOpen} onClick={toggleBrowser} />

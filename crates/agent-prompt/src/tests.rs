@@ -58,7 +58,7 @@ fn tools(names: &[&str]) -> BTreeSet<String> {
 #[test]
 fn every_text_renders_for_every_mode_with_all_the_tools_and_with_none() {
     for tool_set in [ALL_TOOLS, &[][..]] {
-        for profile in [Profile::Code, Profile::Chat] {
+        for profile in [Profile::Code, Profile::Chat, Profile::Analyst] {
             for surface in [Surface::Terminal, Surface::Window] {
                 for stage in [
                     Stage::Default,
@@ -932,4 +932,81 @@ fn the_chat_is_told_what_a_project_is_for_and_its_plans_are_shorter() {
     let size = |text: &str| text[text.find("# Plans and tasks").unwrap()..].len();
     assert!(size(&chat) < size(&code), "the chat's plans and delegation are shorter");
     assert!(chat.contains("# Delegation") && chat.contains("`submit_plan`"));
+}
+
+const ANALYST_TOOLS: &[&str] = &[
+    "mcp__analytics__describe",
+    "mcp__analytics__query",
+    "mcp__analytics__sample",
+    "mcp__analytics__run_python",
+    "mcp__analytics__chart",
+    "mcp__analytics__dashboard",
+    "mcp__analytics__remember",
+    "ask_user_question",
+    "skill",
+];
+
+fn analyst(tool_set: &[&str]) -> String {
+    let mut input = input(tool_set);
+    input.profile = Profile::Analyst;
+    build(&input).unwrap().system()
+}
+
+#[test]
+fn the_analyst_profile_is_a_data_analyst_with_its_own_contract() {
+    let text = analyst(ANALYST_TOOLS);
+    assert!(text.contains("You are Seshat, a data analyst"));
+    assert!(text.contains("# How an analysis goes"));
+    assert!(text.contains("# Verifying your work"));
+    assert!(text.contains("denominator"));
+    assert!(text.contains("# People in the data"));
+    for tool in [
+        "`describe`",
+        "`query`",
+        "`sample`",
+        "`run_python`",
+        "`chart`",
+        "`remember`",
+        "`ask_user_question`",
+    ] {
+        assert!(text.contains(tool), "the situations table names {tool}");
+    }
+    assert!(!text.contains("<!--") && !text.contains("{{"));
+}
+
+#[test]
+fn the_analyst_prompt_names_only_the_tools_it_has() {
+    let few = analyst(&["mcp__analytics__describe", "mcp__analytics__query"]);
+    assert!(few.contains("`describe`") && few.contains("`query`"));
+    for absent in [
+        "`run_python`",
+        "`chart`",
+        "`sample`",
+        "`remember`",
+        "`web_search`",
+        "`bash`",
+    ] {
+        assert!(
+            !few.contains(absent),
+            "{absent} is not in the list, so the prompt does not offer it"
+        );
+    }
+    let none = analyst(&[]);
+    assert!(!none.contains("# What the data engine gives you"));
+    assert!(!none.contains("never compute a figure in your head"));
+}
+
+#[test]
+fn the_other_profiles_do_not_carry_the_analysts_texts() {
+    for profile in [Profile::Code, Profile::Chat] {
+        let mut input = input(ANALYST_TOOLS);
+        input.profile = profile;
+        let text = build(&input).unwrap().system();
+        assert!(!text.contains("# How an analysis goes") && !text.contains("data analyst"));
+    }
+}
+
+#[test]
+fn the_analyst_stable_prefix_is_a_pure_function_of_its_inputs() {
+    assert_eq!(analyst(ANALYST_TOOLS), analyst(ANALYST_TOOLS));
 }

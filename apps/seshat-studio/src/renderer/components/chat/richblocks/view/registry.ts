@@ -13,6 +13,7 @@ import { varsComponents } from './components/vars'
 import { layoutComponents } from './components/layout'
 import { plotComponents } from './components/plot'
 import { statsComponents } from './components/stats'
+import { statChartComponents } from './components/statcharts'
 import { textComponents } from './components/text'
 import type { ComponentProps } from './NodeView'
 
@@ -25,6 +26,7 @@ export const REGISTRY: Record<string, ComponentType<ComponentProps>> = {
   ...chartComponents,
   ...plotComponents,
   ...statsComponents,
+  ...statChartComponents,
   ...interactionComponents,
   ...varsComponents,
   ...quizComponents,

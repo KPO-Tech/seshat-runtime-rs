@@ -19,6 +19,8 @@ import { pickDefaultChoiceWhenSettled } from '@renderer/lib/defaultModel'
 import { HomeHeader, HomeStarts, HomeWaves } from './HomeStage'
 import './Home.css'
 import { useTranslation } from 'react-i18next'
+import { native } from '@renderer/native'
+import { edition } from '@renderer/lib/edition'
 
 type ModelChoice = {
   id: string
@@ -61,10 +63,17 @@ type NewChatProps = {
   /** Buttons under the input that fill it with a first request. */
   suggestions?: NewChatSuggestion[]
   autoFocus?: boolean
-  }
+  /** What the host keeps with the session to say where it began (the Analytics place passes "analytics"). */
+  source?: string
+  /** The start page only: what stands in place of the logo and the question, and of the ways to begin under the input. */
+  heading?: ReactNode
+  below?: ReactNode | ((fill: (prompt: string) => void) => ReactNode)
+  /** Given by a page that shows the conversation itself: it is told of it, and the app does not leave the page. */
+  onStarted?: (sessionId: string) => void
+}
 
 /** The start of a conversation: the input with its model, attachments and folder, which creates the conversation and opens it. */
-export function NewChat({ fixedProjectPath, variant = 'home', placeholder: givenPlaceholder, suggestions, autoFocus }: NewChatProps) {
+export function NewChat({ fixedProjectPath, variant = 'home', placeholder: givenPlaceholder, suggestions, autoFocus, source, heading, below, onStarted }: NewChatProps) {
   const { t } = useTranslation('shell')
   const placeholder = givenPlaceholder ?? t('pages.home.askAnything')
   const navigate = useNavigate()
@@ -248,6 +257,7 @@ export function NewChat({ fixedProjectPath, variant = 'home', placeholder: given
       provider_setting_id: sendProvider.id,
       model_id: sendModelId,
       permission_mode: permissionMode,
+      ...(source ? { source } : {}),
     })
     setPendingSessionId(response.session_id)
     return response.session_id
@@ -412,13 +422,15 @@ export function NewChat({ fixedProjectPath, variant = 'home', placeholder: given
         draftFileIds: fileIds.length > 0 ? fileIds : undefined,
         draftAttachments: sentAttachments.length > 0 ? sentAttachments : undefined,
         projectPath: projectPath || undefined,
+        source,
       })
       setInputValue('')
       setProjectPath(fixedProjectPath ?? '')
       setAttachments([])
       setAttachmentError(null)
       setPendingSessionId(null)
-      navigate(`/conversation/${sessionId}`)
+      if (onStarted) onStarted(sessionId)
+      else navigate(`/conversation/${sessionId}`)
     } catch (error) {
       setErrorMessage(
         error instanceof ApiError ? error.message : 'Unable to create the conversation.'
@@ -511,8 +523,20 @@ export function NewChat({ fixedProjectPath, variant = 'home', placeholder: given
   // The start page (14.17c): the question, the input in the middle of the page, a few ways to begin under it, and faint
   // lines of the accent low in the background.
   if (variant === 'home') {
-    const pick = (prompt: string) => {
-      setInputValue(prompt)
+    const pick = async (prompt: string, id: string) => {
+      // Seshat Analytics: the data start asks for the folder first, so it is bound to the conversation and the agent
+      // needs no permission to reach it (phase 32).
+      if (edition.id === 'analytics' && id === 'data' && !fixedProjectPath) {
+        const result = await native?.dialog?.openDirectory?.()
+        if (result && !result.canceled && result.filePaths?.length) {
+          setProjectPath(result.filePaths[0])
+          setInputValue(t('pages.home.analyzeFolderPrompt'))
+        } else {
+          setInputValue(prompt)
+        }
+      } else {
+        setInputValue(prompt)
+      }
       // The input is what the person fills in next.
       window.setTimeout(() => document.querySelector<HTMLTextAreaElement>('.home-composer textarea')?.focus(), 0)
     }
@@ -520,9 +544,9 @@ export function NewChat({ fixedProjectPath, variant = 'home', placeholder: given
       <div className="home-hero">
         <HomeWaves />
         <div className="home-hero-inner">
-          <HomeHeader />
+          {heading ?? <HomeHeader />}
           <div className="home-composer">{composer}</div>
-          <HomeStarts onPick={pick} />
+          {typeof below === 'function' ? below((prompt) => void pick(prompt, 'fill')) : (below ?? <HomeStarts onPick={pick} />)}
         </div>
       </div>
     )

@@ -1,4 +1,5 @@
 import { useTranslation } from 'react-i18next'
+import { edition } from '@renderer/lib/edition'
 type Props = {
   modelConnected: boolean
 }
@@ -7,7 +8,7 @@ type Props = {
 export function SetupRecap({ modelConnected }: Props) {
   const { t } = useTranslation('shell')
   if (modelConnected) return null
-  const next = ['Connect a model in Config, under Providers, so Seshat Studio can answer.']
+  const next = ['Connect a model in Config, under Providers, so ' + edition.name + ' can answer.']
 
   return (
     <section className="w-full rounded-2xl border border-[var(--border-soft)] bg-[var(--surface-panel)] px-5 py-4" aria-label={t('setup.setupRecap.whatIsLeftToDo')}>

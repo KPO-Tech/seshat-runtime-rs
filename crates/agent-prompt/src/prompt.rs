@@ -16,6 +16,8 @@ pub enum Profile {
     Code,
     /// The general assistant: thinking, research, writing, documents.
     Chat,
+    /// The data analyst: questions about the tables of a project, answered through the analysis engine (phase 33).
+    Analyst,
 }
 
 /// Where the answer is shown, which decides how it is formatted.
@@ -147,6 +149,9 @@ const SITUATIONS_CHAT: (&str, &str) = text!("situations_chat");
 const ENDING: (&str, &str) = text!("ending");
 const VERIFYING: (&str, &str) = text!("verifying");
 const VERIFYING_CHAT: (&str, &str) = text!("verifying_chat");
+const VERIFYING_ANALYST: (&str, &str) = text!("verifying_analyst");
+const SITUATIONS_ANALYST: (&str, &str) = text!("situations_analyst");
+const ANALYSIS: (&str, &str) = text!("analysis");
 const ASKING: (&str, &str) = text!("asking");
 const PLANS: (&str, &str) = text!("plans");
 const PLANS_CHAT: (&str, &str) = text!("plans_chat");
@@ -165,6 +170,7 @@ fn role(profile: Profile) -> (&'static str, &'static str) {
     match profile {
         Profile::Code => text!("role_code"),
         Profile::Chat => text!("role_chat"),
+        Profile::Analyst => text!("role_analyst"),
     }
 }
 
@@ -173,6 +179,7 @@ fn verifying(profile: Profile) -> (&'static str, &'static str) {
     match profile {
         Profile::Code => VERIFYING,
         Profile::Chat => VERIFYING_CHAT,
+        Profile::Analyst => VERIFYING_ANALYST,
     }
 }
 
@@ -181,6 +188,7 @@ fn situations(profile: Profile) -> (&'static str, &'static str) {
     match profile {
         Profile::Code => SITUATIONS,
         Profile::Chat => SITUATIONS_CHAT,
+        Profile::Analyst => SITUATIONS_ANALYST,
     }
 }
 
@@ -188,14 +196,14 @@ fn situations(profile: Profile) -> (&'static str, &'static str) {
 fn plans(profile: Profile) -> (&'static str, &'static str) {
     match profile {
         Profile::Code => PLANS,
-        Profile::Chat => PLANS_CHAT,
+        Profile::Chat | Profile::Analyst => PLANS_CHAT,
     }
 }
 
 fn delegation(profile: Profile) -> (&'static str, &'static str) {
     match profile {
         Profile::Code => DELEGATION,
-        Profile::Chat => DELEGATION_CHAT,
+        Profile::Chat | Profile::Analyst => DELEGATION_CHAT,
     }
 }
 
@@ -239,10 +247,13 @@ pub fn build(input: &PromptInput) -> Result<Prompt> {
     let stable = if let Some(custom) = &input.custom_system_prompt {
         custom.trim().to_owned()
     } else {
+        // The analyst's contract (how an analysis goes) comes right after its situations table.
+        let analysis = (input.profile == Profile::Analyst).then_some(ANALYSIS);
         let sections = [
             role(input.profile),
             PRINCIPLES,
             situations(input.profile),
+            analysis.unwrap_or(("", "")),
             ENDING,
             verifying(input.profile),
             ASKING,

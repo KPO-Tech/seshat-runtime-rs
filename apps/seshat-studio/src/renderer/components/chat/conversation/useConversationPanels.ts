@@ -3,7 +3,8 @@ import type { PlanDocument } from '@renderer/api/types'
 import type { AgentState } from '@renderer/stores/session'
 import type { RightPanelPayload } from '@renderer/stores/ui'
 import { isFileTool } from '@renderer/components/chat/tools/toolDisplay'
-import { htmlArtifactPanel, presentedPages } from '@renderer/lib/htmlArtifact'
+import { announcedLocalPages, htmlArtifactPanel, presentedPages } from '@renderer/lib/htmlArtifact'
+import { openInAppBrowser } from '@renderer/lib/openInAppBrowser'
 import { useTranslation } from 'react-i18next'
 import { useStreamingTools } from '@renderer/components/chat/state/useStreamingTools'
 import { native } from '@renderer/native'
@@ -126,6 +127,17 @@ export function useConversationPanels({
       void native?.browser?.openUrl(target, 'builtin', sessionId).catch(() => undefined)
     }
   }, [agentState.activeTool, sessionId, streaming])
+
+  // A page a skill's command announced for the person to answer in (PPT Master's design confirmation) opens in the app's browser, once per
+  // call and only for the turn being streamed: the agent waits for the answer there, and nothing else would show the person where.
+  useEffect(() => {
+    if (!sessionId) return
+    const fresh = announcedLocalPages(streaming).filter((item) => !openedPagesRef.current.has(item.toolId))
+    const page = fresh.at(-1)
+    if (!page) return
+    for (const item of fresh) openedPagesRef.current.add(item.toolId)
+    openInAppBrowser(page.url, sessionId)
+  }, [sessionId, streaming])
 
   // A web page the agent presents (present_artifact) opens live in the Artifact panel the moment the call finishes, once per call: only
   // calls of the turn being streamed, so reopening a conversation does not reopen the pages it showed.
