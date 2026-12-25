@@ -442,6 +442,10 @@ export const useUIStore = create<UIState>()(
           const id = buildRightPanelId(panel)
           // The person is reading GitHub: what the agent does opens nothing over it.
           if (fromAgent && panel.kind !== 'github' && s.rightColumns.some(isWorkspaceColumn)) return s
+          // With room for one column, the session's panel would take the place of the page the agent is browsing, which
+          // only the browser shows live: a turn often makes its task list as it starts browsing.
+          if (fromAgent && panel.kind === 'computer' && rightPanelColumnLimit(s.windowWidth) === 1
+            && s.rightColumns.some((c) => c.panels.some((p) => p.kind === 'browser'))) return s
 
           // Auto-opened Computer panel tracks "the conversation you're
           // currently viewing" - without this, navigating between

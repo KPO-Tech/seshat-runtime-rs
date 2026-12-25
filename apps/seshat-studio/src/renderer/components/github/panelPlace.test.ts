@@ -45,6 +45,27 @@ describe('the GitHub panel', () => {
   })
 })
 
+describe('the page the agent is browsing', () => {
+  const at = (windowWidth: number) => useUIStore.setState({ rightColumns: [], maximizedPanelId: null, windowWidth, sidebarCollapsed: false })
+
+  it("keeps its place when the turn's task list would open the session's panel over it", () => {
+    at(1536)
+    open({ kind: 'browser', title: 'Browser', sessionId: 's', fromAgent: true })
+    open({ kind: 'computer', title: 'Session', sessionId: 's', fromAgent: true })
+    expect(kinds()).toEqual(['browser'])
+    // The person still opens what they ask for.
+    open({ kind: 'computer', title: 'Session', sessionId: 's' })
+    expect(kinds()).toEqual(['computer'])
+  })
+
+  it('takes the place of a session panel opened before it', () => {
+    at(1536)
+    open({ kind: 'computer', title: 'Session', sessionId: 's', fromAgent: true })
+    open({ kind: 'browser', title: 'Browser', sessionId: 's', fromAgent: true })
+    expect(kinds()).toEqual(['browser'])
+  })
+})
+
 function keys(words: object, under = ''): string[] {
   return Object.entries(words).flatMap(([key, value]) => (typeof value === 'string' ? [under + key] : keys(value as object, `${under}${key}.`)))
 }

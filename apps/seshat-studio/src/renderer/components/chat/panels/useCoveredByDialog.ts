@@ -1,7 +1,7 @@
 import { useEffect, useState, type RefObject } from 'react'
 import { useOverlayStore } from '@renderer/stores/overlay'
 
-const DIALOG_SELECTOR = '[role="dialog"], [aria-modal="true"]'
+const DIALOG_SELECTOR = '[role="dialog"], [aria-modal="true"], [role="menu"], [role="listbox"]'
 
 type Box = { left: number; top: number; right: number; bottom: number; width: number; height: number }
 
@@ -27,8 +27,8 @@ function dialogOver(area: Element | null): boolean {
 
 /**
  * Whether a dialog is drawn over the browser panel's view, which is in `area`. The view is native and drawn above the whole
- * interface: a dialog, a search or the notifications under it would be hidden, so the panel takes its view off while one
- * covers it. Every dialog of the app carries role="dialog" (and aria-modal when it shades the window), which is watched in
+ * interface: a dialog, a menu, a search or the notifications under it would be hidden, so the panel takes its view off while
+ * one covers it. A menu or a list counts only where it is drawn over the view. Every dialog of the app carries role="dialog" (and aria-modal when it shades the window), which is watched in
  * the page, and the modals that report themselves (overlay store) count too.
  */
 export function useCoveredByDialog(area: RefObject<Element | null>): boolean {

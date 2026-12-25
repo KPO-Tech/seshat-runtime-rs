@@ -137,6 +137,8 @@ export function SelectorMenu({
 
   return (
     <div
+      // Said to be a menu: the Browser panel takes its native view off while one is drawn over it.
+      role="menu"
       className={cx(
         SELECTOR_MENU_CLASS,
         grouped ? SELECTOR_MENU_GROUPED_HEIGHT : SELECTOR_MENU_HEIGHT,
