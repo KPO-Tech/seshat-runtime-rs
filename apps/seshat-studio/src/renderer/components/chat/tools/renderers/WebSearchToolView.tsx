@@ -7,7 +7,7 @@ import { openInAppBrowser, shouldOpenInAppBrowser } from '@renderer/lib/openInAp
 import { SiteIcon } from '@renderer/components/sources/SiteIcon'
 import { useTranslation } from 'react-i18next'
 
-const LINKS_CSS = '[scrollbar-width:thin] [scrollbar-color:var(--border-soft)_transparent] [&::-webkit-scrollbar]:w-1 [&::-webkit-scrollbar-track]:bg-transparent [&::-webkit-scrollbar-thumb]:rounded [&::-webkit-scrollbar-thumb]:bg-app-border-subtle flex flex-col overflow-y-auto'
+const LINKS_CSS = ' flex flex-col overflow-y-auto'
 const LINKS_CSS_CAPPED = `${LINKS_CSS} max-h-[220px]`
 const LINK_ITEM_CSS = 'flex items-center gap-2.5 border-0 border-b border-app-border-subtle px-2.5 py-2 no-underline transition-colors duration-150 last:border-b-0 hover:bg-[color-mix(in_srgb,var(--accent-primary)_7%,transparent)]'
 

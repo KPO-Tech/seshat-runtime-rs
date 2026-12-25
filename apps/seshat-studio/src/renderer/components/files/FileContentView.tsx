@@ -5,9 +5,8 @@ import { CopyButton } from '@renderer/components/ui/CopyButton'
 import { CodeBox } from '@renderer/components/chat/tools/common'
 import { WordWrapIcon } from '@renderer/components/ui/WordWrapIcon'
 import { languageForPath } from '@renderer/components/chat/tools/helpers'
-import { DocxPreviewPanel } from '@renderer/components/chat/panels/DocxPreviewPanel'
 import { PDFViewerPanel } from '@renderer/components/chat/panels/PDFViewerPanel'
-import { PptxPreviewPanel } from '@renderer/components/chat/panels/PptxPreviewPanel'
+import { DocumentPreview } from '@renderer/components/chat/panels/DocumentPreview'
 import { XlsxPreviewPanel } from '@renderer/components/chat/panels/XlsxPreviewPanel'
 import { MarkdownView } from '@renderer/components/ui/MarkdownView'
 import { parseNotebook, type Notebook } from '@renderer/lib/notebook'
@@ -180,8 +179,7 @@ export function FileContentView({ path, relativePath, readText, readData, onOpen
       // The chat's own viewers, handed this file's bytes: the same pages the chat draws a document on.
       const load = () => readData(path)
       if (viewer === 'pdf') return <PDFViewerPanel key={path} load={load} filename={name} />
-      if (viewer === 'docx') return <DocxPreviewPanel key={path} load={load} filename={name} />
-      if (viewer === 'pptx') return <PptxPreviewPanel key={path} load={load} filename={name} />
+      if (viewer === 'docx' || viewer === 'pptx') return <DocumentPreview key={path} source={`${path}:${version}`} viewer={viewer} load={load} filename={name} />
       return <XlsxPreviewPanel key={path} load={load} filename={name} />
     }
     if (loaded.state === 'none') return notDrawn()

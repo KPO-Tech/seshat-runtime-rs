@@ -1,22 +1,13 @@
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback } from 'react'
 import { useTranslation } from 'react-i18next'
 import { api } from '@renderer/api/client'
 import { gitFolder } from '@renderer/lib/gitFolder'
 import { absoluteDocumentPath, type DocumentViewer } from '@renderer/lib/htmlArtifact'
 import { useSessionStore } from '@renderer/stores/session'
 import { native } from '@renderer/native'
-import { DocxPreviewPanel } from './DocxPreviewPanel'
-import { PDFViewerPanel } from './PDFViewerPanel'
-import { PptxPreviewPanel } from './PptxPreviewPanel'
-import { XlsxPreviewPanel } from './XlsxPreviewPanel'
+import { PreviewBody, useFaithfulPreview } from './DocumentPreview'
 
 type Props = { sessionId: string; path: string; filename: string; viewer: DocumentViewer }
-
-type Preview =
-  | { state: 'loading' }
-  | { state: 'pdf'; dataUrl: string }
-  // The page's own drawing of the format: all there is when the machine has no LibreOffice (or for a workbook).
-  | { state: 'own'; approximate: false | 'no-libreoffice' | 'failed' }
 
 /**
  * A document the agent made, shown faithfully: Word and PowerPoint files go through LibreOffice to a PDF (the shell does it, see
@@ -26,50 +17,13 @@ type Preview =
 export function ArtifactDocumentPanel({ sessionId, path, filename, viewer }: Props) {
   const { t } = useTranslation('chat')
   const folder = useSessionStore((s) => gitFolder(s.sessions.find((item) => item.id === sessionId)))
-  const [preview, setPreview] = useState<Preview>({ state: 'loading' })
   const url = `/sessions/${sessionId}/artifact?path=${encodeURIComponent(path)}`
   const load = useCallback(() => api.getFileDataURL(url), [url])
-
-  useEffect(() => {
-    let cancelled = false
-    setPreview({ state: 'loading' })
-    const convert = native?.convertToPdf
-    if (viewer === 'pdf' || viewer === 'xlsx' || !convert) {
-      setPreview({ state: 'own', approximate: false })
-      return
-    }
-    load()
-      .then((dataUrl) => convert(dataUrl, viewer))
-      .then((answer) => {
-        if (cancelled) return
-        setPreview(answer.ok ? { state: 'pdf', dataUrl: answer.dataUrl } : { state: 'own', approximate: answer.reason === 'no-libreoffice' ? 'no-libreoffice' : 'failed' })
-      })
-      .catch(() => {
-        if (!cancelled) setPreview({ state: 'own', approximate: 'failed' })
-      })
-    return () => {
-      cancelled = true
-    }
-  }, [load, viewer])
+  const preview = useFaithfulPreview(url, viewer, load)
 
   const openInOwnApp = () => {
     const target = absoluteDocumentPath(path, folder)
     if (target) void native?.openLocalPath(target).catch(() => undefined)
-  }
-
-  let body
-  if (preview.state === 'loading') {
-    body = <div className="flex h-full items-center justify-center p-8 text-[13px] text-app-text-muted">{t('chat.panels.documentPreview.preparing')}</div>
-  } else if (preview.state === 'pdf') {
-    body = <PDFViewerPanel key={url} load={() => Promise.resolve(preview.dataUrl)} filename={filename} />
-  } else if (viewer === 'pdf') {
-    body = <PDFViewerPanel key={url} load={load} filename={filename} />
-  } else if (viewer === 'docx') {
-    body = <DocxPreviewPanel key={url} load={load} filename={filename} />
-  } else if (viewer === 'pptx') {
-    body = <PptxPreviewPanel key={url} load={load} filename={filename} />
-  } else {
-    body = <XlsxPreviewPanel key={url} load={load} filename={filename} />
   }
 
   return (
@@ -88,7 +42,9 @@ export function ArtifactDocumentPanel({ sessionId, path, filename, viewer }: Pro
           </button>
         )}
       </div>
-      <div className="min-h-0 flex-1 overflow-hidden">{body}</div>
+      <div className="min-h-0 flex-1 overflow-hidden">
+        <PreviewBody preview={preview} source={url} viewer={viewer} load={load} filename={filename} />
+      </div>
     </div>
   )
 }

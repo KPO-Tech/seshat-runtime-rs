@@ -13,7 +13,7 @@ function cx(...classes: Array<string | false | null | undefined>) {
 }
 
 const MONO = "font-['JetBrains_Mono','Fira_Code',monospace] text-[11.5px] font-normal leading-[1.55]"
-const SCROLL = 'overflow-auto [scrollbar-width:thin] [scrollbar-color:var(--border-soft)_transparent]'
+const SCROLL = 'overflow-auto'
 const COPY = 'inline-flex size-5 shrink-0 cursor-pointer items-center justify-center rounded border-0 bg-transparent p-0 text-app-text-muted opacity-0 transition-[opacity,color,background] duration-[120ms] group-hover:opacity-100 focus-visible:opacity-100 hover:bg-[var(--surface-hover)] hover:text-app-text'
 
 type Tone = 'good' | 'bad' | 'warning' | 'quiet'

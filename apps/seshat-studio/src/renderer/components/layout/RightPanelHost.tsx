@@ -16,7 +16,7 @@ import { PDFViewerPanel } from '@renderer/components/chat/panels/PDFViewerPanel'
 import { ArtifactPreviewPanel } from '@renderer/components/chat/panels/ArtifactPreviewPanel'
 import { DocxPreviewPanel } from '@renderer/components/chat/panels/DocxPreviewPanel'
 import { XlsxPreviewPanel } from '@renderer/components/chat/panels/XlsxPreviewPanel'
-import { PptxPreviewPanel } from '@renderer/components/chat/panels/PptxPreviewPanel'
+import { LibraryDocument } from '@renderer/components/chat/panels/LibraryDocument'
 import { MarkedNote, textLines } from '@renderer/components/chat/panels/MarkedNote'
 import { BrowserPanel } from '@renderer/components/chat/panels/BrowserPanel'
 import { GitHubPanel } from '@renderer/components/github/GitHubPanel'
@@ -390,7 +390,12 @@ function renderPanelBody(panel: RightPanelInstance) {
       )
     case 'docx':
       return panel.documentFileId ? (
-        <DocxPreviewPanel fileId={panel.documentFileId} filename={panel.title} highlight={panel.documentHighlight} />
+        // A marked passage of a Word file is found in the page's own drawing, which keeps its paragraphs.
+        panel.documentHighlight ? (
+          <DocxPreviewPanel fileId={panel.documentFileId} filename={panel.title} highlight={panel.documentHighlight} />
+        ) : (
+          <LibraryDocument fileId={panel.documentFileId} viewer="docx" filename={panel.title} />
+        )
       ) : (
         <EmptyState title={i18n.t('shell:layout.rightPanelHost.empty.docx.title')} description={i18n.t('shell:layout.rightPanelHost.empty.docx.description')} />
       )
@@ -402,7 +407,7 @@ function renderPanelBody(panel: RightPanelInstance) {
       )
     case 'pptx':
       return panel.documentFileId ? (
-        <PptxPreviewPanel fileId={panel.documentFileId} filename={panel.title} initialSlide={panel.documentPage} highlight={panel.documentHighlight} />
+        <LibraryDocument fileId={panel.documentFileId} viewer="pptx" filename={panel.title} initialPage={panel.documentPage} highlight={panel.documentHighlight} />
       ) : (
         <EmptyState title={i18n.t('shell:layout.rightPanelHost.empty.pptx.title')} description={i18n.t('shell:layout.rightPanelHost.empty.pptx.description')} />
       )

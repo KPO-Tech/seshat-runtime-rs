@@ -147,7 +147,7 @@ export const SubagentPanel = memo(function SubagentPanel({ sessionId, toolUseId 
 
       </div>
 
-      <div className="flex min-h-0 flex-1 flex-col gap-2 overflow-y-auto p-2.5 [scrollbar-width:thin] [&::-webkit-scrollbar-thumb]:rounded-[3px] [&::-webkit-scrollbar-thumb]:bg-app-border-subtle [&::-webkit-scrollbar]:w-1">
+      <div className="flex min-h-0 flex-1 flex-col gap-2 overflow-y-auto overflow-x-hidden p-2.5 [overflow-wrap:anywhere]">
         {kept.length > 0
           ? kept.map((message, index) => (
               <MessageItem

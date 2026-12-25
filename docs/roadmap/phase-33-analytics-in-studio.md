@@ -153,6 +153,10 @@ time (`AGENTS.md`); the owner confirms each step's design before code.
   names that read as identifiers are spelled out and the agent is told to name columns in the person's language; the
   histogram's count follows the language; a key figure has its thousands apart. Coded 2026-12-24, seen in the window.
 
+- [x] **33.18 Documents drawn faithfully everywhere, and quiet scrollbars** (asked 2026-12-25, seen on a deck of 12 slides).
+  The Files tab, the files panel of a chat and attachments drew PowerPoint and Word with the page's own approximate drawing:
+  text overlapped. They now go through LibreOffice like the documents of a chat card (`DocumentPreview`). Panels that set
+  `scrollbar-width: thin` showed the system's grey scrollbar; they use the app's thin one, seen only under the pointer.
 - [ ] **33.4 The Data page**: tables, import, preview, columns (type, missing, meaning, mask), data memory, quality profile, visibility level.
 - [ ] **33.5 The visibility levels and the data permission card**: open / on request, the card, "always allow in this project", the cloud notice.
 - [ ] **33.6 The Reports editor**: document with embedded charts and tables linked to results; export through the skills.

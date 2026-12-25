@@ -10,8 +10,6 @@ function cx(...classes: Array<string | false | null | undefined>) {
 
 // Thin, near-invisible scrollbar shared by every code/prose box here -
 // visible on scroll instead of the browser's default bulky bar.
-const SCROLL_THIN = '[scrollbar-width:thin] [scrollbar-color:var(--border-soft)_transparent] [&::-webkit-scrollbar]:w-1 [&::-webkit-scrollbar]:h-1 [&::-webkit-scrollbar-track]:bg-transparent [&::-webkit-scrollbar-thumb]:bg-app-border-subtle [&::-webkit-scrollbar-thumb]:rounded-[3px]'
-
 const COPY_BUTTON_CSS = 'absolute right-1.5 top-1.5 flex items-center rounded-[5px] border border-app-border-subtle bg-[rgba(255,255,255,0.07)] px-[5px] py-[3px] text-app-text-muted opacity-0 transition-opacity duration-150 group-hover:opacity-100 hover:bg-[var(--surface-hover)] hover:text-app-text'
 
 // Text pieces used inside a <HeaderCard header={…}> strip. Exported as
@@ -25,7 +23,7 @@ export const HCARD_HEADER_STAT_CSS = 'ml-auto shrink-0 pl-2 text-[10px] font-med
 // Shared by GlobToolView and ListDirectoryToolView - both always render
 // their file list nested inside a HeaderCard, so no border/background of
 // its own (that's the card's).
-export const FILE_LIST_CSS = 'flex max-h-[260px] flex-col gap-0.5 overflow-y-auto overflow-x-hidden [scrollbar-width:thin]'
+export const FILE_LIST_CSS = 'flex max-h-[260px] flex-col gap-0.5 overflow-y-auto overflow-x-hidden'
 export const FILE_ITEM_CSS = 'shrink-0 truncate rounded-[5px] px-2 py-[3px] font-[\'JetBrains_Mono\',\'Fira_Code\',monospace] text-[12px] leading-[1.5] text-app-text-secondary transition-colors duration-100 hover:bg-[rgba(255,255,255,0.04)]'
 export const FILEPATH_CSS = 'truncate font-[\'JetBrains_Mono\',\'Fira_Code\',monospace] text-[12px] font-semibold text-app-text'
 
@@ -130,7 +128,6 @@ export function CodeBox({
           style={codeTheme as any}
           customStyle={expanded ? CODE_HIGHLIGHT_STYLE_EXPANDED : CODE_HIGHLIGHT_STYLE}
           codeTagProps={{ style: expanded ? CODE_HIGHLIGHT_CODE_STYLE_EXPANDED : CODE_HIGHLIGHT_CODE_STYLE }}
-          className={SCROLL_THIN}
           showLineNumbers={lineNumbers}
           startingLineNumber={startingLineNumber}
           lineNumberStyle={LINE_NUMBER_STYLE}
@@ -164,7 +161,7 @@ export function ProseBox({ content, copyable, bare, expanded }: { content: strin
     >
       {/* Full-page inside Computer's Screen: no soft cap, there's room and
           its own scroll. Compact inline chat card: capped, same as before. */}
-      <div className={cx(expanded ? 'overflow-y-auto' : 'max-h-[320px] overflow-y-auto', 'whitespace-pre-wrap break-words px-2.5 py-[9px] text-[12px] leading-[1.6] text-app-text-secondary', SCROLL_THIN)}>{content}</div>
+      <div className={cx(expanded ? 'overflow-y-auto' : 'max-h-[320px] overflow-y-auto', 'whitespace-pre-wrap break-words px-2.5 py-[9px] text-[12px] leading-[1.6] text-app-text-secondary')}>{content}</div>
       {/* Note: pre-existing quirk carried over from the CSS version - this
           button has no hover-reveal wired to .tb-prose (only .tb-code had
           it), so it renders permanently at opacity-0. Left unchanged here;
