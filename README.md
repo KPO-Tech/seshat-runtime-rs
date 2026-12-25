@@ -5,21 +5,72 @@
   </picture>
 </p>
 
-# Seshat Runtime (Rust)
+<h3 align="center">Ask your data a question. Get the query, the chart and the dashboard.</h3>
+
+<p align="center">
+  A desktop app for AI agents, with data analysis built in, on a Rust library you can use on its own.<br>
+  Your files are queried on your computer, and you choose the model: hosted, or local.
+</p>
+
+<p align="center">
+  <a href="docs/media/tour.mp4"><img src="docs/media/tour.gif" alt="A question typed in Seshat Analytics, its SQL and chart, then a dashboard being rearranged and presented" width="100%"></a>
+  <br><sub><a href="docs/media/tour.mp4">Watch in full quality (mp4)</a> · the app in French, on synthetic data</sub>
+</p>
+
+## Seshat Analytics
+
+Point it at a folder of CSV, Excel or Parquet files and ask in plain words.
+
+<table>
+  <tr>
+    <td width="50%" valign="top"><img src="docs/media/analytics-home.png" alt="The Analytics home page"><br><b>Start from a question.</b> Pick a project folder, send files, or let it describe the data first.</td>
+    <td width="50%" valign="top"><img src="docs/media/analytics-query.png" alt="A query and its result table in a conversation"><br><b>See how each number was made.</b> Every result comes with its SQL, computed on your computer by DuckDB.</td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><img src="docs/media/dashboard.png" alt="A dashboard with key figures, a line chart and bar charts"><br><b>Build dashboards like slides.</b> Pages, free placement with alignment guides, a Format pane.</td>
+    <td width="50%" valign="top"><img src="docs/media/dashboard-page-2.png" alt="The second page of the dashboard"><br><b>Let the agent compose, then adjust.</b> It works with the same tiles and the same page limits as you.</td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><img src="docs/media/presentation.png" alt="The dashboard in presentation mode"><br><b>Present it.</b> Full screen, straight from the dashboard.</td>
+    <td width="50%" valign="top"><br><b>Write it up.</b> Ask for a Word or PowerPoint report built from the results.</td>
+  </tr>
+</table>
+
+**What leaves your machine.** The files are read and queried locally. The model sees what it needs to answer, and that
+can include rows of a result: with a hosted model, they are sent to that provider. For data that must not leave the
+machine, use a local model. Seshat Analytics is a preview and makes no claim of compliance or anonymisation.
+
+## Seshat Studio
+
+The desktop app around it, over a local host written in Rust:
+
+- **Agents on your files**, with your approval for what changes them.
+- **Your model**: a hosted provider with your own key, a ChatGPT account, or a local engine (Ollama, llama.cpp).
+- **A real browser inside the window**, where you watch the agent work.
+- **Skills, plugins and MCP servers**, and teams of agents and workflows (still moving).
+
+```sh
+make studio-install   # the Node dependencies and Electron
+make studio-dev       # builds the host and opens the window
+```
+
+You need Rust, Node.js, GNU Make and Git. Analytics also needs [uv](https://docs.astral.sh/uv/) when run from the
+sources, and an internet connection at its first start to prepare its Python environment.
+
+> **Preview.** Built and tried on Windows. The Linux and macOS builds are less exercised, there is no published installer
+> yet, and nothing is on crates.io. See the [roadmap](docs/roadmap/README.md) for what is done and what is next.
+
+# The library: Seshat Runtime (Rust)
 
 A Rust library to build AI agents: a single agent, a team of agents, or a graph of steps, with models, tools,
 permissions, sessions and streaming. Small core, optional capabilities behind Cargo features, built one level at a time.
-
-On top of the library sits **`seshat-host`**, the local backend of one user's apps, and **Seshat Studio**, the desktop
-app (the SeshatOS frontend in an Electron window) that runs the host in its own process
+The app runs on it, through **`seshat-host`**, the local backend
 ([ADR 0008](docs/decisions/0008-host-and-rich-apps-on-tauri.md)).
 
-> **Status (2026-12-13):** the library (phases 0 to 11, 13 and 15 of the [roadmap](docs/roadmap/README.md)) is built.
-> It has run real agents against OpenAI-compatible providers, a ChatGPT account and local engines (Ollama, llama.cpp);
-> the Anthropic, Gemini and vLLM adapters are tested against fakes only. The host and Seshat Studio are in use and still
-> in progress, as are teams of agents and isolated environments. There is no packaged release, and nothing is published
-> to crates.io yet. The Go runtime ([seshat-runtime](https://github.com/KPO-Tech/seshat-runtime)) remains the runtime
-> SeshatOS ships until the host covers what the apps need.
+The library (phases 0 to 11, 13 and 15 of the [roadmap](docs/roadmap/README.md)) has run real agents against
+OpenAI-compatible providers, a ChatGPT account and local engines; the Anthropic, Gemini and vLLM adapters are tested
+against fakes only. The Go runtime ([seshat-runtime](https://github.com/KPO-Tech/seshat-runtime)) remains the runtime
+SeshatOS ships until the host covers what the apps need.
 
 ## Use the library
 
