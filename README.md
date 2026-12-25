@@ -40,6 +40,19 @@ Point it at a folder of CSV, Excel or Parquet files and ask in plain words.
 can include rows of a result: with a hosted model, they are sent to that provider. For data that must not leave the
 machine, use a local model. Seshat Analytics is a preview and makes no claim of compliance or anonymisation.
 
+## One agent for everything else
+
+The same window has a general agent that works inside your projects. Ask for a slide deck and it asks you about the
+direction before it builds; ask for a chart and it draws one in the conversation that you can move.
+
+<p align="center">
+  <a href="docs/media/chat.mp4"><img src="docs/media/chat.gif" alt="Slides made by the agent scrolling in the project files, then a chart in the chat whose threshold is moved with a slider" width="100%"></a>
+  <br><sub><a href="docs/media/chat.mp4">Watch the whole session (mp4)</a> · the request, the design choices, 12 slides, an interactive chart</sub>
+</p>
+
+The deck is made with [PPT Master](https://github.com/hugohe3/ppt-master) by Hugo He (MIT licence), a skill that Studio
+installs from its own repository on first start.
+
 ## Seshat Studio
 
 The desktop app around it, over a local host written in Rust:
