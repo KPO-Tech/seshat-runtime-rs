@@ -1043,7 +1043,7 @@
   "agentPage": {
     "turnsCard": "A turn",
     "maxTurns": "Most steps in a turn",
-    "maxTurnsHint": "Each model call is a step. Empty uses the default (100). From {{min}} to {{max}}.",
+    "maxTurnsHint": "Each model call is a step. Empty uses the default (500). From {{min}} to {{max}}.",
     "maxTurnsInvalid": "Enter a whole number, from {{min}} to {{max}}.",
     "maxTurnsDefault": "Default",
     "modelsCard": "Models",

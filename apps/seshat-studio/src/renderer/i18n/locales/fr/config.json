@@ -1043,7 +1043,7 @@
   "agentPage": {
     "turnsCard": "Un tour",
     "maxTurns": "Nombre maximal d'étapes d'un tour",
-    "maxTurnsHint": "Chaque appel au modèle est une étape. Vide : la valeur par défaut (100). De {{min}} à {{max}}.",
+    "maxTurnsHint": "Chaque appel au modèle est une étape. Vide : la valeur par défaut (500). De {{min}} à {{max}}.",
     "maxTurnsInvalid": "Saisissez un nombre entier, de {{min}} à {{max}}.",
     "maxTurnsDefault": "Par défaut",
     "modelsCard": "Modèles",

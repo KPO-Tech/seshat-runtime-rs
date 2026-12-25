@@ -106,8 +106,12 @@ const MAX_SUMMARY_FAILURES: u32 = 3;
 /// What the model is told when the limit on its calls is reached: one last call, with no tools, to answer. Without it a run that
 /// hit the limit ended with nothing said (the acceptance run of phase 18: 298 web searches reworded one after another, then
 /// silence).
-const WRAP_UP: &str = "The limit on model calls for this turn is reached, so no more tools. Answer the person now, in your own words: \
+const WRAP_UP: &str = "[From the host] The limit on model calls for this turn is reached, so no more tools. Answer the person now, in your own words: \
 what you did, what you found (and the sources you actually read), what you could not do and why, and what remains for a next turn.";
+
+/// What the model is told when it is given more calls in the middle of its work (see `Limits::continuations`).
+const CONTINUE_WORK: &str = "[From the host] You have made many model calls in this turn and may go on. Finish what was asked: \
+check what is left, do it without repeating what is done, then answer.";
 
 /// A compaction that leaves the request over the threshold, or at this percent of its size or more, gained nothing worth the loss: it
 /// is not tried again for [`COMPACT_REST_TURNS`] turns.
@@ -342,6 +346,8 @@ pub(crate) struct Run {
     fell_back: bool,
     /// The limit on model calls was reached and the run makes one last call, with no tools, to say what it did.
     wrapping_up: bool,
+    /// How many times the run was given its limit of model calls again.
+    continued: u32,
     /// How many more turns go by before a compaction is tried again (after one that gained almost nothing).
     compact_rest: u32,
     /// Where the calls run: a tool may move it (`enter_worktree`), and the next calls follow.
@@ -461,6 +467,7 @@ impl Run {
             stream_retries: 0,
             fell_back: false,
             wrapping_up: false,
+            continued: 0,
             compact_rest: 0,
             work_dir,
             summary_failures: 0,
@@ -655,7 +662,14 @@ impl Run {
 
     /// Starts the next model call, unless a limit stops the run: hooks, context, writes, then the call.
     async fn next_turn(&mut self) {
-        if let Some(stop) = self.limit_reached() {
+        let mut stop = self.limit_reached();
+        if stop == Some(Stop::MaxTurns) && !self.wrapping_up && self.continued < self.inner.limits.continuations {
+            self.continued += 1;
+            self.request.messages.push(Message::user(CONTINUE_WORK));
+            // Another limit (tokens, time) may still stop the run.
+            stop = self.limit_reached();
+        }
+        if let Some(stop) = stop {
             if stop == Stop::MaxTurns && !self.wrapping_up {
                 self.wrapping_up = true;
                 self.request.messages.push(Message::user(WRAP_UP));
@@ -1129,7 +1143,7 @@ impl Run {
         if self.ctx.cancel.is_cancelled() {
             return Some(Stop::Cancelled);
         }
-        if self.turns >= limits.max_turns {
+        if self.turns >= limits.max_turns.saturating_mul(self.continued + 1) {
             return Some(Stop::MaxTurns);
         }
         if self.over_budget() {

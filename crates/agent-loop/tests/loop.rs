@@ -330,6 +330,32 @@ async fn a_failing_tool_is_reported_to_the_model_and_the_run_goes_on() {
 }
 
 #[tokio::test]
+async fn a_run_at_its_limit_goes_on_with_a_note_of_the_host_as_often_as_allowed_then_wraps_up() {
+    let mut turns: Vec<Turn> = (0..4)
+        .map(|n| Turn::tool_call(format!("c{n}"), "add", json!({"a": n, "b": 1})))
+        .collect();
+    turns.push(Turn::text("Here is where I got."));
+    turns.push(Turn::text("never"));
+    let s = setup(turns, Limits::default().with_max_turns(2).with_continuations(1));
+    let (_, outcome) = collect(&s.agent).await;
+    assert_eq!(
+        (outcome.stop, outcome.turns),
+        (Stop::MaxTurns, 4),
+        "twice the limit, then the wrap-up"
+    );
+    assert_eq!(s.add_calls.load(Ordering::SeqCst), 4, "the work went on");
+    assert_eq!(outcome.final_text(), "Here is where I got.");
+    // What the host added is its own: the page draws none of it as the person's.
+    let added: Vec<_> = outcome
+        .messages
+        .iter()
+        .filter(|m| m.text().contains("many model calls") || m.text().contains("limit on model calls"))
+        .collect();
+    assert_eq!(added.len(), 2);
+    assert!(added.iter().all(|m| seshat_agent_loop::is_host_note(m)));
+}
+
+#[tokio::test]
 async fn the_turn_limit_stops_a_model_that_keeps_calling_tools_but_lets_it_say_what_it_did() {
     let mut turns: Vec<Turn> = (0..3)
         .map(|n| Turn::tool_call(format!("c{n}"), "add", json!({"a": n, "b": 1})))

@@ -27,6 +27,9 @@ use crate::session::{self, SessionId, SessionStore};
 pub struct Limits {
     /// The most model calls in one run.
     pub max_turns: u32,
+    /// How many times a run that reaches `max_turns` while still calling tools is given that many calls again, with a note
+    /// to the model that the person does not see, before it is made to wrap up. 0, the default, never does.
+    pub continuations: u32,
     /// The most tokens (input, output and cache, summed over the run) before the run stops.
     pub max_tokens: Option<u64>,
     /// The longest a run may last; checked before each model call.
@@ -47,6 +50,7 @@ impl Default for Limits {
     fn default() -> Self {
         Self {
             max_turns: 100,
+            continuations: 0,
             max_tokens: None,
             max_duration: None,
             max_depth: 3,
@@ -62,6 +66,13 @@ impl Limits {
     #[must_use]
     pub fn with_max_turns(mut self, turns: u32) -> Self {
         self.max_turns = turns;
+        self
+    }
+
+    /// Sets how many times a run at its limit of calls goes on before it wraps up.
+    #[must_use]
+    pub fn with_continuations(mut self, continuations: u32) -> Self {
+        self.continuations = continuations;
         self
     }
 
