@@ -54,7 +54,7 @@ export function AuthorizationCard({ asked, onAnswer }: Props) {
           )}
           {reason && <div className="whitespace-pre-wrap break-words text-[11px] leading-[1.5] text-app-text-muted">{reason}</div>}
           {about.kind === 'places' && (
-            <ul className="m-0 mt-0.5 flex max-h-[140px] list-none flex-col gap-0.5 overflow-y-auto p-0 [scrollbar-width:thin]">
+            <ul className="m-0 mt-0.5 flex max-h-[140px] list-none flex-col gap-0.5 overflow-y-auto p-0">
               {about.places.map((place) => (
                 <li key={`${place.path}:${place.write}`} className="flex items-baseline gap-3 text-[11px] leading-[1.5]">
                   {/* The whole path: a place is allowed by its exact name, so it wraps and is never cut. */}
@@ -71,7 +71,7 @@ export function AuthorizationCard({ asked, onAnswer }: Props) {
 
       {(about.kind === 'outside_sandbox' || about.kind === 'browser_code') && (
         <div className="overflow-hidden rounded-md border border-app-border-subtle bg-[var(--code-bg)]">
-          <div className={`max-h-[220px] overflow-y-auto px-2.5 py-2 text-[11px] font-normal leading-[1.55] [scrollbar-width:thin] ${MONO}`}>
+          <div className={`max-h-[220px] overflow-y-auto px-2.5 py-2 text-[11px] font-normal leading-[1.55] ${MONO}`}>
             <Code code={revealHidden(about.code)} language={about.language === 'sh' ? 'bash' : about.language} />
           </div>
         </div>

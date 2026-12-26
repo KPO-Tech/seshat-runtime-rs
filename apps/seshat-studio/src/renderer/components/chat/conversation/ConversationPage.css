@@ -29,6 +29,8 @@
   margin: 0 auto;
   padding: 0 18px;
   box-sizing: border-box;
+  /* A long file path written in an answer has no place to break: it must not push the thread sideways. */
+  overflow-wrap: break-word;
   /* Without this, MessageItem's own margin-top collapses straight through
      this wrapper (no border/vertical padding blocks it) - since this row is
      absolutely positioned by the virtualizer via a computed transform, that
@@ -95,4 +97,13 @@
 .conv-jump:hover {
   background: var(--surface-hover);
   color: var(--text-primary);
+}
+
+/* The conversation shows no scrollbar: beside the session cards it read as a line across the middle of the window. */
+.conv-messages {
+  scrollbar-width: none;
+}
+
+.conv-messages::-webkit-scrollbar {
+  display: none;
 }

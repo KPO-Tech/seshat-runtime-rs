@@ -305,7 +305,7 @@ export function ComputerPanel({ sessionId, focusToolId, isMaximized = false, onC
             )}
           </div>
         ) : (
-          <div className="min-h-0 flex-1 overflow-auto p-3">
+          <div className="min-h-0 flex-1 overflow-y-auto overflow-x-hidden p-3">
             <SessionOverview
               sessionId={sessionId}
               webCount={sites.length}

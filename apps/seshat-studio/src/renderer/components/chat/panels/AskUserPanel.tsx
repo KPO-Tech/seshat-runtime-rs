@@ -151,7 +151,7 @@ export function AskUserPanel({ tool, onSubmitPrompt }: Props) {
       </div>
 
       <div className="flex flex-col gap-[9px] p-3">
-        <div className="max-h-[40vh] overflow-y-auto [scrollbar-width:thin]">
+        <div className="max-h-[40vh] overflow-y-auto">
           <QuestionText question={question.question} className="text-[13px] leading-[1.5] text-app-text" />
         </div>
 

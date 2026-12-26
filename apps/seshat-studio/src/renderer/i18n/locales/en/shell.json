@@ -102,6 +102,7 @@
         "copyAsMarkdown": "Copy as Markdown",
         "delete": "Delete",
         "noRecentChats": "No recent chats",
+        "noRecentAnalyses": "No analysis in this project",
         "analyses": "Analyses"
       },
       "sidebar": {
@@ -860,6 +861,43 @@
         "startSession": "Start session",
         "openFolder": "Open folder",
         "active": "Active {{when}}"
+      },
+      "tabs": {
+        "all": "All projects",
+        "recent": "Recent",
+        "pinned": "Pinned",
+        "active": "Active",
+        "archived": "Archived"
+      },
+      "sorts": {
+        "recent": "Last active",
+        "name-asc": "Name A to Z",
+        "name-desc": "Name Z to A",
+        "sessions": "Most conversations"
+      },
+      "justNow": "just now",
+      "files_one": "{{count}} file",
+      "files_other": "{{count}} files",
+      "filesCapped": "{{count}}+ files",
+      "filesUnknown": "- files",
+      "errors": {
+        "read": "The projects could not be read.",
+        "save": "The project could not be saved.",
+        "openFolder": "The folder could not be opened.",
+        "add": "The folder could not be added.",
+        "remove": "The project could not be removed."
+      },
+      "suggestions": {
+        "structure": "Explore the project structure",
+        "structurePrompt": "Explore the structure of this project and explain what it contains.",
+        "data": "Analyze the data folder",
+        "dataPrompt": "Analyze the data folder of this project and summarize what it holds.",
+        "explain": "Explain this codebase",
+        "explainPrompt": "Explain this codebase: its main parts and how they fit together.",
+        "improve": "Help me improve this project",
+        "improvePrompt": "Help me improve this project: suggest what to do next, in order of value.",
+        "issues": "Find potential issues",
+        "issuesPrompt": "Look for potential issues in this project: bugs, risks and missing pieces."
       }
     },
     "analytics": {

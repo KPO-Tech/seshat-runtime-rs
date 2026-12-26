@@ -3,9 +3,9 @@
 // while the mouse is on it. Pure functions of the
 // route and of the panel's state, so the rule is tested with no window and no store.
 
-/** Whether a page folds the tasks panel: every one but the home and a conversation, whose list it is. */
+/** Whether a page folds the tasks panel: every one but the home, the Analytics home and a conversation, whose list it is. */
 export function foldsTasksPanel(pathname: string): boolean {
-  return pathname !== '/' && !pathname.startsWith('/conversation/')
+  return pathname !== '/' && pathname !== '/analytics' && !pathname.startsWith('/conversation/')
 }
 
 /** What the panel's state is: whether it is folded, whether a page folded it, and the person's own choice. */

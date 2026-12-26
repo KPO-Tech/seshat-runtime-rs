@@ -29,7 +29,7 @@ function Columns({ overview }: { overview: Overview }) {
   const { t } = useTranslation('chat')
   const { milestones, board } = overview
   return (
-    <div className="flex max-h-[320px] flex-col gap-1.5 overflow-y-auto [scrollbar-width:thin]">
+    <div className="flex max-h-[320px] flex-col gap-1.5 overflow-y-auto">
       {milestones.length > 0 && (
         <div className={`${BOX} flex flex-col gap-1 p-2`}>
           <span className={LABEL}>{t('chat.tools.board.milestones')}</span>
@@ -71,7 +71,7 @@ function Written({ input }: { input: Record<string, unknown> }) {
   const reason = given('reason')?.trim()
   if (text === null && link === null && !reason) return null
   return (
-    <div className={`${BOX} flex max-h-[260px] flex-col gap-2 overflow-y-auto px-2.5 py-2 [scrollbar-width:thin]`}>
+    <div className={`${BOX} flex max-h-[260px] flex-col gap-2 overflow-y-auto px-2.5 py-2`}>
       {reason && (
         <div className="flex flex-col gap-0.5">
           <span className={LABEL}>{t('chat.tools.board.reason')}</span>

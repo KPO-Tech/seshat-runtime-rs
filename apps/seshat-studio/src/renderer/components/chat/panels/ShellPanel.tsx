@@ -7,6 +7,7 @@ import { EmptyState } from './EmptyState'
 import { useTranslation } from 'react-i18next'
 import { native } from '@renderer/native'
 import { gitFolder } from '@renderer/lib/gitFolder'
+import { WindowCloseIcon, WindowMaximizeIcon } from '@renderer/components/ui/WindowControlIcon'
 
 function cx(...classes: Array<string | false | null | undefined>) {
   return classes.filter(Boolean).join(' ')
@@ -20,8 +21,14 @@ type ShellStatus = 'idle' | 'starting' | 'running' | 'exited'
 // colour, line editing, job control and full-screen programs all work the way
 // they do in a normal terminal. What the renderer sends back is the raw
 // keystroke stream, which is why there is no input field here.
-export function ShellPanel({ sessionId }: { sessionId?: string }) {
+export function ShellPanel({ sessionId, isMaximized, onClose, onToggleMaximize }: {
+  sessionId?: string
+  isMaximized: boolean
+  onClose: () => void
+  onToggleMaximize: () => void
+}) {
   const { t } = useTranslation('chat')
+  const { t: tShell } = useTranslation('shell')
   const session = useSessionStore((s) => (sessionId ? s.sessions.find((item) => item.id === sessionId) : undefined))
   // The conversation's project folder when it has one, else its own.
   const cwd = gitFolder(session)
@@ -143,20 +150,35 @@ export function ShellPanel({ sessionId }: { sessionId?: string }) {
     return () => stop()
   }, [cwd, sessionId, start, stop])
 
+  const windowButton = 'flex size-7 cursor-pointer items-center justify-center rounded-[7px] border-0 bg-transparent text-app-text-secondary hover:bg-[var(--surface-hover)] hover:text-app-text'
+  const windowControls = (
+    <>
+      <button className={windowButton} type="button" onClick={onToggleMaximize} aria-label={tShell(isMaximized ? 'layout.rightPanelHost.restore' : 'layout.rightPanelHost.maximize')}>
+        <WindowMaximizeIcon />
+      </button>
+      <button className={windowButton} type="button" onClick={onClose}>
+        <WindowCloseIcon />
+      </button>
+    </>
+  )
+
   if (!cwd) {
     return (
-      <EmptyState
-        title={t('chat.panels.shellPanel.noProjectFolder')}
-        description={t('chat.panels.shellPanel.thisConversationHasNoWorkspace')}
-      />
+      <div className="flex h-full min-h-0 flex-col">
+        <div className="flex shrink-0 justify-end gap-1 px-3 py-2">{windowControls}</div>
+        <EmptyState
+          title={t('chat.panels.shellPanel.noProjectFolder')}
+          description={t('chat.panels.shellPanel.thisConversationHasNoWorkspace')}
+        />
+      </div>
     )
   }
 
   return (
     <div className="flex h-full min-h-0 flex-col overflow-hidden bg-app-bg">
-      <div className="flex shrink-0 items-center justify-between gap-3 border-b border-app-border-subtle px-3 py-2">
+      <div className="flex min-h-[46px] shrink-0 items-center justify-between gap-3 border-b border-app-border-subtle px-3 py-2">
         <div className="flex min-w-0 items-baseline gap-2">
-          <span className="text-[11px] font-semibold text-app-text-muted">{t('chat.panels.shellPanel.shell')}</span>
+          <h2 className="m-0 text-[var(--font-size-base)] font-bold text-app-text">{t('chat.panels.shellPanel.shell')}</h2>
           {shellLabel && <span className="truncate text-[10.5px] text-app-text-muted">{shellLabel}</span>}
         </div>
         <div className="flex shrink-0 items-center gap-2">
@@ -181,6 +203,7 @@ export function ShellPanel({ sessionId }: { sessionId?: string }) {
           >
             {t('chat.panels.shellPanel.restart')}
           </button>
+          {windowControls}
         </div>
       </div>
 

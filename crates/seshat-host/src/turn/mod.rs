@@ -1358,7 +1358,8 @@ impl Host {
             .or_else(|| self.preferred_max_turns())
         {
             Some(turns) => Limits::default().with_max_turns(turns),
-            None => Limits::default(),
+            // Nobody set a limit: a long piece of work goes on four times by itself (500 calls) before it wraps up.
+            None => Limits::default().with_continuations(4),
         }
     }
 

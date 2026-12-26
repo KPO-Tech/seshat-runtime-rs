@@ -1,17 +1,17 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { createPortal } from 'react-dom'
-import { Code, FolderOpen } from '@icon-park/react'
+import { Code } from '@icon-park/react'
 import { CopyButton } from '@renderer/components/ui/CopyButton'
 import { CodeBox } from '@renderer/components/chat/tools/common'
 import { WordWrapIcon } from '@renderer/components/ui/WordWrapIcon'
 import { languageForPath } from '@renderer/components/chat/tools/helpers'
-import { DocxPreviewPanel } from '@renderer/components/chat/panels/DocxPreviewPanel'
 import { PDFViewerPanel } from '@renderer/components/chat/panels/PDFViewerPanel'
-import { PptxPreviewPanel } from '@renderer/components/chat/panels/PptxPreviewPanel'
+import { DocumentPreview } from '@renderer/components/chat/panels/DocumentPreview'
 import { XlsxPreviewPanel } from '@renderer/components/chat/panels/XlsxPreviewPanel'
 import { MarkdownView } from '@renderer/components/ui/MarkdownView'
 import { parseNotebook, type Notebook } from '@renderer/lib/notebook'
 import { documentViewerOf, extensionOf, fileKindOf, parseDelimited, resolveRelativePath } from '@renderer/lib/projectFiles'
+import { OpenInAppButton } from './OpenInAppButton'
 import { useTranslation } from 'react-i18next'
 import { NotShown } from './fileSource'
 import { splitFrontmatter } from './frontmatter'
@@ -180,8 +180,7 @@ export function FileContentView({ path, relativePath, readText, readData, onOpen
       // The chat's own viewers, handed this file's bytes: the same pages the chat draws a document on.
       const load = () => readData(path)
       if (viewer === 'pdf') return <PDFViewerPanel key={path} load={load} filename={name} />
-      if (viewer === 'docx') return <DocxPreviewPanel key={path} load={load} filename={name} />
-      if (viewer === 'pptx') return <PptxPreviewPanel key={path} load={load} filename={name} />
+      if (viewer === 'docx' || viewer === 'pptx') return <DocumentPreview key={path} source={`${path}:${version}`} viewer={viewer} load={load} filename={name} />
       return <XlsxPreviewPanel key={path} load={load} filename={name} />
     }
     if (loaded.state === 'none') return notDrawn()
@@ -240,9 +239,7 @@ export function FileContentView({ path, relativePath, readText, readData, onOpen
               </button>
             )}
             {onOpenSystem && (
-              <button type="button" aria-label={t('fileViewer.open')} title={t('fileViewer.open')} onClick={() => onOpenSystem(path)} className={small(false)}>
-                <FolderOpen size={13} />
-              </button>
+              <OpenInAppButton path={name} label={t('fileViewer.open')} onClick={() => onOpenSystem(path)} />
             )}
           </>,
           toolbar,
@@ -282,12 +279,7 @@ export function FileContentView({ path, relativePath, readText, readData, onOpen
         {copyPath && (
           <CopyButton text={path} label={t('fileViewer.copyThePath')} className="flex size-7 cursor-pointer items-center justify-center rounded-md border-0 bg-transparent text-[var(--text-muted)] hover:bg-[var(--surface-hover)] hover:text-[var(--text-primary)]" size={13} withTitle />
         )}
-        {onOpenSystem && (
-          <button type="button" onClick={() => onOpenSystem(path)} className="flex h-7 cursor-pointer items-center gap-1.5 rounded-md border border-[var(--border-soft)] bg-transparent px-2 text-[11.5px] text-[var(--text-primary)] hover:bg-[var(--surface-hover)]">
-            <FolderOpen size={13} />
-            {t('fileViewer.open')}
-          </button>
-        )}
+        {onOpenSystem && <OpenInAppButton path={name} label={t('fileViewer.open')} onClick={() => onOpenSystem(path)} />}
       </div>
       <div className="min-h-0 flex-1 overflow-auto">{body()}</div>
     </div>

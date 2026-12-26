@@ -95,8 +95,8 @@ export function selectRecentSessions(sessions: ChatSession[], projectContextPath
     .filter((s) => s.source !== 'knowledge' && !s.source?.startsWith('workflow:'))
     .filter((s) => kind === 'all' || isAnalysis(s) === (kind === 'analysis'))
     .filter((s) => {
-      if (kind === 'analysis') return true
-      if (!projectContextPath) return !s.projectPath
+      // Analyses follow the project one is in; with none, all of them are listed.
+      if (!projectContextPath) return kind === 'analysis' || !s.projectPath
       return normalizeProjectPath(s.projectPath ?? '').toLowerCase() === normalizeProjectPath(projectContextPath).toLowerCase()
     })
     .sort((a, b) => new Date(b.updatedAt || b.createdAt).getTime() - new Date(a.updatedAt || a.createdAt).getTime())

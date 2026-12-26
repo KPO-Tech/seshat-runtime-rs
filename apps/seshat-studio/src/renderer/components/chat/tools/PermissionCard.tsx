@@ -82,7 +82,7 @@ export function PermissionCard({ tool, onApprove, onDeny }: Props) {
       {snippet && (
         // The theme's code surface and colours: a fixed dark wash left the text unreadable on the light themes.
         <div className="overflow-hidden rounded-md border border-app-border-subtle bg-[var(--code-bg)]">
-          <div className="max-h-[160px] overflow-y-auto px-2.5 py-2 font-['JetBrains_Mono','Fira_Code',monospace] text-[11px] font-normal leading-[1.55] [scrollbar-width:thin]">
+          <div className="max-h-[160px] overflow-y-auto px-2.5 py-2 font-['JetBrains_Mono','Fira_Code',monospace] text-[11px] font-normal leading-[1.55]">
             {language ? <Code code={snippet} language={language} /> : <pre className="m-0 whitespace-pre-wrap break-all font-[inherit] text-app-text-secondary">{snippet}</pre>}
           </div>
         </div>

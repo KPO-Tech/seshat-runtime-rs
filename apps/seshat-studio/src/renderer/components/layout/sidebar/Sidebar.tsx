@@ -13,7 +13,8 @@ import { TaskProgress } from './TaskProgress'
 import { KnowledgeNav } from '@renderer/pages/knowledge/components/KnowledgeNav'
 import { SidebarItem } from './SidebarItem'
 import { listProjects, normalizeProjectPath, resolveProjectContextPath, selectRecentSessions } from '@renderer/lib/projects'
-import { isAnalysis } from '@renderer/lib/analyticsHome'
+import { chosenProject, isAnalysis } from '@renderer/lib/analyticsHome'
+import { useAnalyticsProject } from '@renderer/stores/analyticsProject'
 import { useProjectsStore } from '@renderer/stores/projects'
 import { useTranslation } from 'react-i18next'
 
@@ -21,8 +22,8 @@ function cx(...classes: Array<string | false | null | undefined>) {
   return classes.filter(Boolean).join(' ')
 }
 
-/** The panel beside the rail keeps an 8 px gap from it and from the page (see `--nav-width`). */
-const TASKS_PANEL_LEFT = 'left-[calc(var(--sidebar-collapsed-width)+8px)]'
+/** The panel is docked against the rail, and the page against the panel (see `--nav-width`). */
+const TASKS_PANEL_LEFT = 'left-[var(--sidebar-collapsed-width)]'
 
 export function Sidebar() {
   const { t } = useTranslation('shell')
@@ -45,8 +46,11 @@ export function Sidebar() {
     void loadProjects().catch(() => {})
   }, [loadProjects])
 
+  // On the Analytics home the panel follows the project chosen there, as it follows the open project elsewhere.
+  const analyticsProjectId = useAnalyticsProject((state) => state.id)
+  const analyticsPath = pathname === '/analytics' ? chosenProject(storedProjects, analyticsProjectId)?.path : undefined
   const projectContextPath = useMemo(
-    () => resolveProjectContextPath(
+    () => analyticsPath ?? resolveProjectContextPath(
       {
         projectParam: new URLSearchParams(search).get('project'),
         projectRouteId: pathname.match(/^\/projects\/([^/]+)/)?.[1],
@@ -55,7 +59,7 @@ export function Sidebar() {
       sessions,
       storedProjects
     ),
-    [pathname, search, sessions, storedProjects]
+    [analyticsPath, pathname, search, sessions, storedProjects]
   )
   // The project that is open (its page, or one of its conversations): its tasks are what the panel lists, and its name names them.
   const currentProject = useMemo(() => {
@@ -63,6 +67,13 @@ export function Sidebar() {
     const wanted = normalizeProjectPath(projectContextPath).toLowerCase()
     return listProjects(storedProjects, sessions).find((project) => project.rootPath.toLowerCase() === wanted)
   }, [projectContextPath, sessions, storedProjects])
+  // Analytics works in the project the person was last in: opened from a project, it opens on that project.
+  const openRootPath = currentProject?.rootPath
+  useEffect(() => {
+    if (!openRootPath || analyticsPath) return
+    const stored = storedProjects.find((project) => normalizeProjectPath(project.path).toLowerCase() === openRootPath.toLowerCase())
+    if (stored) useAnalyticsProject.getState().choose(stored.id)
+  }, [openRootPath, analyticsPath, storedProjects])
   // In Analytics (its pages, or an analysis that is open) the panel is about analyses; everywhere else, about conversations.
   const conversationId = pathname.match(/^\/conversation\/([^/]+)/)?.[1]
   const inAnalytics =
@@ -71,7 +82,7 @@ export function Sidebar() {
   const recentSessions = useMemo(() => selectRecentSessions(sessions, projectContextPath, 12, kind), [sessions, projectContextPath, kind])
   const scopedSessions = useMemo(() => selectRecentSessions(sessions, projectContextPath, Number.MAX_SAFE_INTEGER, kind), [sessions, projectContextPath, kind])
   // What the tasks belong to: Analytics, the open project, or Home.
-  const scopeLabel = inAnalytics ? t('layout.sidebar.sidebar.analytics') : (currentProject?.name ?? t('layout.sidebar.sidebar.home'))
+  const scopeLabel = currentProject?.name ?? (inAnalytics ? t('layout.sidebar.sidebar.analytics') : t('layout.sidebar.sidebar.home'))
 
   useEffect(() => {
     function onKeyDown(event: KeyboardEvent) {
@@ -202,13 +213,13 @@ export function Sidebar() {
         <SidebarFooterMenu />
       </aside>
 
-      {/* The tasks of the current scope, a panel of its own beside the rail: rounded on all four sides, with its own fold button. */}
+      {/* The tasks of the current scope, a panel of its own, docked from the title bar to the bottom of the window, with its own fold button. */}
       {(!collapsed || floating) && (
         <aside
           className={cx(
-            'absolute inset-y-2 flex w-[var(--sidebar-width)] flex-col overflow-hidden rounded-[12px] border border-[var(--border-soft)] bg-[var(--surface-tasks)]',
+            'absolute inset-y-0 flex w-[var(--sidebar-width)] flex-col overflow-hidden border-x border-[var(--border-soft)] bg-[var(--surface-tasks)]',
             // Over the page, which does not move for it: above it, with a deeper shadow.
-            floating ? 'z-[45] shadow-[0_18px_48px_rgba(0,0,0,0.42)]' : 'z-[40] shadow-[0_10px_26px_rgba(0,0,0,0.18)]',
+            floating ? 'z-[45] shadow-[0_18px_48px_rgba(0,0,0,0.42)]' : 'z-[40]',
             TASKS_PANEL_LEFT,
           )}
           aria-label={t('layout.sidebar.recentSessions.tasks')}
@@ -256,7 +267,7 @@ export function Sidebar() {
               {t(inAnalytics ? 'layout.sidebar.recentSessions.analyses' : 'layout.sidebar.recentSessions.tasks')}
             </div>
             <TaskProgress collapsed={false} />
-            <RecentSessions sessions={recentSessions} onOpenSession={openSession} />
+            <RecentSessions sessions={recentSessions} onOpenSession={openSession} emptyLabel={inAnalytics ? t('layout.sidebar.recentSessions.noRecentAnalyses') : undefined} />
           </div>
 
           {!floating && (

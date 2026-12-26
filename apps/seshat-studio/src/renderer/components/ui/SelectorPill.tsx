@@ -22,7 +22,7 @@ const SELECTOR_MENU_HEIGHT = 'max-h-[min(252px,calc(100vh-190px))]'
 const SELECTOR_MENU_GROUPED_HEIGHT = 'max-h-[min(360px,calc(100vh-190px))]'
 
 const SELECTOR_LIST_CLASS =
-  'min-h-0 flex-1 overflow-y-auto [scrollbar-color:color-mix(in_srgb,var(--text-muted)_28%,transparent)_transparent] [scrollbar-width:thin]'
+  'min-h-0 flex-1 overflow-y-auto'
 
 const SELECTOR_MENU_ITEM_CLASS =
   'flex min-h-[30px] w-full min-w-0 cursor-pointer items-center justify-between gap-[7px] rounded-none border border-transparent bg-transparent px-[7px] py-1.5 text-left text-[var(--font-size-sm)] text-app-text hover:border-app-border-subtle hover:bg-[color-mix(in_srgb,var(--surface-muted)_48%,var(--surface-panel))] disabled:cursor-default disabled:opacity-60 disabled:hover:bg-transparent'
@@ -137,6 +137,8 @@ export function SelectorMenu({
 
   return (
     <div
+      // Said to be a menu: the Browser panel takes its native view off while one is drawn over it.
+      role="menu"
       className={cx(
         SELECTOR_MENU_CLASS,
         grouped ? SELECTOR_MENU_GROUPED_HEIGHT : SELECTOR_MENU_HEIGHT,

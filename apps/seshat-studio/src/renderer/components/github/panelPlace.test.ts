@@ -17,9 +17,9 @@ describe('the GitHub panel', () => {
     const browser = useUIStore.getState().rightColumns[0].width
     useUIStore.setState({ rightColumns: [] })
     open({ kind: 'github', title: 'GitHub', sessionId: 's' })
-    // 1920, less the rail and the tasks panel (312), half of what is left.
-    expect(useUIStore.getState().rightColumns[0].width).toBe(804)
-    expect(browser).toBe(804)
+    // 1920, less the rail and the tasks panel (296), half of what is left.
+    expect(useUIStore.getState().rightColumns[0].width).toBe(812)
+    expect(browser).toBe(812)
   })
 
   it('can still be dragged wider than any other panel', () => {
@@ -42,6 +42,27 @@ describe('the GitHub panel', () => {
     open({ kind: 'browser', title: 'Browser', sessionId: 's', fromAgent: true })
     expect(kinds()).toEqual(['browser'])
     expect(useUIStore.getState().rightColumns[0].panels[0]).not.toHaveProperty('fromAgent')
+  })
+})
+
+describe('the page the agent is browsing', () => {
+  const at = (windowWidth: number) => useUIStore.setState({ rightColumns: [], maximizedPanelId: null, windowWidth, sidebarCollapsed: false })
+
+  it("keeps its place when the turn's task list would open the session's panel over it", () => {
+    at(1536)
+    open({ kind: 'browser', title: 'Browser', sessionId: 's', fromAgent: true })
+    open({ kind: 'computer', title: 'Session', sessionId: 's', fromAgent: true })
+    expect(kinds()).toEqual(['browser'])
+    // The person still opens what they ask for.
+    open({ kind: 'computer', title: 'Session', sessionId: 's' })
+    expect(kinds()).toEqual(['computer'])
+  })
+
+  it('takes the place of a session panel opened before it', () => {
+    at(1536)
+    open({ kind: 'computer', title: 'Session', sessionId: 's', fromAgent: true })
+    open({ kind: 'browser', title: 'Browser', sessionId: 's', fromAgent: true })
+    expect(kinds()).toEqual(['browser'])
   })
 })
 

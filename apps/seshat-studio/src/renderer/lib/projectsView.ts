@@ -1,22 +1,12 @@
+import { i18n } from '@renderer/i18n'
 import type { ProjectSummary } from './projects'
 
 export type ProjectTab = 'all' | 'recent' | 'pinned' | 'active' | 'archived'
 export type ProjectSort = 'recent' | 'name-asc' | 'name-desc' | 'sessions'
 
-export const PROJECT_TABS: ReadonlyArray<{ id: ProjectTab; label: string }> = [
-  { id: 'all', label: 'All projects' },
-  { id: 'recent', label: 'Recent' },
-  { id: 'pinned', label: 'Pinned' },
-  { id: 'active', label: 'Active' },
-  { id: 'archived', label: 'Archived' }
-]
+export const PROJECT_TABS: ReadonlyArray<ProjectTab> = ['all', 'recent', 'pinned', 'active', 'archived']
 
-export const PROJECT_SORTS: ReadonlyArray<{ id: ProjectSort; label: string }> = [
-  { id: 'recent', label: 'Last active' },
-  { id: 'name-asc', label: 'Name A to Z' },
-  { id: 'name-desc', label: 'Name Z to A' },
-  { id: 'sessions', label: 'Most conversations' }
-]
+export const PROJECT_SORTS: ReadonlyArray<ProjectSort> = ['recent', 'name-asc', 'name-desc', 'sessions']
 
 /** A project is recent when it was active in the last week. */
 export const RECENT_DAYS = 7
@@ -46,7 +36,7 @@ export function inTab(project: ProjectSummary, tab: ProjectTab, now: number): bo
 
 export function countTabs(projects: ProjectSummary[], now: number): Record<ProjectTab, number> {
   const counts: Record<ProjectTab, number> = { all: 0, recent: 0, pinned: 0, active: 0, archived: 0 }
-  for (const tab of PROJECT_TABS) counts[tab.id] = projects.filter((project) => inTab(project, tab.id, now)).length
+  for (const tab of PROJECT_TABS) counts[tab] = projects.filter((project) => inTab(project, tab, now)).length
   return counts
 }
 
@@ -85,8 +75,9 @@ export function relativeTime(iso: string | null, now: number): string {
   const at = Date.parse(iso)
   if (Number.isNaN(at)) return ''
   const seconds = Math.max(0, Math.floor((now - at) / 1000))
-  if (seconds < 60) return 'just now'
-  const unit = (count: number, name: string) => `${count} ${name}${count === 1 ? '' : 's'} ago`
+  if (seconds < 60) return i18n.t('shell:pages.projects.justNow')
+  const format = new Intl.RelativeTimeFormat(i18n.language || 'en', { numeric: 'always' })
+  const unit = (count: number, name: Intl.RelativeTimeFormatUnit) => format.format(-count, name)
   const minutes = Math.floor(seconds / 60)
   if (minutes < 60) return unit(minutes, 'minute')
   const hours = Math.floor(minutes / 60)
@@ -100,9 +91,8 @@ export function relativeTime(iso: string | null, now: number): string {
 
 /** "128 files", "5000+ files": the count of a folder, which stops at a limit. */
 export function fileCountLabel(count: number | undefined, capped: boolean): string {
-  if (count === undefined) return '- files'
-  const text = `${count}${capped ? '+' : ''}`
-  return `${text} ${count === 1 && !capped ? 'file' : 'files'}`
+  if (count === undefined) return i18n.t('shell:pages.projects.filesUnknown')
+  return i18n.t(capped ? 'shell:pages.projects.filesCapped' : 'shell:pages.projects.files', { count })
 }
 
 /** Tags as typed ("data, analyse  immobilier"): split on commas, trimmed, without doubles. */

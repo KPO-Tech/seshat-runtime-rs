@@ -1043,7 +1043,7 @@
   "agentPage": {
     "turnsCard": "Un tour",
     "maxTurns": "Nombre maximal d'étapes d'un tour",
-    "maxTurnsHint": "Chaque appel au modèle est une étape. Vide : la valeur par défaut (100). De {{min}} à {{max}}.",
+    "maxTurnsHint": "Chaque appel au modèle est une étape. Vide : la valeur par défaut (500). De {{min}} à {{max}}.",
     "maxTurnsInvalid": "Saisissez un nombre entier, de {{min}} à {{max}}.",
     "maxTurnsDefault": "Par défaut",
     "modelsCard": "Modèles",
@@ -1116,6 +1116,7 @@
     "profileHint": "Connectez-vous une fois à un site dans cette fenêtre : l'agent utilise la même session. Votre propre Chrome n'est pas touché."
   },
   "sandboxFolder": {
+    "close": "Fermer",
     "cannotRunTitle": "Les commandes ne peuvent pas s'exécuter dans ce dossier",
     "needsRepairText": "Votre compte ne peut pas changer les droits de ce dossier : un autre compte ou un autre programme en est propriétaire. Réparer donne à votre compte le contrôle total de ce dossier et ne change rien d'autre (il garde son propriétaire). Windows demandera un administrateur : si aucune demande n'apparaît, cliquez sur son icône dans la barre des tâches.",
     "refusedText": "Le bac à sable ne peut pas y confiner les commandes : {{reason}}.",

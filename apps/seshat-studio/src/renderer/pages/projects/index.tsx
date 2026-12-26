@@ -52,7 +52,7 @@ export function ProjectsPage() {
   const setActive = useSessionStore((state) => state.setActive)
   const [query, setQuery] = useState('')
   const [tab, setTab] = useState<ProjectTab>('all')
-  const [sort, setSort] = useState<ProjectSort>(() => readSetting<ProjectSort>(SORT_KEY, PROJECT_SORTS.map((item) => item.id), 'recent'))
+  const [sort, setSort] = useState<ProjectSort>(() => readSetting<ProjectSort>(SORT_KEY, PROJECT_SORTS, 'recent'))
   const [mode, setMode] = useState<ViewMode>(() => readSetting<ViewMode>(VIEW_KEY, ['grid', 'list'], 'grid'))
   const [editing, setEditing] = useState<ProjectSummary | null>(null)
   const [suggestion, setSuggestion] = useState('')
@@ -63,7 +63,7 @@ export function ProjectsPage() {
 
   // The host's projects, read again each time the page opens.
   useEffect(() => {
-    void store().load().catch((err: unknown) => show(err instanceof Error ? err.message : 'The projects could not be read.', 'err'))
+    void store().load().catch((err: unknown) => show(err instanceof Error ? err.message : t('pages.projects.errors.read'), 'err'))
   }, []) // eslint-disable-line react-hooks/exhaustive-deps
 
   // "2 hours ago" stays true while the page is open.
@@ -79,7 +79,7 @@ export function ProjectsPage() {
 
   // A change is shown at once and kept by the host; one it refuses is said, and the list read again.
   const save = (project: ProjectSummary, change: ProjectChange) =>
-    void store().save(project, change).catch((err: unknown) => show(err instanceof Error ? err.message : 'The project could not be saved.', 'err'))
+    void store().save(project, change).catch((err: unknown) => show(err instanceof Error ? err.message : t('pages.projects.errors.save'), 'err'))
 
   const actions: ProjectActions = {
     open: (project) => navigate(`/projects/${encodeURIComponent(project.id)}`),
@@ -93,7 +93,7 @@ export function ProjectsPage() {
       setActive(project.lastSessionId)
       navigate(`/conversation/${project.lastSessionId}`)
     },
-    openFolder: (project) => void native?.openLocalPath?.(project.rootPath).catch(() => show('The folder could not be opened.', 'err')),
+    openFolder: (project) => void native?.openLocalPath?.(project.rootPath).catch(() => show(t('pages.projects.errors.openFolder'), 'err')),
     edit: setEditing,
     togglePinned: (project) => save(project, { pinned: !project.pinned }),
     toggleArchived: (project) => save(project, { archived: !project.archived, pinned: false }),
@@ -107,7 +107,7 @@ export function ProjectsPage() {
     try {
       project = await store().add(result.filePaths[0])
     } catch (err) {
-      show(err instanceof Error ? err.message : 'The folder could not be added.', 'err')
+      show(err instanceof Error ? err.message : t('pages.projects.errors.add'), 'err')
       return
     }
     // A project is worth a name, a line about it and tags, and the person has just chosen it: ask for them now, over the list where the new
@@ -122,7 +122,7 @@ export function ProjectsPage() {
     else navigate(`/projects/${encodeURIComponent(project.id)}`)
   }
 
-  const sortLabel = PROJECT_SORTS.find((item) => item.id === sort)?.label ?? 'Sort by'
+  const sortLabel = t(`pages.projects.sorts.${sort}`)
   const emptyAll = projects.length === 0
 
   return (
@@ -180,13 +180,13 @@ export function ProjectsPage() {
           </div>
           <Dropdown
             label={t('pages.projects.index.sortProjects')}
-            items={PROJECT_SORTS.map((item) => ({
-              id: item.id,
-              label: item.label,
-              checked: item.id === sort,
+            items={PROJECT_SORTS.map((id) => ({
+              id,
+              label: t(`pages.projects.sorts.${id}`),
+              checked: id === sort,
               onSelect: () => {
-                setSort(item.id)
-                saveSetting(SORT_KEY, item.id)
+                setSort(id)
+                saveSetting(SORT_KEY, id)
               }
             }))}
             trigger={({ toggle }) => (
@@ -200,21 +200,21 @@ export function ProjectsPage() {
         </div>
 
         <div className="mt-4 flex flex-wrap gap-2" role="tablist" aria-label={t('pages.projects.index.show')}>
-          {PROJECT_TABS.map((item) => {
-            const Icon = TAB_ICON[item.id]
-            const selected = tab === item.id
+          {PROJECT_TABS.map((id) => {
+            const Icon = TAB_ICON[id]
+            const selected = tab === id
             return (
               <button
-                key={item.id}
+                key={id}
                 type="button"
                 role="tab"
                 aria-selected={selected}
-                onClick={() => setTab(item.id)}
+                onClick={() => setTab(id)}
                 className={`flex h-9 cursor-pointer items-center gap-2 rounded-full border px-4 text-[13px] font-medium transition-colors ${selected ? 'border-[var(--border-strong)] bg-[var(--surface-panel)] text-[var(--text-primary)]' : 'border-[var(--border-soft)] bg-transparent text-[var(--text-primary)] hover:bg-[var(--surface-hover)]'}`}
               >
                 <Icon size={15} />
-                {item.label}
-                <span className={`rounded-full px-1.5 py-0.5 text-[11px] leading-none ${selected ? 'bg-[var(--surface-muted)] text-[var(--text-primary)]' : 'bg-[var(--surface-muted)] text-[var(--text-muted)]'}`}>{counts[item.id]}</span>
+                {t(`pages.projects.tabs.${id}`)}
+                <span className={`rounded-full px-1.5 py-0.5 text-[11px] leading-none ${selected ? 'bg-[var(--surface-muted)] text-[var(--text-primary)]' : 'bg-[var(--surface-muted)] text-[var(--text-muted)]'}`}>{counts[id]}</span>
               </button>
             )
           })}
@@ -272,7 +272,7 @@ export function ProjectsPage() {
           onConfirm={() => {
             void store()
               .remove(removing.id)
-              .catch((err: unknown) => show(err instanceof Error ? err.message : 'The project could not be removed.', 'err'))
+              .catch((err: unknown) => show(err instanceof Error ? err.message : t('pages.projects.errors.remove'), 'err'))
             setRemoving(null)
           }}
         />

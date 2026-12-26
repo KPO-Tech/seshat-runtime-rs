@@ -16,7 +16,7 @@ import { PDFViewerPanel } from '@renderer/components/chat/panels/PDFViewerPanel'
 import { ArtifactPreviewPanel } from '@renderer/components/chat/panels/ArtifactPreviewPanel'
 import { DocxPreviewPanel } from '@renderer/components/chat/panels/DocxPreviewPanel'
 import { XlsxPreviewPanel } from '@renderer/components/chat/panels/XlsxPreviewPanel'
-import { PptxPreviewPanel } from '@renderer/components/chat/panels/PptxPreviewPanel'
+import { LibraryDocument } from '@renderer/components/chat/panels/LibraryDocument'
 import { MarkedNote, textLines } from '@renderer/components/chat/panels/MarkedNote'
 import { BrowserPanel } from '@renderer/components/chat/panels/BrowserPanel'
 import { GitHubPanel } from '@renderer/components/github/GitHubPanel'
@@ -46,12 +46,12 @@ export function RightPanelHost() {
 
   const maximized = maximizedPanelId ? flattenRightPanels(rightColumns).find((p) => p.id === maximizedPanelId) : undefined
 
-  // A maximized panel is the same card as the others, taking the window's room: 8 px of light on each side, rounded.
+  // A maximized panel is docked like the others and takes all the room under the title bar and beside the rail.
   if (maximized) {
     return (
       <div
-        className="fixed bottom-2 right-2 top-[42px] z-[200] flex min-w-0 flex-col overflow-hidden rounded-[12px] border border-[var(--border-soft)] bg-app-surface shadow-[var(--shadow-large)]"
-        style={{ left: sidebarCollapsed ? 'calc(var(--sidebar-collapsed-width) + 8px)' : 'calc(var(--nav-width) + 8px)' }}
+        className="fixed bottom-0 right-0 top-[34px] z-[200] flex min-w-0 flex-col overflow-hidden border-l border-t border-[var(--border-soft)] bg-app-surface"
+        style={{ left: sidebarCollapsed ? 'var(--sidebar-collapsed-width)' : 'var(--nav-width)' }}
       >
         <PanelFrame
           panel={maximized}
@@ -70,8 +70,8 @@ export function RightPanelHost() {
   return (
     <div
       className={overlay
-        ? 'absolute inset-y-2 right-2 z-[45] flex max-w-full items-stretch gap-2'
-        : 'relative z-40 flex h-full shrink-0 items-stretch gap-2 py-2 pr-2'}
+        ? 'absolute inset-y-0 right-0 z-[45] flex max-w-full items-stretch'
+        : 'relative z-40 flex h-full shrink-0 items-stretch'}
     >
       {rightColumns.map((column) => (
         <RightPanelColumnView key={column.id} column={column} maxWidth={overlay ? besideChat - 8 : undefined} overlay={overlay} />
@@ -135,12 +135,17 @@ function RightPanelColumnView({ column, maxWidth, overlay }: { column: RightPane
       style={{ width: `${Math.min(floating ? FLOATING_PANEL_WIDTH : column.width, maxWidth ?? Number.POSITIVE_INFINITY)}px` }}
     >
       {!floating && <div className="absolute bottom-0 left-[-5px] top-0 z-10 w-2 cursor-col-resize" onMouseDown={onWidthDragStart} aria-label={t('layout.rightPanelHost.dragToResize')} />}
-      {/* A panel is a card set beside the chat, as the tasks panel is beside the rail: rounded on all four sides, a hairline, a shadow. */}
-      <div className={floating ? 'flex min-h-0 flex-1 flex-col' : 'flex min-h-0 flex-1 flex-col overflow-hidden rounded-[12px] border border-[var(--border-soft)] bg-app-surface shadow-[0_10px_26px_rgba(0,0,0,0.18)]'}>
+      {/* A panel is docked beside the chat: from the title bar to the bottom of the window, square, set apart by a hairline. Only the
+          session cards stay cards. Over the chat, a shadow says that it lies on top of it. */}
+      <div
+        className={floating
+          ? 'flex min-h-0 flex-1 flex-col'
+          : `flex min-h-0 flex-1 flex-col overflow-hidden border-l border-t border-[var(--border-soft)] bg-app-surface${overlay ? ' shadow-[var(--shadow-large)]' : ''}`}
+      >
         {column.panels.map((panel, index) => (
           <div
             key={panel.id}
-            className="relative flex min-h-0 flex-col"
+            className={`relative flex min-h-0 flex-col${index > 0 && !floating ? ' border-t border-[var(--border-soft)]' : ''}`}
             style={column.panels.length === 2 ? { flex: index === 0 ? column.split : 1 - column.split } : { flex: 1 }}
           >
             <PanelFrame
@@ -226,6 +231,15 @@ function PanelFrame({
     return (
       <aside className="flex min-h-0 flex-1 flex-col overflow-hidden bg-app-surface">
         <GitHubPanel sessionId={panel.sessionId ?? ''} isMaximized={isMaximized} onClose={onClose} onToggleMaximize={onToggleMaximize} />
+      </aside>
+    )
+  }
+
+  // The terminal too: its state, its two actions and the window controls share one row.
+  if (panel.kind === 'shell') {
+    return (
+      <aside className="flex min-h-0 flex-1 flex-col overflow-hidden bg-app-surface">
+        <ShellPanel sessionId={panel.sessionId} isMaximized={isMaximized} onClose={onClose} onToggleMaximize={onToggleMaximize} />
       </aside>
     )
   }
@@ -374,8 +388,6 @@ function renderPanelBody(panel: RightPanelInstance) {
       return <AnalyticsTablePanel project={panel.analyticsProject ?? ''} id={panel.analyticsResult ?? ''} />
     case 'browser':
       return <BrowserPanel url={panel.browserUrl} contextId={panel.sessionId ? `session:${panel.sessionId}` : 'chat'} />
-    case 'shell':
-      return <ShellPanel sessionId={panel.sessionId} />
     case 'knowledge':
       return <KnowledgePanel results={panel.knowledgeResults ?? []} />
     case 'subagent':
@@ -390,7 +402,12 @@ function renderPanelBody(panel: RightPanelInstance) {
       )
     case 'docx':
       return panel.documentFileId ? (
-        <DocxPreviewPanel fileId={panel.documentFileId} filename={panel.title} highlight={panel.documentHighlight} />
+        // A marked passage of a Word file is found in the page's own drawing, which keeps its paragraphs.
+        panel.documentHighlight ? (
+          <DocxPreviewPanel fileId={panel.documentFileId} filename={panel.title} highlight={panel.documentHighlight} />
+        ) : (
+          <LibraryDocument fileId={panel.documentFileId} viewer="docx" filename={panel.title} />
+        )
       ) : (
         <EmptyState title={i18n.t('shell:layout.rightPanelHost.empty.docx.title')} description={i18n.t('shell:layout.rightPanelHost.empty.docx.description')} />
       )
@@ -402,7 +419,7 @@ function renderPanelBody(panel: RightPanelInstance) {
       )
     case 'pptx':
       return panel.documentFileId ? (
-        <PptxPreviewPanel fileId={panel.documentFileId} filename={panel.title} initialSlide={panel.documentPage} highlight={panel.documentHighlight} />
+        <LibraryDocument fileId={panel.documentFileId} viewer="pptx" filename={panel.title} initialPage={panel.documentPage} highlight={panel.documentHighlight} />
       ) : (
         <EmptyState title={i18n.t('shell:layout.rightPanelHost.empty.pptx.title')} description={i18n.t('shell:layout.rightPanelHost.empty.pptx.description')} />
       )

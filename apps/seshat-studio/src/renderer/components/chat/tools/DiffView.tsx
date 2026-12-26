@@ -11,8 +11,6 @@ function cx(...classes: Array<string | false | null | undefined>) {
   return classes.filter(Boolean).join(' ')
 }
 
-const SCROLL_THIN = '[scrollbar-width:thin] [scrollbar-color:var(--border-soft)_transparent] [&::-webkit-scrollbar]:w-1 [&::-webkit-scrollbar]:h-1 [&::-webkit-scrollbar-track]:bg-transparent [&::-webkit-scrollbar-thumb]:bg-app-border-subtle [&::-webkit-scrollbar-thumb]:rounded'
-
 // ─── Backend payload shapes ─────────────────────────────────────────────────
 // Mirrors github.com/KPO-Tech/seshat-runtime's edit_file/write_file tool output
 // (internal/tools/files/edit/edit.go, .../write/write.go) — note the mixed
@@ -223,7 +221,6 @@ export function DiffView({
           'group relative overflow-auto font-[\'JetBrains_Mono\',\'Fira_Code\',monospace] text-[11.5px] leading-[1.55]',
           expanded ? 'rounded-none border-0 bg-transparent' : 'rounded-lg border border-app-border-subtle bg-[rgba(0,0,0,0.2)] max-h-[360px]',
           showFilenameRow && 'rounded-t-none border-t-0',
-          SCROLL_THIN,
         )}
       >
         <CopyButton

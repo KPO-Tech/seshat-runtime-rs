@@ -466,7 +466,7 @@ export function PlanEditorPanel({ planId, sessionId, pendingPermission, rawConte
         )}
       </div>
 
-      <div className="flex min-h-0 flex-1 flex-col overflow-y-auto [scrollbar-color:var(--border-soft)_transparent] [scrollbar-width:thin] [&::-webkit-scrollbar-thumb]:rounded-[3px] [&::-webkit-scrollbar-thumb]:bg-app-border-subtle [&::-webkit-scrollbar-track]:bg-transparent [&::-webkit-scrollbar]:w-1">
+      <div className="flex min-h-0 flex-1 flex-col overflow-y-auto">
         {editMode ? (
           <textarea
             className="box-border w-full flex-1 resize-none border-0 bg-transparent px-[13px] py-[11px] font-['JetBrains_Mono','Fira_Code',monospace] text-[11px] leading-[1.6] text-app-text outline-none [min-height:300px]"

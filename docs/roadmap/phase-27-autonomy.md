@@ -93,6 +93,24 @@ the account profile of 23.9, containers and virtual machines.
   owner's window.
 - [x] **27.4 Studio** (2026-12-04, tried in the owner's window): the three modes, Full access turned on in the settings, what is guaranteed said. *Exit*: tried in
   the owner's window.
+- [ ] **27.5 The Playwright tools ask as the engine's browser does** (asked 2026-12-25, after an inventory of what
+  Autonomous lets through, read in the code and not tried tool by tool). A click or a key that pays, sends, publishes or
+  deletes is asked about by the engine's browser tools only; the Playwright server's tools, which drive the tabs of the
+  app, have no such gate. *Exit*: the same card, on the real element and site, tried in the owner's window.
+- [ ] **27.6 A connector's tool that writes is asked about** (asked 2026-12-25), with "always" for the tool. It revisits
+  choice 2 below: confirm it with the owner before the design, so that it does not bring back the cards nobody reads.
+- [ ] **27.7 A plain `git push` is asked about** (asked 2026-12-25), with "always for this repository". It revisits choice 1
+  below: confirm it with the owner before the design.
+- [ ] **27.8 Scheduling a task is asked about** (asked 2026-12-25): a scheduled job runs without the person. No question
+  was found on the way; check it first.
+- [ ] **27.9 Reading outside the folder** (asked 2026-12-25). Today the file tools ask (turn, conversation, always for the
+  folder, deny); a command of the terminal reads without asking on Windows, where the sandbox does not limit reads (23.9),
+  but for the keys and the protected places. Not every read becomes free: with the network open, a page that traps the
+  agent could have it read a document and send it. The rules:
+  1. a path or a file the person names in their message is granted for reading, with no card;
+  2. a folder the agent goes to by itself is asked once per folder, "for this conversation" put forward;
+  3. writing outside the folder is asked as today.
+  *Exit*: tried in the owner's window; the card for rule 1 does not come, the one for rule 2 comes once.
 
 ## 5. What the owner chose (2026-12-01)
 
