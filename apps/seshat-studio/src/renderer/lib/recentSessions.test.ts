@@ -12,9 +12,9 @@ describe('the sessions a list shows', () => {
     expect(ids(selectRecentSessions(all, 'D:/p', 12, 'chat'))).toEqual(['projectChat'])
   })
 
-  it('lists the analyses of every project', () => {
+  it('lists the analyses of the open project, or of every project with none open', () => {
     expect(ids(selectRecentSessions(all, null, 12, 'analysis'))).toEqual(['analysis', 'other'])
-    expect(ids(selectRecentSessions(all, 'D:/p', 12, 'analysis'))).toEqual(['analysis', 'other'])
+    expect(ids(selectRecentSessions(all, 'D:/p', 12, 'analysis'))).toEqual(['analysis'])
   })
 
   it('shows both on a project’s page', () => {

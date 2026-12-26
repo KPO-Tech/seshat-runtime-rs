@@ -10,17 +10,10 @@ import { native } from '@renderer/native'
 import { useSessionStore } from '@renderer/stores/session'
 import { useProjectsStore } from '@renderer/stores/projects'
 import { listProjects } from '@renderer/lib/projects'
-import { agoLabel, ANALYTICS_SOURCE, CHOSEN_PROJECT_KEY, chosenProject, recentAnalyses } from '@renderer/lib/analyticsHome'
+import { agoLabel, ANALYTICS_SOURCE, chosenProject, recentAnalyses } from '@renderer/lib/analyticsHome'
+import { useAnalyticsProject } from '@renderer/stores/analyticsProject'
 
 const DATA_EXTENSIONS = ['csv', 'tsv', 'txt', 'xlsx', 'xlsm', 'parquet']
-
-const readChosen = () => {
-  try {
-    return window.localStorage.getItem(CHOSEN_PROJECT_KEY)
-  } catch {
-    return null
-  }
-}
 
 /**
  * The Analytics home (phase 33, 33.3a): a question box in the middle, the project it is asked in on a chip, ways to add data under it, then the
@@ -34,7 +27,8 @@ export function AnalyticsPage() {
   const setActive = useSessionStore((state) => state.setActive)
   const stored = useProjectsStore((state) => state.projects)
   const [now, setNow] = useState(() => Date.now())
-  const [savedId, setSavedId] = useState<string | null>(readChosen)
+  const savedId = useAnalyticsProject((s) => s.id)
+  const chooseProject = useAnalyticsProject((s) => s.choose)
   const [note, setNote] = useState('')
 
   useEffect(() => {
@@ -50,13 +44,8 @@ export function AnalyticsPage() {
   const project = chosenProject(stored, savedId)
 
   const choose = (id: string) => {
-    setSavedId(id)
+    chooseProject(id)
     setNote('')
-    try {
-      window.localStorage.setItem(CHOSEN_PROJECT_KEY, id)
-    } catch {
-      // the choice is only not remembered
-    }
   }
 
   const linkFolder = async () => {

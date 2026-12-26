@@ -2,6 +2,7 @@ import type { ReactNode } from 'react'
 import { formatBytes } from '@renderer/lib/projectFiles'
 import type { ProjectSummary } from '@renderer/lib/projects'
 import { relativeTime } from '@renderer/lib/projectsView'
+import { i18n } from '@renderer/i18n'
 import type { ChatSession } from '@renderer/stores/session'
 import { Copy, FolderOpen } from '../icons'
 import type { Scan } from './useProjectScan'
@@ -43,7 +44,7 @@ function Row({ label, children }: { label: string; children: ReactNode }) {
 }
 
 function dateOf(ms: number): string {
-  return ms > 0 ? new Date(ms).toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' }) : '-'
+  return ms > 0 ? new Date(ms).toLocaleDateString(i18n.language, { day: 'numeric', month: 'short', year: 'numeric' }) : '-'
 }
 
 /** The most files the column lists as changed last: the page's "What you asked" already lists the conversations. */

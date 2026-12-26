@@ -6,7 +6,8 @@ import { confinementView } from '@renderer/components/config/environment/confine
 import { fetchMCPServers } from '@renderer/components/config/mcp/mcpApi'
 import type { MCPServer } from '@renderer/components/config/mcp/mcpTypes'
 import { FileIcon } from '@renderer/components/ui/FileIcon'
-import { collectChangedFiles } from '@renderer/lib/changedFiles'
+import { collectChangedFiles, mostWantedFirst } from '@renderer/lib/changedFiles'
+import { useOutputsCard } from '@renderer/stores/outputsCard'
 import { collectPullCandidates, mergeRequestMessage, type PullRequest } from '@renderer/lib/pullRequests'
 import { useChat } from '@renderer/hooks/useChat'
 import { useArmedPulls, usePullMergeStore } from '@renderer/stores/pullMerge'
@@ -23,6 +24,10 @@ import { useCondenseTurns } from '@renderer/lib/condenseTurns'
 import { useUIStore } from '@renderer/stores/ui'
 import { useTranslation } from 'react-i18next'
 import { useStreamingTools } from '@renderer/components/chat/state/useStreamingTools'
+import { FileStatusMark } from '@renderer/components/chat/messages/FileStatusMark'
+
+// The files the Results card shows before being asked for all of them: enough to see what was made, short enough not to scroll.
+const OUTPUTS_SHOWN = 7
 
 function cx(...classes: Array<string | false | null | undefined>) {
   return classes.filter(Boolean).join(' ')
@@ -53,6 +58,9 @@ export function SessionOverview({ sessionId, webCount, toolCount, onOpenWeb, onO
   const agentState = useSessionStore((s) => s.getAgentState(sessionId))
   const session = useSessionStore((s) => s.sessions.find((item) => item.id === sessionId))
   const openRightPanel = useUIStore((s) => s.openRightPanel)
+  const outputsOpen = useOutputsCard((s) => s.open)
+  const setOutputsOpen = useOutputsCard((s) => s.setOpen)
+  const [everyOutput, setEveryOutput] = useState(false)
   const condenseTurns = useCondenseTurns(session?.projectPath)
   const setCondenseChoice = useUIStore((s) => s.setCondenseChoice)
   const messages = session?.messages ?? EMPTY
@@ -122,9 +130,9 @@ export function SessionOverview({ sessionId, webCount, toolCount, onOpenWeb, onO
   }
 
   const git = useGitState(folder)
-  const environment = environmentRows({ folder, git, confinement })
+  const environment = environmentRows({ folder, git, confinement }, t)
   const connectors = connectorRows(servers)
-  const outputs = useMemo(() => collectChangedFiles(messages), [messages])
+  const outputs = useMemo(() => mostWantedFirst(collectChangedFiles(messages)), [messages])
   const hasActivity = agentState.turnNumber > 0 || toolCount > 0 || webCount > 0
 
   const cards: ReactNode[] = []
@@ -132,7 +140,7 @@ export function SessionOverview({ sessionId, webCount, toolCount, onOpenWeb, onO
   if (environment.length > 0) {
     cards.push(
       <OverviewCard key="environment" title={t('chat.panels.sessionOverview.environment')}>
-        <dl className="m-0 grid gap-1.5">
+        <dl className="m-0 grid grid-cols-[minmax(0,1fr)] gap-1.5">
           {environment.map((row) => (
             <div key={row.label} className="grid grid-cols-[72px_minmax(0,1fr)] items-baseline gap-2">
               <dt className="text-[11px] text-[var(--text-muted)]">{row.label}</dt>
@@ -232,7 +240,7 @@ export function SessionOverview({ sessionId, webCount, toolCount, onOpenWeb, onO
   if (connectors.total > 0) {
     cards.push(
       <OverviewCard key="connectors" title={t('chat.panels.sessionOverview.connectors')} count={connectors.total} defaultOpen={false}>
-        <ul className="m-0 grid list-none gap-1.5 p-0">
+        <ul className="m-0 grid list-none grid-cols-[minmax(0,1fr)] gap-1.5 p-0">
           {connectors.shown.map((row) => (
             <li key={row.id} className="flex items-center gap-2 text-[12px] text-[var(--text-primary)]">
               <span className="flex size-5 shrink-0 items-center justify-center rounded bg-[var(--surface-muted)] text-[10px] font-bold uppercase text-[var(--text-secondary)]">{row.name.slice(0, 1)}</span>
@@ -248,9 +256,9 @@ export function SessionOverview({ sessionId, webCount, toolCount, onOpenWeb, onO
 
   if (outputs.length > 0) {
     cards.push(
-      <OverviewCard key="outputs" title={t('chat.panels.sessionOverview.outputs')} count={outputs.length}>
-        <ul className="m-0 grid list-none gap-0.5 p-0">
-          {outputs.map((file) => (
+      <OverviewCard key="outputs" title={t('chat.panels.sessionOverview.outputs')} count={outputs.length} opened={outputsOpen} onOpenChange={(next) => { setOutputsOpen(next); if (!next) setEveryOutput(false) }}>
+        <ul className="m-0 grid list-none grid-cols-[minmax(0,1fr)] gap-0.5 p-0">
+          {(everyOutput || outputs.length <= OUTPUTS_SHOWN + 1 ? outputs : outputs.slice(0, OUTPUTS_SHOWN)).map((file) => (
             <li key={file.path}>
               <button
                 type="button"
@@ -260,11 +268,16 @@ export function SessionOverview({ sessionId, webCount, toolCount, onOpenWeb, onO
               >
                 <FileIcon path={file.path} size={16} className="shrink-0" />
                 <span className="min-w-0 flex-1 truncate text-[12px] text-[var(--text-primary)]">{file.name}</span>
-                <span className="shrink-0 text-[10px] font-semibold uppercase text-[var(--text-muted)]">{t(`chat.messages.changedFiles.${file.status}`)}</span>
+                <FileStatusMark status={file.status} />
               </button>
             </li>
           ))}
         </ul>
+        {!everyOutput && outputs.length > OUTPUTS_SHOWN + 1 && (
+          <button type="button" onClick={() => setEveryOutput(true)} className="mt-1 w-full cursor-pointer rounded-md border-0 bg-transparent px-1 py-1 text-left text-[11.5px] text-[var(--text-muted)] hover:bg-[var(--surface-hover)] hover:text-[var(--text-primary)]">
+            {t('chat.messages.changedFiles.more', { count: outputs.length - OUTPUTS_SHOWN })}
+          </button>
+        )}
       </OverviewCard>
     )
   }
@@ -320,6 +333,8 @@ function OverviewCard({
   count,
   summary,
   defaultOpen = true,
+  opened,
+  onOpenChange,
   children,
 }: {
   title: string
@@ -327,9 +342,13 @@ function OverviewCard({
   /** What the card shows without being opened, beside its title. */
   summary?: ReactNode
   defaultOpen?: boolean
+  /** Kept by the caller, who is told when the person opens or closes the card. */
+  opened?: boolean
+  onOpenChange?: (open: boolean) => void
   children: ReactNode
 }) {
-  const [open, setOpen] = useState(defaultOpen)
+  const [own, setOwn] = useState(defaultOpen)
+  const open = opened ?? own
   const ask = useContext(VariantContext) === 'ask'
   return (
     // min-w-0: a card is as wide as its column, whatever its content (a long line wraps or is cut inside it).
@@ -337,7 +356,7 @@ function OverviewCard({
       <button
         type="button"
         aria-expanded={open}
-        onClick={() => setOpen((value) => !value)}
+        onClick={() => (onOpenChange ?? setOwn)(!open)}
         className={cx('flex w-full cursor-pointer items-center justify-between gap-2 border-0 bg-transparent text-left', ask ? 'rounded-[16px] px-4 py-3' : 'rounded-xl px-3.5 py-2.5')}
       >
         {/* A section title as in the calm layout: small capitals, letter-spaced, a mark before it. */}

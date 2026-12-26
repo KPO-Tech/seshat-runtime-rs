@@ -17,9 +17,9 @@ describe('the GitHub panel', () => {
     const browser = useUIStore.getState().rightColumns[0].width
     useUIStore.setState({ rightColumns: [] })
     open({ kind: 'github', title: 'GitHub', sessionId: 's' })
-    // 1920, less the rail and the tasks panel (312), half of what is left.
-    expect(useUIStore.getState().rightColumns[0].width).toBe(804)
-    expect(browser).toBe(804)
+    // 1920, less the rail and the tasks panel (296), half of what is left.
+    expect(useUIStore.getState().rightColumns[0].width).toBe(812)
+    expect(browser).toBe(812)
   })
 
   it('can still be dragged wider than any other panel', () => {

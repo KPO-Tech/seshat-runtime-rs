@@ -25,14 +25,6 @@ type Props = {
   onEdit: () => void
 }
 
-const SUGGESTIONS: NewChatSuggestion[] = [
-  { icon: <Folder size={14} />, label: 'Explore the project structure', prompt: 'Explore the structure of this project and explain what it contains.' },
-  { icon: <FileText size={14} />, label: 'Analyze the data folder', prompt: 'Analyze the data folder of this project and summarize what it holds.' },
-  { icon: <BookOpen size={14} />, label: 'Explain this codebase', prompt: 'Explain this codebase: its main parts and how they fit together.' },
-  { icon: <Play size={14} />, label: 'Help me improve this project', prompt: 'Help me improve this project: suggest what to do next, in order of value.' },
-  { icon: <Search size={14} />, label: 'Find potential issues', prompt: 'Look for potential issues in this project: bugs, risks and missing pieces.' }
-]
-
 const LISTED = 8
 
 type Mode = 'chat' | 'analysis'
@@ -58,6 +50,13 @@ export function OverviewTab({ project, briefProjectId, sessions, streaming, now,
   const listed = sessions.slice(0, LISTED)
   // What the input begins: an ordinary conversation, or an analysis (a session the host marks "analytics", phase 33).
   const [mode, setMode] = useState<Mode>('chat')
+  const suggestions: NewChatSuggestion[] = [
+    { icon: <Folder size={14} />, label: t('pages.projects.suggestions.structure'), prompt: t('pages.projects.suggestions.structurePrompt') },
+    { icon: <FileText size={14} />, label: t('pages.projects.suggestions.data'), prompt: t('pages.projects.suggestions.dataPrompt') },
+    { icon: <BookOpen size={14} />, label: t('pages.projects.suggestions.explain'), prompt: t('pages.projects.suggestions.explainPrompt') },
+    { icon: <Play size={14} />, label: t('pages.projects.suggestions.improve'), prompt: t('pages.projects.suggestions.improvePrompt') },
+    { icon: <Search size={14} />, label: t('pages.projects.suggestions.issues'), prompt: t('pages.projects.suggestions.issuesPrompt') }
+  ]
   const analysisStarts: NewChatSuggestion[] = [
     { icon: <ChartHistogram size={14} />, label: t('pages.analytics.starts.describe'), prompt: t('pages.analytics.starts.describePrompt') },
     { icon: <ChartHistogram size={14} />, label: t('pages.analytics.starts.problems'), prompt: t('pages.analytics.starts.problemsPrompt') },
@@ -92,7 +91,7 @@ export function OverviewTab({ project, briefProjectId, sessions, streaming, now,
           fixedProjectPath={project.rootPath}
           source={mode === 'analysis' ? ANALYTICS_SOURCE : undefined}
           placeholder={mode === 'analysis' ? t('pages.analytics.askPlaceholder') : t('pages.projects.detail.overviewTab.askAboutThisProject2')}
-          suggestions={mode === 'analysis' ? analysisStarts : SUGGESTIONS}
+          suggestions={mode === 'analysis' ? analysisStarts : suggestions}
           autoFocus={autoFocus}
         />
       </Card>

@@ -18,11 +18,13 @@ const menuButtonClass = 'flex w-full cursor-pointer items-center gap-1.5 whitesp
 type Props = {
   sessions: ChatSession[]
   onOpenSession: (id: string) => void
+  /** What the list says when it has nothing, when it is not about chats. */
+  emptyLabel?: string
 }
 
 // The tasks of the current scope (Home, or the open project), with a per-chat rename / export / delete menu. The panel that
 // holds the list names the scope and carries the buttons (history, fold); browsing everything is the history modal.
-export function RecentSessions({ sessions, onOpenSession }: Props) {
+export function RecentSessions({ sessions, onOpenSession, emptyLabel }: Props) {
   const { t } = useTranslation('shell')
   const activeId = useSessionStore((state) => state.activeId)
   const updateSession = useSessionStore((state) => state.updateSession)
@@ -185,7 +187,7 @@ export function RecentSessions({ sessions, onOpenSession }: Props) {
         )
       })}
       {sessions.length === 0 && (
-        <div className="px-2 pb-2 pt-1 text-[10px] italic text-[var(--text-muted)]">{t('layout.sidebar.recentSessions.noRecentChats')}</div>
+        <div className="px-2 pb-2 pt-1 text-[10px] italic text-[var(--text-muted)]">{emptyLabel ?? t('layout.sidebar.recentSessions.noRecentChats')}</div>
       )}
     </div>
   )

@@ -1116,6 +1116,7 @@
     "profileHint": "Connectez-vous une fois à un site dans cette fenêtre : l'agent utilise la même session. Votre propre Chrome n'est pas touché."
   },
   "sandboxFolder": {
+    "close": "Fermer",
     "cannotRunTitle": "Les commandes ne peuvent pas s'exécuter dans ce dossier",
     "needsRepairText": "Votre compte ne peut pas changer les droits de ce dossier : un autre compte ou un autre programme en est propriétaire. Réparer donne à votre compte le contrôle total de ce dossier et ne change rien d'autre (il garde son propriétaire). Windows demandera un administrateur : si aucune demande n'apparaît, cliquez sur son icône dans la barre des tâches.",
     "refusedText": "Le bac à sable ne peut pas y confiner les commandes : {{reason}}.",

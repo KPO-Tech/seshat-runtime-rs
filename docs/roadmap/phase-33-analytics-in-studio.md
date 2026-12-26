@@ -169,6 +169,28 @@ time (`AGENTS.md`); the owner confirms each step's design before code.
 - [x] **33.22 A shifted table is not drawn** (found 2026-12-25 in a trial: the model wrote `2,60` as a number in a table of
   the answer, the comma split it into two cells and every column after moved, with nothing said). A table with a row
   longer than its columns shows a notice instead, and the model is told to write decimals with a dot.
+- [x] **33.23 Panels are docked and the folder notice closes** (asked 2026-12-26, after the demonstration: a more
+  professional, business look). The tasks panel and the side panels are square and reach the title bar, the bottom and
+  the edge of the window, maximized too; the session cards stay cards. The terminal has one header row. In a
+  conversation the notice about a folder commands cannot run in closes until the app restarts; the project page keeps it.
+- [x] **33.24 The session panel does not scroll sideways** (seen by the owner 2026-12-26: cards slid under the
+  conversation). A list of long file names was wider than its card. Names are cut, and what happened to a file is a
+  coloured dot with the word in its tooltip, in the panel and under a turn.
+- [x] **33.25 A short list of files under an answer, and French where English showed** (asked 2026-12-26). A turn that
+  touched many files shows three, documents first and working files last, then "N more files", which opens the whole
+  list in the session panel. The Environment card and the Projects pages are translated.
+- [x] **33.26 The Results card starts closed and remembers** (asked 2026-12-26). Once opened, by its title or by
+  "N more files" under an answer, it stays open, restarts included, until the person closes it.
+- [x] **33.27 Opening a document in its program is an icon** (asked 2026-12-26: the line over the pages repeated the
+  title). The icon of the format sits in the toolbar of the pages, before the layout choice; the file viewer shows the
+  same icon.
+- [x] **33.28 No scrollbar beside the session cards** (asked 2026-12-26). The conversation scrolls without a bar,
+  and the Results card shows 7 files, the rest behind one line.
+- [x] **33.29 The Analytics home keeps its panel** (asked 2026-12-26: Analytics did not follow the project as the chat
+  does). The panel stays open there and lists the analyses of the project chosen on the page, under its name.
+- [x] **33.30 Analytics opens on the project one is in** (bug seen 2026-12-26: from a project, Analytics showed the
+  project chosen there before, and "+" then carried it to the chat). The panel lists the analyses of that project only
+  (all of them with none chosen): 33.3f listed every project's.
 - [ ] **33.4 The Data page**: tables, import, preview, columns (type, missing, meaning, mask), data memory, quality profile, visibility level.
 - [ ] **33.5 The visibility levels and the data permission card**: open / on request, the card, "always allow in this project", the cloud notice.
 - [ ] **33.6 The Reports editor**: document with embedded charts and tables linked to results; export through the skills.

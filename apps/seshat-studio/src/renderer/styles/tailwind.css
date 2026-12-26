@@ -28,10 +28,10 @@
   /* The background of the conversation, which the session panel shares so its cards float beside the chat. */
   --chat-bg: color-mix(in srgb, var(--surface-root) 68%, var(--surface-panel));
   /* The left navigation: a rail of icons that never changes width, and the tasks panel beside it, whose width the person drags.
-     --nav-width is the room both take together (the rail, an 8 px gap, the panel, an 8 px gap), i.e. where the page starts. */
+     --nav-width is the room both take together (the rail, then the panel docked against it), i.e. where the page starts. */
   --sidebar-width: 240px;
   --sidebar-collapsed-width: 56px;
-  --nav-width: calc(var(--sidebar-collapsed-width) + var(--sidebar-width) + 16px);
+  --nav-width: calc(var(--sidebar-collapsed-width) + var(--sidebar-width));
   /* Seshat identity: cool grey surfaces, orange accent (ported from
      the earlier client's tokens.css). Dark is the default; light overrides below. */
   --surface-root: #2a2d33;

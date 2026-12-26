@@ -102,6 +102,7 @@
         "copyAsMarkdown": "Copier en Markdown",
         "delete": "Supprimer",
         "noRecentChats": "Aucun chat récent",
+        "noRecentAnalyses": "Aucune analyse dans ce projet",
         "analyses": "Analyses"
       },
       "sidebar": {
@@ -860,6 +861,43 @@
         "startSession": "Nouvelle session",
         "openFolder": "Ouvrir le dossier",
         "active": "Actif {{when}}"
+      },
+      "tabs": {
+        "all": "Tous les projets",
+        "recent": "Récents",
+        "pinned": "Épinglés",
+        "active": "Actifs",
+        "archived": "Archivés"
+      },
+      "sorts": {
+        "recent": "Dernière activité",
+        "name-asc": "Nom, de A à Z",
+        "name-desc": "Nom, de Z à A",
+        "sessions": "Le plus de conversations"
+      },
+      "justNow": "à l’instant",
+      "files_one": "{{count}} fichier",
+      "files_other": "{{count}} fichiers",
+      "filesCapped": "{{count}}+ fichiers",
+      "filesUnknown": "- fichiers",
+      "errors": {
+        "read": "Impossible de lire les projets.",
+        "save": "Impossible d’enregistrer le projet.",
+        "openFolder": "Impossible d’ouvrir le dossier.",
+        "add": "Impossible d’ajouter le dossier.",
+        "remove": "Impossible de retirer le projet."
+      },
+      "suggestions": {
+        "structure": "Explorer la structure du projet",
+        "structurePrompt": "Explore la structure de ce projet et explique ce qu’il contient.",
+        "data": "Analyser le dossier de données",
+        "dataPrompt": "Analyse le dossier de données de ce projet et résume ce qu’il contient.",
+        "explain": "Expliquer ce code",
+        "explainPrompt": "Explique ce code : ses grandes parties et comment elles s’articulent.",
+        "improve": "Aider à améliorer ce projet",
+        "improvePrompt": "Aide-moi à améliorer ce projet : propose la suite, par ordre d’utilité.",
+        "issues": "Chercher les problèmes possibles",
+        "issuesPrompt": "Cherche les problèmes possibles de ce projet : bogues, risques et manques."
       }
     },
     "analytics": {

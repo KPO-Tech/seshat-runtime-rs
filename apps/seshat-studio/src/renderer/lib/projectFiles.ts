@@ -1,3 +1,4 @@
+import { i18n } from '@renderer/i18n'
 import { languageForPath } from '@renderer/components/chat/tools/helpers'
 
 /** How a file of a project is shown: what the viewer does with it. */
@@ -37,8 +38,9 @@ export function documentViewerOf(name: string): DocumentViewer | null {
 
 /** "1.2 GB", "340 KB": the size of a folder or a file, in the unit that fits. */
 export function formatBytes(bytes: number): string {
-  if (bytes < 1024) return `${bytes} B`
-  const units = ['KB', 'MB', 'GB', 'TB']
+  const french = i18n.language?.startsWith('fr')
+  if (bytes < 1024) return `${bytes} ${french ? 'o' : 'B'}`
+  const units = french ? ['Ko', 'Mo', 'Go', 'To'] : ['KB', 'MB', 'GB', 'TB']
   let value = bytes / 1024
   let unit = 0
   while (value >= 1024 && unit < units.length - 1) {

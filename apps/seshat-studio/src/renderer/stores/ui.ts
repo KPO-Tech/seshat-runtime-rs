@@ -157,14 +157,12 @@ const SIDEBAR_MIN_WIDTH = 208
 const SIDEBAR_MAX_WIDTH = 360
 export const SIDEBAR_DEFAULT_WIDTH = 240
 export const SIDEBAR_COLLAPSED_WIDTH = 56
-// The gap between the rail and the tasks panel, and between the panel and the page (the two of `--nav-width`).
-const SIDEBAR_PANEL_GAP = 8
 let currentSidebarWidth = SIDEBAR_DEFAULT_WIDTH
 
-// The room the left navigation takes: the rail, then the tasks panel with its gaps when it is open (meant to match
+// The room the left navigation takes: the rail, then the tasks panel docked against it when it is open (meant to match
 // `--nav-width` in tailwind.css, which the page's padding and the panels' left edge use).
 export function sidebarNavWidth(width: number, collapsed: boolean): number {
-  return collapsed ? SIDEBAR_COLLAPSED_WIDTH : SIDEBAR_COLLAPSED_WIDTH + SIDEBAR_PANEL_GAP + width + SIDEBAR_PANEL_GAP
+  return collapsed ? SIDEBAR_COLLAPSED_WIDTH : SIDEBAR_COLLAPSED_WIDTH + width
 }
 
 function clampSidebarWidth(width: number): number {

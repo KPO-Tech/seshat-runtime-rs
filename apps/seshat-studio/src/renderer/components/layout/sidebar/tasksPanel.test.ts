@@ -4,8 +4,8 @@ import { foldForPage, foldsTasksPanel, restoreAfterPage, type PanelState } from 
 const open: PanelState = { collapsed: false, foldedByPage: false, choice: false, compact: false }
 
 describe('which pages fold the tasks panel', () => {
-  it('keeps it on the home and on a conversation', () => {
-    for (const path of ['/', '/conversation/abc']) expect(foldsTasksPanel(path)).toBe(false)
+  it('keeps it on the home, on the Analytics home and on a conversation', () => {
+    for (const path of ['/', '/analytics', '/conversation/abc']) expect(foldsTasksPanel(path)).toBe(false)
   })
 
   it('folds it on every other page: a project\'s own, the list of projects, skills, plugins, workflows, the store, knowledge, admin', () => {

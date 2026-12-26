@@ -6,6 +6,7 @@ import { absoluteDocumentPath, type DocumentViewer } from '@renderer/lib/htmlArt
 import { useSessionStore } from '@renderer/stores/session'
 import { native } from '@renderer/native'
 import { PreviewBody, useFaithfulPreview } from './DocumentPreview'
+import { OpenInAppButton } from '@renderer/components/files/OpenInAppButton'
 
 type Props = { sessionId: string; path: string; filename: string; viewer: DocumentViewer }
 
@@ -26,24 +27,25 @@ export function ArtifactDocumentPanel({ sessionId, path, filename, viewer }: Pro
     if (target) void native?.openLocalPath(target).catch(() => undefined)
   }
 
+  // The button sits in the toolbar of the pages. A drawing without one carries it over its corner, or beside the line that says
+  // the drawing is only approximate.
+  const open = absoluteDocumentPath(path, folder) ? <OpenInAppButton path={path} label={t('chat.panels.documentPreview.open')} onClick={openInOwnApp} /> : null
+  const toolbar = preview.state === 'pdf' || (preview.state === 'own' && viewer === 'pdf')
+  const approximate = preview.state === 'own' && preview.approximate
+
   return (
-    <div className="flex h-full min-h-0 flex-col">
-      <div className="flex shrink-0 items-center justify-between gap-2 border-b border-app-border-subtle px-3 py-1.5">
-        <span className="min-w-0 truncate text-[12px] text-app-text-muted">
-          {preview.state === 'own' && preview.approximate ? t(preview.approximate === 'failed' ? 'chat.panels.documentPreview.approximateFailed' : 'chat.panels.documentPreview.approximate') : filename}
-        </span>
-        {absoluteDocumentPath(path, folder) && (
-          <button
-            type="button"
-            onClick={openInOwnApp}
-            className="shrink-0 cursor-pointer rounded-md border border-app-border-subtle bg-transparent px-2 py-1 text-[12px] text-app-text hover:bg-[var(--surface-hover)]"
-          >
-            {t('chat.panels.documentPreview.open')}
-          </button>
-        )}
-      </div>
+    <div className="relative flex h-full min-h-0 flex-col">
+      {approximate && (
+        <div className="flex shrink-0 items-center justify-between gap-2 border-b border-app-border-subtle px-3 py-1.5">
+          <span className="min-w-0 truncate text-[12px] text-app-text-muted">
+            {t(approximate === 'failed' ? 'chat.panels.documentPreview.approximateFailed' : 'chat.panels.documentPreview.approximate')}
+          </span>
+          {open}
+        </div>
+      )}
+      {!toolbar && !approximate && open && <div className="absolute right-2 top-2 z-10">{open}</div>}
       <div className="min-h-0 flex-1 overflow-hidden">
-        <PreviewBody preview={preview} source={url} viewer={viewer} load={load} filename={filename} />
+        <PreviewBody preview={preview} source={url} viewer={viewer} load={load} filename={filename} actions={toolbar ? open : undefined} />
       </div>
     </div>
   )

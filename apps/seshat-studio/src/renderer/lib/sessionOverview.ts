@@ -1,6 +1,8 @@
 // What the session overview shows, as plain data. Each card appears only when it has something to say: a connectors card
 // with nothing connected, or an outputs card with no file, is not drawn at all.
 
+import type { TFunction } from 'i18next'
+
 export type ContextUsage = {
   used: number
   /** The model's context window, when known. */
@@ -86,9 +88,9 @@ type EnvironmentRow = { label: string; value: string; /** Shown on hover, when i
 export type GitState = { repo: boolean; branch?: string; detached?: boolean; dirty?: boolean }
 
 /** The branch row: its name, or the short commit when the head is detached, and a mark when files are not committed. */
-function branchValue(git: GitState): string {
-  const name = git.detached ? `${git.branch} (detached)` : git.branch ?? ''
-  return git.dirty ? `${name}, with changes` : name
+function branchValue(git: GitState, t: TFunction): string {
+  const name = git.detached ? t('chat.panels.sessionOverview.detached', { branch: git.branch }) : git.branch ?? ''
+  return git.dirty ? t('chat.panels.sessionOverview.withChanges', { branch: name }) : name
 }
 
 /** A folder's own name, whichever way its separators lean. */
@@ -102,16 +104,16 @@ export function environmentRows(input: {
   folder?: string
   git?: GitState | null
   confinement?: { label: string; confined: boolean } | null
-}): EnvironmentRow[] {
+}, t: TFunction): EnvironmentRow[] {
   const rows: EnvironmentRow[] = []
   if (input.folder || input.confinement) {
-    rows.push({ label: 'Runs on', value: 'This computer' })
+    rows.push({ label: t('chat.panels.sessionOverview.runsOn'), value: t('chat.panels.sessionOverview.thisComputer') })
   }
   // The folder by its name; the whole path on hover.
-  if (input.folder) rows.push({ label: 'Folder', value: folderName(input.folder), title: input.folder })
-  if (input.git?.repo && input.git.branch) rows.push({ label: 'Branch', value: branchValue(input.git) })
+  if (input.folder) rows.push({ label: t('chat.panels.sessionOverview.folder'), value: folderName(input.folder), title: input.folder })
+  if (input.git?.repo && input.git.branch) rows.push({ label: t('chat.panels.sessionOverview.branch'), value: branchValue(input.git, t) })
   if (input.confinement) {
-    rows.push({ label: 'Commands', value: input.confinement.label, ...(input.confinement.confined ? {} : { tone: 'warn' as const }) })
+    rows.push({ label: t('chat.panels.sessionOverview.commands'), value: input.confinement.label, ...(input.confinement.confined ? {} : { tone: 'warn' as const }) })
   }
   return rows
 }

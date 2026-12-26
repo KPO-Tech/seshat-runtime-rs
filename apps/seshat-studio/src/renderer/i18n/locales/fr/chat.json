@@ -86,7 +86,9 @@
         "files": "Fichiers",
         "created": "Nouveau",
         "modified": "Modifié",
-        "deleted": "Supprimé"
+        "deleted": "Supprimé",
+        "more_one": "… {{count}} autre fichier",
+        "more_other": "… {{count}} autres fichiers"
       },
       "toolRun": {
         "more": "+{{count}}",
@@ -384,7 +386,14 @@
         "percentUsed": "{{percent}} % utilisé",
         "tokensUsed": "{{value}} jetons",
         "compactsAt": "La conversation est compactée automatiquement à {{percent}} %",
-        "andMore": "et {{total}} autres"
+        "andMore": "et {{total}} autres",
+        "runsOn": "Exécution",
+        "thisComputer": "Cet ordinateur",
+        "folder": "Dossier",
+        "branch": "Branche",
+        "commands": "Commandes",
+        "detached": "{{branch}} (détachée)",
+        "withChanges": "{{branch}}, modifiée"
       },
       "shellPanel": {
         "thisBuildHasNoShell": "Aucun pont terminal dans ce build.",

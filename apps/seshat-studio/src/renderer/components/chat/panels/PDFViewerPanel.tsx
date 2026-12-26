@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { Reduce, Add, Left, Right, LoadingOne } from '@icon-park/react'
 import { api, ApiError } from '@renderer/api/client'
 import { loadPdfViewerModule, pdfjsLib } from '@renderer/lib/pdfInteractiveViewer'
@@ -21,6 +21,8 @@ type Props = {
   initialPage?: number
   // The passage a citation points at: its text is marked on the pages it covers.
   highlight?: { text: string; pages: number[] }
+  /** Buttons of the caller, in the toolbar before the layout choice. */
+  actions?: ReactNode
 }
 
 type LayoutMode = 'pages' | 'width'
@@ -88,7 +90,7 @@ function applyPDFLayout(
 // exactly this: embedding the viewer without pulling in its full generic
 // web app (toolbar chrome, l10n, etc.) - this component supplies its own
 // minimal toolbar instead.
-export function PDFViewerPanel({ fileId, load, filename, initialPage, highlight }: Props) {
+export function PDFViewerPanel({ fileId, load, filename, initialPage, highlight, actions }: Props) {
   const { t } = useTranslation('chat')
   // The reader is kept apart from the effect: a new function with each render of the page must not open the file again.
   const loadRef = useRef(load)
@@ -299,6 +301,7 @@ export function PDFViewerPanel({ fileId, load, filename, initialPage, highlight 
           <Right size={12} />
         </button>
         <span className="flex-1" />
+        {actions}
         <div className="flex items-center gap-0.5 rounded-[7px] border border-app-border-subtle bg-app-surface p-0.5" aria-label={t('chat.panels.pDFViewerPanel.pdfLayout')}>
           <button
             type="button"

@@ -98,3 +98,12 @@
   background: var(--surface-hover);
   color: var(--text-primary);
 }
+
+/* The conversation shows no scrollbar: beside the session cards it read as a line across the middle of the window. */
+.conv-messages {
+  scrollbar-width: none;
+}
+
+.conv-messages::-webkit-scrollbar {
+  display: none;
+}

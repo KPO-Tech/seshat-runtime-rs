@@ -1116,6 +1116,7 @@
     "profileHint": "Sign in to a site in that window once: the agent uses the same session. Your own Chrome is not touched."
   },
   "sandboxFolder": {
+    "close": "Close",
     "cannotRunTitle": "Commands cannot run in this folder",
     "needsRepairText": "Your account may not change this folder's rights: another account or program owns it. Repair gives your account full control of this folder and changes nothing else (it keeps its owner). Windows will ask for an administrator: if you see no prompt, click its icon in the taskbar.",
     "refusedText": "The sandbox cannot confine commands to it: {{reason}}.",

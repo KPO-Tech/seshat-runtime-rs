@@ -86,7 +86,9 @@
         "files": "Files",
         "created": "New",
         "modified": "Edited",
-        "deleted": "Deleted"
+        "deleted": "Deleted",
+        "more_one": "… {{count}} more file",
+        "more_other": "… {{count}} more files"
       },
       "toolRun": {
         "more": "+{{count}}",
@@ -384,7 +386,14 @@
         "percentUsed": "{{percent}}% used",
         "tokensUsed": "{{value}} tokens",
         "compactsAt": "The conversation is compacted by itself at {{percent}}%",
-        "andMore": "and {{total}} more"
+        "andMore": "and {{total}} more",
+        "runsOn": "Runs on",
+        "thisComputer": "This computer",
+        "folder": "Folder",
+        "branch": "Branch",
+        "commands": "Commands",
+        "detached": "{{branch}} (detached)",
+        "withChanges": "{{branch}}, with changes"
       },
       "shellPanel": {
         "thisBuildHasNoShell": "This build has no shell bridge.",

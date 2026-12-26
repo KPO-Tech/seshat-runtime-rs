@@ -103,3 +103,17 @@ export function collectChangedFiles(messages: readonly MessageLike[]): ChangedFi
 export function changedFilesByTurnEnd(messages: readonly MessageLike[], streaming: boolean): Map<number, ChangedFile[]> {
   return byTurnEnd(messages, streaming, collectChangedFiles)
 }
+
+const DELIVERED = [/\.(pptx?|docx?|xlsx?|pdf)$/i, /\.html?$/i, /\.(md|csv|png|jpe?g)$/i]
+const BY_THE_WAY = /(^|[/\\])(backup|node_modules|\.[^/\\]+)[/\\]|\.(log|svg|json|lock)$/i
+
+/** The files a person is likely to want first: documents, then pages, then notes, data and pictures, then the rest; working files last. */
+export function mostWantedFirst(files: readonly ChangedFile[]): ChangedFile[] {
+  const rank = (file: ChangedFile) => {
+    if (file.status === 'deleted') return DELIVERED.length + 2
+    if (BY_THE_WAY.test(file.path)) return DELIVERED.length + 1
+    const at = DELIVERED.findIndex((kind) => kind.test(file.path))
+    return at < 0 ? DELIVERED.length : at
+  }
+  return [...files].sort((a, b) => rank(a) - rank(b))
+}

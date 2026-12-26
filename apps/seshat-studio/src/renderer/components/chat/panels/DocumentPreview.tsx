@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { native } from '@renderer/native'
 import { DocxPreviewPanel } from './DocxPreviewPanel'
@@ -56,17 +56,19 @@ type BodyProps = {
   // The page or slide to open at, and the passage to mark there.
   initialPage?: number
   highlight?: { text: string; pages: number[] }
+  /** Buttons for the toolbar of the pages; a drawing without a toolbar is given them by its caller. */
+  actions?: ReactNode
 }
 
-export function PreviewBody({ preview, source, viewer, load, filename, initialPage, highlight }: BodyProps) {
+export function PreviewBody({ preview, source, viewer, load, filename, initialPage, highlight, actions }: BodyProps) {
   const { t } = useTranslation('chat')
   if (preview.state === 'loading') {
     return <div className="flex h-full items-center justify-center p-8 text-[13px] text-app-text-muted">{t('chat.panels.documentPreview.preparing')}</div>
   }
   if (preview.state === 'pdf') {
-    return <PDFViewerPanel key={source} load={() => Promise.resolve(preview.dataUrl)} filename={filename} initialPage={initialPage} highlight={highlight} />
+    return <PDFViewerPanel key={source} load={() => Promise.resolve(preview.dataUrl)} filename={filename} initialPage={initialPage} highlight={highlight} actions={actions} />
   }
-  if (viewer === 'pdf') return <PDFViewerPanel key={source} load={load} filename={filename} initialPage={initialPage} highlight={highlight} />
+  if (viewer === 'pdf') return <PDFViewerPanel key={source} load={load} filename={filename} initialPage={initialPage} highlight={highlight} actions={actions} />
   if (viewer === 'docx') return <DocxPreviewPanel key={source} load={load} filename={filename} highlight={highlight} />
   if (viewer === 'pptx') return <PptxPreviewPanel key={source} load={load} filename={filename} initialSlide={initialPage} highlight={highlight} />
   return <XlsxPreviewPanel key={source} load={load} filename={filename} highlight={highlight} />

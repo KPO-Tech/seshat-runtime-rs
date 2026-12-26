@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { ApiError } from '@renderer/api/client'
 import { findStoredProject, projectIdForPath } from '@renderer/lib/projects'
 import { useProjectsStore } from '@renderer/stores/projects'
+import { WindowCloseIcon } from '@renderer/components/ui/WindowControlIcon'
 import { fetchProjectFolder, folderNotice, prepareProjectFolder, repairProjectFolder, undoProjectRepair, type ProjectFolder } from './projectFolder'
 
 type Props = {
@@ -19,6 +20,9 @@ const buttonClass =
 /** How often a folder being prepared is read again. A preparation shorter than this is never spoken of. */
 const AGAIN_MS = 1500
 
+/** The notices the person closed in a conversation, until the app is restarted. A new reason is a new notice. */
+const closed = new Set<string>()
+
 const quietButtonClass =
   'shrink-0 cursor-pointer rounded-md border border-[var(--border-soft)] bg-transparent px-3 py-1.5 text-[12px] font-medium text-[var(--text-primary)] hover:bg-[var(--surface-hover)] disabled:cursor-default disabled:opacity-50'
 
@@ -29,6 +33,7 @@ export function SandboxFolderNotice({ projectId, refreshKey = 0, detailed = fals
   const [read, setRead] = useState<{ projectId: string; folder: ProjectFolder | null; failure: string } | null>(null)
   const [busy, setBusy] = useState(false)
   const [said, setSaid] = useState('')
+  const [, setClosures] = useState(0)
   // Counted so that the folder is read again, and followed while it is prepared, after a repair or its undo.
   const [repairs, setRepairs] = useState(0)
 
@@ -78,10 +83,14 @@ export function SandboxFolderNotice({ projectId, refreshKey = 0, detailed = fals
     notice.kind === 'repair'
       ? [t('sandboxFolder.cannotRunTitle'), t('sandboxFolder.needsRepairText')]
       : notice.kind === 'refused'
-        ? [t('sandboxFolder.cannotRunTitle'), t('sandboxFolder.refusedText', { reason: notice.reason })]
+        ? [t('sandboxFolder.cannotRunTitle'), t('sandboxFolder.refusedText', { reason: notice.reason.replace(/[.]$/, '') })]
         : notice.kind === 'preparing'
           ? [t('sandboxFolder.preparingTitle'), t('sandboxFolder.preparingText')]
           : [t('sandboxFolder.repairedTitle'), t('sandboxFolder.repairedText')]
+
+  // The project's own page keeps saying it: it is where the folder is looked after.
+  const key = `${projectId}\n${title}\n${text}`
+  if (!detailed && closed.has(key)) return null
 
   return (
     <section
@@ -102,6 +111,20 @@ export function SandboxFolderNotice({ projectId, refreshKey = 0, detailed = fals
       {notice.kind === 'repaired' && (
         <button type="button" className={quietButtonClass} disabled={busy} onClick={() => void act(undoProjectRepair)}>
           {busy ? t('sandboxFolder.undoing') : t('sandboxFolder.undo')}
+        </button>
+      )}
+      {!detailed && (
+        <button
+          type="button"
+          className="-mr-1 -mt-0.5 flex size-6 shrink-0 cursor-pointer items-center justify-center rounded-md border-0 bg-transparent text-[var(--text-muted)] hover:bg-[var(--surface-hover)] hover:text-[var(--text-primary)]"
+          aria-label={t('sandboxFolder.close')}
+          title={t('sandboxFolder.close')}
+          onClick={() => {
+            closed.add(key)
+            setClosures((count) => count + 1)
+          }}
+        >
+          <WindowCloseIcon />
         </button>
       )}
     </section>
